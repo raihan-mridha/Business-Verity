@@ -1,0 +1,139 @@
+@layer tokens {
+  :root {
+    /* Core Brand & Surfaces */
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f3f6fa;
+    --color-surface-header: rgb(255 255 255 / 0.92);
+    --color-surface-pill: #ffffff;
+    --color-text: #0b1528;
+    --color-text-secondary: #334155;
+    --color-text-muted: #526074;
+    --color-border: #e5ebf2;
+    --color-border-strong: #d3dce7;
+
+    /* Primary Mint Brand Tokens (Flat Fill + Soft Drop Shadow) */
+    --color-brand: #03f0be;
+    --color-brand-deep: #00d797;
+    --color-brand-hover: #00e2b2;
+    --color-brand-ink: #0b1528;
+    --color-brand-badge-ink: #0a7e63;
+    --color-focus: #00b88a;
+
+    /* Hero Side-Mint Glows & Exact Card Cover Color */
+    --hero-glow-left: rgb(3 240 190 / 0.22);
+    --hero-glow-right: rgb(0 215 151 / 0.28);
+    --hero-base: #ffffff;
+    --cover-bg: #ecfbf8;
+    --ring-track: #e2eceb;
+
+    /* 5-Tier Rating Palette (Exact Spec Bands) */
+    --tier-poor: #fb4749;
+    --tier-poor-ink: #c81e24;
+    --tier-poor-bg: rgb(251 71 73 / 0.12);
+    --tier-below: #feaa2d;
+    --tier-below-ink: #b45309;
+    --tier-below-bg: rgb(254 170 45 / 0.16);
+    --tier-average: #fdcd32;
+    --tier-average-ink: #926000;
+    --tier-average-bg: rgb(253 205 50 / 0.20);
+    --tier-good: #92e21e;
+    --tier-good-ink: #5a9508;
+    --tier-good-bg: rgb(146 226 30 / 0.16);
+    --tier-best: #03f0be;
+    --tier-best-deep: #00d797;
+    --tier-best-ink: #008a66;
+    --tier-best-bg: rgb(3 240 190 / 0.16);
+
+    /* Dialog & Notification Surfaces */
+    --color-backdrop: rgb(11 21 40 / 0.48);
+    --shadow-modal:
+      0 28px 64px -16px rgb(11 21 40 / 0.26),
+      0 8px 20px -6px rgb(11 21 40 / 0.12);
+
+    /* Monogram Placeholder Surfaces */
+    --monogram-text: #ffffff;
+    --monogram-teal: #0d4f4b;
+    --monogram-navy: #0f2744;
+    --monogram-forest: #1f4a1e;
+
+    /* Typography (14px minimum across standard UI text) */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.0625rem;
+    --text-lg: 1.1875rem;
+    --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    --text-stat: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
+    --text-score: 1.875rem;
+    --text-hero: clamp(2.375rem, 1.7rem + 2.8vw, 4.125rem);
+    --leading-hero: 1.06;
+    --leading-tight: 1.2;
+    --leading-base: 1.55;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+
+    /* Spacing Scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.75rem;
+
+    /* Layout & Tap Targets */
+    --container-max: 75rem;
+    --container-narrow: 46rem;
+    --header-height: 4.5rem;
+    --tap-target: 2.75rem;
+
+    /* Border Radii */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-pill: 9999px;
+
+    /* Flat-Neomorphic Soft Shadows (Zero 3D Bevels) */
+    --shadow-header: 0 1px 0 rgb(11 21 40 / 0.06);
+    --shadow-btn-white:
+      0 8px 20px -6px rgb(11 21 40 / 0.12),
+      0 2px 6px -2px rgb(11 21 40 / 0.06);
+    --shadow-btn-brand:
+      0 10px 24px -8px rgb(3 240 190 / 0.55),
+      0 3px 8px -2px rgb(0 215 151 / 0.28);
+    --shadow-switcher:
+      0 8px 22px -8px rgb(11 21 40 / 0.10),
+      0 1px 3px rgb(11 21 40 / 0.04);
+    --shadow-search:
+      0 18px 40px -12px rgb(11 21 40 / 0.12),
+      0 4px 12px -2px rgb(11 21 40 / 0.05);
+    --shadow-card:
+      0 22px 48px -14px rgb(11 21 40 / 0.12),
+      0 6px 16px -4px rgb(11 21 40 / 0.05);
+    --shadow-pill:
+      0 4px 12px -2px rgb(11 21 40 / 0.09),
+      0 1px 2px rgb(11 21 40 / 0.04);
+    --shadow-ring-dial:
+      -4px -4px 10px rgb(255 255 255 / 0.85),
+      6px 8px 18px rgb(11 21 40 / 0.11),
+      2px 3px 6px rgb(11 21 40 / 0.06),
+      0 0 0 1px rgb(11 21 40 / 0.04);
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 220ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Layering */
+    --z-header: 100;
+    --z-dropdown: 150;
+    --z-modal: 200;
+  }
+}
