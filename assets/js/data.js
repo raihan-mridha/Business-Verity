@@ -36,6 +36,7 @@
  * @property {string} name
  * @property {'businesses' | 'products'} scope
  * @property {string} subtitle
+ * @property {string} domain
  * @property {string} monogram
  * @property {'teal' | 'navy' | 'forest'} monogramTheme
  * @property {boolean} verified
@@ -93,6 +94,7 @@ export const BUSINESSES = [
     name: 'Northstar Cloud',
     scope: 'businesses',
     subtitle: 'Cloud Infrastructure',
+    domain: 'northstarcloud.com',
     monogram: 'NC',
     monogramTheme: 'teal',
     verified: true,
@@ -150,9 +152,10 @@ export const BUSINESSES = [
   },
   {
     id: 'kestrel-nomad-pack',
-    name: 'Kestrel Nomad Pack',
+    name: 'Kestrel Nomad',
     scope: 'products',
     subtitle: 'Travel & Carry Gear',
+    domain: 'kestrelnomad.com',
     monogram: 'KN',
     monogramTheme: 'navy',
     verified: true,
@@ -213,6 +216,7 @@ export const BUSINESSES = [
     name: 'CedarEdge Hosting',
     scope: 'businesses',
     subtitle: 'Managed Web Hosting',
+    domain: 'cedaredgehosting.com',
     monogram: 'CE',
     monogramTheme: 'forest',
     verified: true,

@@ -541,7 +541,7 @@
     }
   }
 
-  /* Business Profile Card (White Frame + Exact #ECFBF8 16:9 Cover) */
+  /* Business Profile Card */
   .card-host {
     container-type: inline-size;
   }
@@ -550,61 +550,47 @@
     display: flex;
     flex-direction: column;
     block-size: 100%;
-    padding: var(--space-3);
+    padding-block: 1.375rem 1.25rem;
+    padding-inline: 1.25rem;
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-card);
 
-    & .profile-card__cover {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      display: grid;
-      place-items: center;
-      padding: var(--space-3);
-      border-radius: var(--radius-lg);
-      background-color: var(--cover-bg);
-      overflow: hidden;
+    & .profile-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-inline-start: var(--space-1);
     }
 
-    & .profile-card__verified {
-      position: absolute;
-      inset-block-start: var(--space-2);
-      inset-inline-end: var(--space-2);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      padding-block: 0.3125rem;
-      padding-inline: 0.75rem;
-      background-color: var(--verified-badge-bg);
-      border: 1px solid var(--verified-badge-border);
-      border-radius: var(--radius-pill);
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      line-height: 1.2;
-      color: var(--verified-badge-ink);
+    & .profile-card__identity {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
-      & .icon {
-        inline-size: 1.0625rem;
-        block-size: 1.0625rem;
-      }
+    & .profile-card__logo {
+      position: relative;
+      display: inline-flex;
+      margin-block: 0.125rem 0.9375rem;
     }
 
     & .profile-card__monogram {
-      position: absolute;
-      inset-block-end: var(--space-2);
-      inset-inline-start: var(--space-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border: 3px solid var(--color-surface);
-      border-radius: var(--radius-md);
-      font-size: var(--text-base);
+      inline-size: 4rem;
+      block-size: 4rem;
+      border-radius: 1.0625rem;
+      font-size: 1.75rem;
       font-weight: var(--weight-bold);
+      line-height: 1;
+      letter-spacing: -0.02em;
       color: var(--monogram-text);
-      box-shadow: var(--shadow-pill);
 
       &.profile-card__monogram--teal {
         background-color: var(--monogram-teal);
@@ -619,79 +605,85 @@
       }
     }
 
-    & .profile-card__body {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      padding-block: var(--space-4) var(--space-1);
-      padding-inline: var(--space-2);
-    }
-
-    & .profile-card__identity {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    & .profile-card__title-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
-
-    & .profile-card__title {
-      font-size: var(--text-xl);
-      font-weight: var(--weight-bold);
-      line-height: var(--leading-tight);
-      letter-spacing: -0.015em;
-      color: var(--color-text);
-    }
-
-    & .profile-card__verified-icon {
+    & .profile-card__verified-seal {
+      position: absolute;
+      inset-block-start: -0.375rem;
+      inset-inline-end: -0.375rem;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      border-radius: var(--radius-pill);
-      background-color: var(--color-brand);
-      color: var(--color-surface);
+    }
+
+    & .profile-card__verified-svg {
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+
+    & .profile-card__meta {
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+
+    & .profile-card__title {
+      font-size: clamp(1.125rem, 5.1cqi, 1.25rem);
+      font-weight: var(--weight-bold);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--color-text);
+      text-wrap: normal;
     }
 
     & .profile-card__subtitle {
+      margin-block-start: 0.375rem;
+      font-size: 0.9375rem;
+      font-weight: var(--weight-regular);
+      line-height: 1.3;
+      color: var(--card-subtitle);
+    }
+
+    & .profile-card__domain {
+      margin-block-start: 0.3125rem;
       font-size: var(--text-sm);
-      color: var(--color-text-muted);
+      font-weight: var(--weight-regular);
+      line-height: 1.3;
+      color: var(--card-domain);
     }
 
     & .profile-card__stats {
-      margin: 0;
+      margin-block: 1.375rem 1.75rem;
+      margin-inline: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-block: var(--space-3);
-      padding-inline: var(--space-1);
-      background-color: var(--color-surface-subtle);
-      border-radius: var(--radius-md);
+      padding-block: 1.125rem;
+      padding-inline: 0.25rem;
+      background-color: var(--card-stats-bg);
+      border-radius: 0.875rem;
     }
 
     & .profile-card__stat {
       display: flex;
       flex-direction: column-reverse;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      gap: var(--space-1);
-      padding-inline: var(--space-1);
+      gap: 0.3125rem;
+      padding-block: 0.125rem;
+      padding-inline: 0.25rem;
 
       & + .profile-card__stat {
-        border-inline-start: 1px solid var(--color-border);
+        border-inline-start: 1px solid var(--card-stats-divider);
       }
     }
 
     & .profile-card__stat-value {
       margin: 0;
-      font-size: var(--text-stat);
-      font-weight: var(--weight-extrabold);
+      font-size: 1.3125rem;
+      font-weight: var(--weight-bold);
       line-height: 1.15;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
@@ -700,35 +692,45 @@
     }
 
     & .profile-card__stat-label {
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
+      font-size: 0.84375rem;
+      font-weight: var(--weight-regular);
+      line-height: 1.25;
+      color: var(--card-stat-label);
       white-space: nowrap;
     }
 
     & .profile-card__cta {
       margin-block-start: auto;
-      min-block-size: 3rem;
-      font-size: var(--text-base);
+      min-block-size: 3.25rem;
+      padding-block: 0.75rem;
+      gap: var(--space-2);
+      font-size: 1.125rem;
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-card-cta);
+
+      & .icon {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        stroke-width: 2.3;
+      }
     }
   }
 
   /* Circular Rounded-Cap SVG Score Ring & Tier Pill */
   .score-ring {
     position: relative;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 8.5rem;
-      block-size: 8.5rem;
-      padding: 0;
+      inline-size: 7.125rem;
+      block-size: 7.125rem;
       display: grid;
       place-items: center;
-      border-radius: var(--radius-pill);
-      background-color: var(--color-surface);
-      box-shadow: var(--shadow-ring-dial);
     }
 
     & .score-ring__svg {
@@ -738,18 +740,18 @@
     }
 
     & .score-ring__track {
-      fill: var(--color-surface);
+      fill: none;
       stroke: var(--ring-track);
-      stroke-width: 14;
+      stroke-width: 11.5;
     }
 
     & .score-ring__arc {
       fill: none;
       stroke: var(--tier-best);
-      stroke-width: 14;
+      stroke-width: 11.5;
       stroke-linecap: round;
-      stroke-dasharray: 320.44;
-      stroke-dashoffset: 320.44;
+      stroke-dasharray: 326.73;
+      stroke-dashoffset: 326.73;
     }
 
     & .score-ring__readout {
@@ -768,7 +770,7 @@
     }
 
     & .score-ring__value {
-      font-size: var(--text-score);
+      font-size: 1.875rem;
       font-weight: var(--weight-extrabold);
       line-height: 1;
       letter-spacing: -0.04em;
@@ -776,37 +778,40 @@
     }
 
     & .score-ring__denom {
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      color: var(--color-text-muted);
+      font-size: 0.9375rem;
+      font-weight: var(--weight-regular);
+      line-height: 1;
+      color: var(--card-subtitle);
     }
 
     & .score-ring__pill {
       position: relative;
       z-index: 1;
-      margin-block-start: -0.9375rem;
-      min-inline-size: 6.25rem;
+      margin-block-start: -1.0625rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.3125rem;
+      gap: 0.25rem;
       padding-block: 0.25rem;
-      padding-inline: 0.6875rem;
+      padding-inline: 0.5625rem;
       background-color: var(--color-surface);
+      border: 1px solid var(--tier-best-pill-border);
       border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-pill);
-      font-size: var(--text-xs);
+      box-shadow: var(--shadow-pill-best);
+      font-size: 0.65625rem;
       font-weight: var(--weight-bold);
-      line-height: 1.2;
-      letter-spacing: 0.04em;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       white-space: nowrap;
 
       & .icon {
-        inline-size: 0.8125rem;
-        block-size: 0.8125rem;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
         fill: currentColor;
-        stroke: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
       }
     }
 
@@ -817,10 +822,8 @@
 
       & .score-ring__pill {
         color: var(--tier-best-ink);
-
-        & .icon {
-          color: var(--tier-best);
-        }
+        border-color: var(--tier-best-pill-border);
+        box-shadow: var(--shadow-pill-best);
       }
     }
 
@@ -831,27 +834,58 @@
 
       & .score-ring__pill {
         color: var(--tier-good-ink);
-
-        & .icon {
-          color: var(--tier-good);
-        }
+        border-color: var(--tier-good-pill-border);
+        box-shadow: var(--shadow-pill-good);
       }
     }
 
     &.score-ring--93 .score-ring__arc {
-      stroke-dashoffset: 22.43;
+      stroke-dashoffset: 31;
     }
 
     &.score-ring--87 .score-ring__arc {
-      stroke-dashoffset: 41.66;
+      stroke-dashoffset: 50;
     }
 
     &.score-ring--75 .score-ring__arc {
-      stroke-dashoffset: 80.11;
+      stroke-dashoffset: 90;
     }
   }
 
-  @container (max-width: 21rem) {
+  @container (max-width: 21.5rem) {
+    .profile-card {
+      padding-inline: var(--space-4);
+
+      & .profile-card__title {
+        font-size: 1.125rem;
+      }
+
+      & .profile-card__stat-value {
+        font-size: 1.125rem;
+      }
+
+      & .profile-card__stat-label {
+        font-size: var(--text-xs);
+      }
+    }
+
+    .score-ring {
+      & .score-ring__dial {
+        inline-size: 6.25rem;
+        block-size: 6.25rem;
+      }
+
+      & .score-ring__value {
+        font-size: 1.5625rem;
+      }
+
+      & .score-ring__pill {
+        padding-inline: 0.5rem;
+      }
+    }
+  }
+
+  @container (max-width: 18rem) {
     .profile-card .profile-card__stats {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
@@ -859,7 +893,7 @@
 
     .profile-card .profile-card__stat + .profile-card__stat {
       border-inline-start: 0;
-      border-block-start: 1px solid var(--color-border);
+      border-block-start: 1px solid var(--card-stats-divider);
       padding-block-start: var(--space-2);
     }
   }

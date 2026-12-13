@@ -195,7 +195,8 @@ function runSearch() {
     const textOk =
       !normalized ||
       business.name.toLowerCase().includes(normalized) ||
-      business.subtitle.toLowerCase().includes(normalized);
+      business.subtitle.toLowerCase().includes(normalized) ||
+      business.domain.toLowerCase().includes(normalized);
     return scopeOk && textOk;
   });
 

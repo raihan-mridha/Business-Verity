@@ -18,9 +18,23 @@
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
       <path d="m9 12 2 2 4-4"></path>
     </symbol>
-    <symbol id="icon-verified-shield" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
-      <path fill="none" stroke="var(--color-surface)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m8.75 12 2.25 2.25 4.5-4.5"></path>
+    <symbol id="icon-badge-check" viewBox="-2 -2 28 28">
+      <path
+        fill="var(--color-brand)"
+        stroke="var(--color-surface)"
+        stroke-width="3.2"
+        stroke-linejoin="round"
+        paint-order="stroke fill"
+        d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+      ></path>
+      <path
+        fill="none"
+        stroke="var(--color-surface)"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m8.8 12.2 2.2 2.2 4.3-4.5"
+      ></path>
     </symbol>
     <symbol id="icon-shield-alert" viewBox="0 0 24 24">
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -194,17 +208,27 @@
           <div class="profile-grid">
             <div class="card-host">
               <article class="profile-card">
-                <div class="profile-card__cover">
-                  <span class="profile-card__verified">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-verified-shield"></use></svg>
-                    <span>Verified</span>
-                  </span>
+                <div class="profile-card__header">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__logo">
+                      <span class="profile-card__monogram profile-card__monogram--teal" aria-hidden="true">NC</span>
+                      <span class="profile-card__verified-seal" title="Verified business" aria-label="Verified business">
+                        <svg class="profile-card__verified-svg" aria-hidden="true"><use href="#icon-badge-check"></use></svg>
+                      </span>
+                    </div>
+
+                    <div class="profile-card__meta">
+                      <h2 class="profile-card__title">Northstar Cloud</h2>
+                      <p class="profile-card__subtitle">Cloud Infrastructure</p>
+                      <p class="profile-card__domain">northstarcloud.com</p>
+                    </div>
+                  </div>
 
                   <div class="score-ring score-ring--best score-ring--93" aria-label="Score 9.3 out of 10, Rated Best">
                     <div class="score-ring__dial">
                       <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="51"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="51"></circle>
+                        <circle class="score-ring__track" cx="60" cy="60" r="52"></circle>
+                        <circle class="score-ring__arc" cx="60" cy="60" r="52"></circle>
                       </svg>
                       <div class="score-ring__readout">
                         <span class="score-ring__pair">
@@ -218,62 +242,58 @@
                       <span>Rated Best</span>
                     </span>
                   </div>
-
-                  <span class="profile-card__monogram profile-card__monogram--teal" aria-hidden="true">NC</span>
                 </div>
 
-                <div class="profile-card__body">
-                  <div class="profile-card__identity">
-                    <div class="profile-card__title-row">
-                      <h2 class="profile-card__title">Northstar Cloud</h2>
-                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
-                      </span>
-                    </div>
-                    <p class="profile-card__subtitle">Cloud Infrastructure</p>
+                <dl class="profile-card__stats">
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Reviews</dt>
+                    <dd class="profile-card__stat-value">418</dd>
                   </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Verified Proof</dt>
+                    <dd class="profile-card__stat-value">100%</dd>
+                  </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Active</dt>
+                    <dd class="profile-card__stat-value">6 yrs</dd>
+                  </div>
+                </dl>
 
-                  <dl class="profile-card__stats">
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Reviews</dt>
-                      <dd class="profile-card__stat-value">418</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Verified Proof</dt>
-                      <dd class="profile-card__stat-value">100%</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Active</dt>
-                      <dd class="profile-card__stat-value">6 yrs</dd>
-                    </div>
-                  </dl>
-
-                  <button
-                    type="button"
-                    class="btn btn--primary btn--block profile-card__cta"
-                    data-action="open-breakdown"
-                    data-business-id="northstar-cloud"
-                  >
-                    <span>Visit Profile</span>
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="btn btn--primary btn--block profile-card__cta"
+                  data-action="open-breakdown"
+                  data-business-id="northstar-cloud"
+                >
+                  <span>Visit Profile</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
               </article>
             </div>
 
             <div class="card-host">
               <article class="profile-card">
-                <div class="profile-card__cover">
-                  <span class="profile-card__verified">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-verified-shield"></use></svg>
-                    <span>Verified</span>
-                  </span>
+                <div class="profile-card__header">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__logo">
+                      <span class="profile-card__monogram profile-card__monogram--navy" aria-hidden="true">KN</span>
+                      <span class="profile-card__verified-seal" title="Verified business" aria-label="Verified business">
+                        <svg class="profile-card__verified-svg" aria-hidden="true"><use href="#icon-badge-check"></use></svg>
+                      </span>
+                    </div>
+
+                    <div class="profile-card__meta">
+                      <h2 class="profile-card__title">Kestrel Nomad</h2>
+                      <p class="profile-card__subtitle">Travel &amp; Carry Gear</p>
+                      <p class="profile-card__domain">kestrelnomad.com</p>
+                    </div>
+                  </div>
 
                   <div class="score-ring score-ring--best score-ring--87" aria-label="Score 8.7 out of 10, Rated Best">
                     <div class="score-ring__dial">
                       <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="51"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="51"></circle>
+                        <circle class="score-ring__track" cx="60" cy="60" r="52"></circle>
+                        <circle class="score-ring__arc" cx="60" cy="60" r="52"></circle>
                       </svg>
                       <div class="score-ring__readout">
                         <span class="score-ring__pair">
@@ -287,62 +307,58 @@
                       <span>Rated Best</span>
                     </span>
                   </div>
-
-                  <span class="profile-card__monogram profile-card__monogram--navy" aria-hidden="true">KN</span>
                 </div>
 
-                <div class="profile-card__body">
-                  <div class="profile-card__identity">
-                    <div class="profile-card__title-row">
-                      <h2 class="profile-card__title">Kestrel Nomad Pack</h2>
-                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
-                      </span>
-                    </div>
-                    <p class="profile-card__subtitle">Travel &amp; Carry Gear</p>
+                <dl class="profile-card__stats">
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Reviews</dt>
+                    <dd class="profile-card__stat-value">286</dd>
                   </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Verified Proof</dt>
+                    <dd class="profile-card__stat-value">98%</dd>
+                  </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Active</dt>
+                    <dd class="profile-card__stat-value">4 yrs</dd>
+                  </div>
+                </dl>
 
-                  <dl class="profile-card__stats">
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Reviews</dt>
-                      <dd class="profile-card__stat-value">286</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Verified Proof</dt>
-                      <dd class="profile-card__stat-value">98%</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Active</dt>
-                      <dd class="profile-card__stat-value">4 yrs</dd>
-                    </div>
-                  </dl>
-
-                  <button
-                    type="button"
-                    class="btn btn--primary btn--block profile-card__cta"
-                    data-action="open-breakdown"
-                    data-business-id="kestrel-nomad-pack"
-                  >
-                    <span>Visit Profile</span>
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="btn btn--primary btn--block profile-card__cta"
+                  data-action="open-breakdown"
+                  data-business-id="kestrel-nomad-pack"
+                >
+                  <span>Visit Profile</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
               </article>
             </div>
 
             <div class="card-host">
               <article class="profile-card">
-                <div class="profile-card__cover">
-                  <span class="profile-card__verified">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-verified-shield"></use></svg>
-                    <span>Verified</span>
-                  </span>
+                <div class="profile-card__header">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__logo">
+                      <span class="profile-card__monogram profile-card__monogram--forest" aria-hidden="true">CE</span>
+                      <span class="profile-card__verified-seal" title="Verified business" aria-label="Verified business">
+                        <svg class="profile-card__verified-svg" aria-hidden="true"><use href="#icon-badge-check"></use></svg>
+                      </span>
+                    </div>
+
+                    <div class="profile-card__meta">
+                      <h2 class="profile-card__title">CedarEdge Hosting</h2>
+                      <p class="profile-card__subtitle">Managed Web Hosting</p>
+                      <p class="profile-card__domain">cedaredgehosting.com</p>
+                    </div>
+                  </div>
 
                   <div class="score-ring score-ring--good score-ring--75" aria-label="Score 7.5 out of 10, Rated Good">
                     <div class="score-ring__dial">
                       <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="51"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="51"></circle>
+                        <circle class="score-ring__track" cx="60" cy="60" r="52"></circle>
+                        <circle class="score-ring__arc" cx="60" cy="60" r="52"></circle>
                       </svg>
                       <div class="score-ring__readout">
                         <span class="score-ring__pair">
@@ -356,46 +372,32 @@
                       <span>Rated Good</span>
                     </span>
                   </div>
-
-                  <span class="profile-card__monogram profile-card__monogram--forest" aria-hidden="true">CE</span>
                 </div>
 
-                <div class="profile-card__body">
-                  <div class="profile-card__identity">
-                    <div class="profile-card__title-row">
-                      <h2 class="profile-card__title">CedarEdge Hosting</h2>
-                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
-                      </span>
-                    </div>
-                    <p class="profile-card__subtitle">Managed Web Hosting</p>
+                <dl class="profile-card__stats">
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Reviews</dt>
+                    <dd class="profile-card__stat-value">194</dd>
                   </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Verified Proof</dt>
+                    <dd class="profile-card__stat-value">96%</dd>
+                  </div>
+                  <div class="profile-card__stat">
+                    <dt class="profile-card__stat-label">Active</dt>
+                    <dd class="profile-card__stat-value">5 yrs</dd>
+                  </div>
+                </dl>
 
-                  <dl class="profile-card__stats">
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Reviews</dt>
-                      <dd class="profile-card__stat-value">194</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Verified Proof</dt>
-                      <dd class="profile-card__stat-value">96%</dd>
-                    </div>
-                    <div class="profile-card__stat">
-                      <dt class="profile-card__stat-label">Active</dt>
-                      <dd class="profile-card__stat-value">5 yrs</dd>
-                    </div>
-                  </dl>
-
-                  <button
-                    type="button"
-                    class="btn btn--primary btn--block profile-card__cta"
-                    data-action="open-breakdown"
-                    data-business-id="cedaredge-hosting"
-                  >
-                    <span>Visit Profile</span>
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="btn btn--primary btn--block profile-card__cta"
+                  data-action="open-breakdown"
+                  data-business-id="cedaredge-hosting"
+                >
+                  <span>Visit Profile</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
               </article>
             </div>
           </div>

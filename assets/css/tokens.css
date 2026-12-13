@@ -20,15 +20,17 @@
     --color-brand-badge-ink: #0a7e63;
     --color-focus: #00b88a;
 
-    /* Hero Side-Mint Glows & Exact Card Cover Color */
+    /* Hero Side-Mint Glows & Profile Card Tokens */
     --hero-glow-left: rgb(3 240 190 / 0.22);
     --hero-glow-right: rgb(0 215 151 / 0.28);
     --hero-base: #ffffff;
-    --cover-bg: #ecfbf8;
-    --ring-track: #eef2f6;
-    --verified-badge-bg: rgb(255 255 255 / 0.22);
-    --verified-badge-border: rgb(4 155 106 / 0.20);
-    --verified-badge-ink: #049b6a;
+    --ring-track: #f2f3f6;
+    --card-border: rgb(15 23 42 / 0.04);
+    --card-subtitle: #424854;
+    --card-domain: #7a7c88;
+    --card-stats-bg: #f6f5fa;
+    --card-stats-divider: #e2e1e9;
+    --card-stat-label: #424450;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -43,10 +45,12 @@
     --tier-good: #92e21e;
     --tier-good-ink: #5a9508;
     --tier-good-bg: rgb(146 226 30 / 0.16);
+    --tier-good-pill-border: rgb(146 226 30 / 0.35);
     --tier-best: #03f0be;
     --tier-best-deep: #00d797;
-    --tier-best-ink: #008a66;
+    --tier-best-ink: #009c7e;
     --tier-best-bg: rgb(3 240 190 / 0.16);
+    --tier-best-pill-border: #d7eeea;
 
     /* Dialog & Notification Surfaces */
     --color-backdrop: rgb(11 21 40 / 0.48);
@@ -57,7 +61,7 @@
     /* Monogram Placeholder Surfaces */
     --monogram-text: #ffffff;
     --monogram-teal: #0d4f4b;
-    --monogram-navy: #0f2744;
+    --monogram-navy: #01516a;
     --monogram-forest: #1f4a1e;
 
     /* Typography (14px minimum across standard UI text) */
@@ -119,14 +123,20 @@
       0 18px 40px -12px rgb(11 21 40 / 0.12),
       0 4px 12px -2px rgb(11 21 40 / 0.05);
     --shadow-card:
-      0 22px 48px -14px rgb(11 21 40 / 0.12),
-      0 6px 16px -4px rgb(11 21 40 / 0.05);
+      0 18px 44px -10px rgb(15 23 42 / 0.11),
+      0 4px 14px -2px rgb(15 23 42 / 0.05);
+    --shadow-card-cta:
+      0 12px 24px -6px rgb(3 240 190 / 0.44),
+      0 4px 10px -2px rgb(0 215 151 / 0.20);
     --shadow-pill:
       0 4px 12px -2px rgb(11 21 40 / 0.09),
       0 1px 2px rgb(11 21 40 / 0.04);
-    --shadow-ring-dial:
-      0 10px 26px -6px rgb(11 21 40 / 0.14),
-      0 3px 8px -2px rgb(11 21 40 / 0.06);
+    --shadow-pill-best:
+      0 6px 14px -2px rgb(3 240 190 / 0.24),
+      0 2px 6px -1px rgb(11 21 40 / 0.05);
+    --shadow-pill-good:
+      0 6px 14px -2px rgb(146 226 30 / 0.24),
+      0 2px 6px -1px rgb(11 21 40 / 0.05);
 
     /* Motion */
     --duration-fast: 150ms;
