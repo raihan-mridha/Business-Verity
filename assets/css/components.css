@@ -597,8 +597,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 2.625rem;
-      block-size: 2.625rem;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 3px solid var(--color-surface);
       border-radius: var(--radius-md);
       font-size: var(--text-base);
       font-weight: var(--weight-bold);
@@ -719,9 +720,9 @@
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 8rem;
-      block-size: 8rem;
-      padding: 0.25rem;
+      inline-size: 8.5rem;
+      block-size: 8.5rem;
+      padding: 0;
       display: grid;
       place-items: center;
       border-radius: var(--radius-pill);
@@ -738,13 +739,13 @@
     & .score-ring__track {
       fill: var(--color-surface);
       stroke: var(--ring-track);
-      stroke-width: 11;
+      stroke-width: 14;
     }
 
     & .score-ring__arc {
       fill: none;
       stroke: var(--tier-best);
-      stroke-width: 11;
+      stroke-width: 14;
       stroke-linecap: round;
       stroke-dasharray: 320.44;
       stroke-dashoffset: 320.44;
