@@ -3,13 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Verity</title>
-  <meta name="description" content="Business Verity — verified business reviews and scam checks.">
+  <title>Business Verity — Human-Checked Reviews &amp; Scam Alerts</title>
+  <meta name="description" content="Business Verity — independent human-checked business reviews and evidence-backed scam alerts.">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
 </head>
-<body>
-  <main>
-    <h1>Business Verity</h1>
-    <p>Starter shell deployed on Cloudflare Workers Static Assets.</p>
+<body class="page">
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="icon-shield-check" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <path d="m9 12 2 2 4-4"></path>
+    </symbol>
+    <symbol id="icon-shield-alert" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <path d="M12 8v4"></path>
+      <path d="M12 16h.01"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"></path>
+      <path d="m12 5 7 7-7 7"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"></path>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <a class="navbar__brand" href="/">
+          <span class="navbar__logo-mark" aria-hidden="true">
+            <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+          </span>
+          <span>Business Verity</span>
+        </a>
+
+        <nav class="navbar__nav" aria-label="Primary">
+          <ul class="navbar__list">
+            <li><a class="navbar__link" href="#businesses">Businesses</a></li>
+            <li><a class="navbar__link" href="#scam-tracker">Scam Tracker</a></li>
+            <li><a class="navbar__link" href="#top-ranked">Top Ranked</a></li>
+            <li><a class="navbar__link" href="#for-businesses">For Businesses</a></li>
+            <li><a class="navbar__link" href="#how-it-works">How It Works</a></li>
+          </ul>
+        </nav>
+
+        <div class="navbar__actions">
+          <a class="btn btn--secondary" href="#report-scam">Report a scam</a>
+          <a class="btn btn--primary" href="#write-review">Write a review</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+          <header class="hero__header">
+            <h1 id="hero-title" class="hero__title">Check before you trust.</h1>
+            <p class="hero__lead">Human-checked reviews &amp; scam alerts.</p>
+          </header>
+
+          <div class="hero__search">
+            <div class="search-switcher" role="tablist" aria-label="Search mode">
+              <button
+                type="button"
+                class="search-switcher__tab search-switcher__tab--active"
+                role="tab"
+                aria-selected="true"
+              >
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <span>Reviews &amp; Ratings</span>
+              </button>
+              <button
+                type="button"
+                class="search-switcher__tab"
+                role="tab"
+                aria-selected="false"
+              >
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                <span>Check for Scam</span>
+              </button>
+            </div>
+
+            <form class="search-bar" action="#businesses" method="get" role="search" aria-label="Search Business Verity">
+              <div class="search-bar__scope">
+                <label class="sr-only" for="search-scope">Filter search type</label>
+                <select id="search-scope" name="scope" class="search-bar__select">
+                  <option value="all" selected>Select</option>
+                  <option value="businesses">Businesses</option>
+                  <option value="products">Products</option>
+                </select>
+                <svg class="icon icon--sm search-bar__chevron" aria-hidden="true">
+                  <use href="#icon-chevron-down"></use>
+                </svg>
+              </div>
+
+              <div class="search-bar__field">
+                <svg class="icon search-bar__icon" aria-hidden="true">
+                  <use href="#icon-search"></use>
+                </svg>
+                <label class="sr-only" for="search-query">Search a business or product</label>
+                <input
+                  id="search-query"
+                  name="q"
+                  type="search"
+                  class="search-bar__input"
+                  placeholder="Search a business or product...."
+                  autocomplete="off"
+                >
+              </div>
+
+              <button type="submit" class="btn btn--primary search-bar__submit">
+                <span>Check Truth</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="businesses" class="section featured-profiles" aria-label="Featured business profiles">
+      <div class="container">
+        <div class="featured-profiles__inner">
+          <ul class="score-legend" aria-label="Score rating tiers">
+            <li class="score-legend__item">
+              <span class="score-legend__dot score-legend__dot--best" aria-hidden="true"></span>
+              <span>8–10 Best</span>
+            </li>
+            <li class="score-legend__item">
+              <span class="score-legend__dot score-legend__dot--good" aria-hidden="true"></span>
+              <span>6–7.9 Good</span>
+            </li>
+            <li class="score-legend__item">
+              <span class="score-legend__dot score-legend__dot--average" aria-hidden="true"></span>
+              <span>4–5.9 Average</span>
+            </li>
+            <li class="score-legend__item">
+              <span class="score-legend__dot score-legend__dot--below" aria-hidden="true"></span>
+              <span>2–3.9 Below Avg</span>
+            </li>
+            <li class="score-legend__item">
+              <span class="score-legend__dot score-legend__dot--poor" aria-hidden="true"></span>
+              <span>1–1.9 Poor</span>
+            </li>
+          </ul>
+
+          <div class="profile-grid">
+            <div class="card-host">
+              <article class="profile-card">
+                <div class="profile-card__cover">
+                  <span class="profile-card__verified">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+                    <span>Verified</span>
+                  </span>
+
+                  <div class="score-ring score-ring--best score-ring--93" aria-label="Score 9.3 out of 10, Rated Best">
+                    <div class="score-ring__dial">
+                      <div class="score-ring__core">
+                        <span class="score-ring__value">9.3</span>
+                        <span class="score-ring__denom">/10</span>
+                      </div>
+                    </div>
+                    <span class="score-ring__pill">
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                      <span>Rated Best</span>
+                    </span>
+                  </div>
+
+                  <span class="profile-card__monogram profile-card__monogram--teal" aria-hidden="true">NC</span>
+                </div>
+
+                <div class="profile-card__body">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__title-row">
+                      <h2 class="profile-card__title">Northstar Cloud</h2>
+                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      </span>
+                    </div>
+                    <p class="profile-card__subtitle">Cloud Infrastructure</p>
+                  </div>
+
+                  <dl class="profile-card__stats">
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Reviews</dt>
+                      <dd class="profile-card__stat-value">418</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Verified Proof</dt>
+                      <dd class="profile-card__stat-value">100%</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Active</dt>
+                      <dd class="profile-card__stat-value">6 yrs</dd>
+                    </div>
+                  </dl>
+
+                  <a class="btn btn--primary btn--block profile-card__cta" href="#northstar-cloud">
+                    <span>Visit Profile</span>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-host">
+              <article class="profile-card">
+                <div class="profile-card__cover">
+                  <span class="profile-card__verified">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+                    <span>Verified</span>
+                  </span>
+
+                  <div class="score-ring score-ring--best score-ring--87" aria-label="Score 8.7 out of 10, Rated Best">
+                    <div class="score-ring__dial">
+                      <div class="score-ring__core">
+                        <span class="score-ring__value">8.7</span>
+                        <span class="score-ring__denom">/10</span>
+                      </div>
+                    </div>
+                    <span class="score-ring__pill">
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                      <span>Rated Best</span>
+                    </span>
+                  </div>
+
+                  <span class="profile-card__monogram profile-card__monogram--navy" aria-hidden="true">KN</span>
+                </div>
+
+                <div class="profile-card__body">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__title-row">
+                      <h2 class="profile-card__title">Kestrel Nomad Pack</h2>
+                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      </span>
+                    </div>
+                    <p class="profile-card__subtitle">Travel &amp; Carry Gear</p>
+                  </div>
+
+                  <dl class="profile-card__stats">
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Reviews</dt>
+                      <dd class="profile-card__stat-value">286</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Verified Proof</dt>
+                      <dd class="profile-card__stat-value">98%</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Active</dt>
+                      <dd class="profile-card__stat-value">4 yrs</dd>
+                    </div>
+                  </dl>
+
+                  <a class="btn btn--primary btn--block profile-card__cta" href="#kestrel-nomad-pack">
+                    <span>Visit Profile</span>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-host">
+              <article class="profile-card">
+                <div class="profile-card__cover">
+                  <span class="profile-card__verified">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+                    <span>Verified</span>
+                  </span>
+
+                  <div class="score-ring score-ring--good score-ring--75" aria-label="Score 7.5 out of 10, Rated Good">
+                    <div class="score-ring__dial">
+                      <div class="score-ring__core">
+                        <span class="score-ring__value">7.5</span>
+                        <span class="score-ring__denom">/10</span>
+                      </div>
+                    </div>
+                    <span class="score-ring__pill">
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                      <span>Rated Good</span>
+                    </span>
+                  </div>
+
+                  <span class="profile-card__monogram profile-card__monogram--forest" aria-hidden="true">CE</span>
+                </div>
+
+                <div class="profile-card__body">
+                  <div class="profile-card__identity">
+                    <div class="profile-card__title-row">
+                      <h2 class="profile-card__title">CedarEdge Hosting</h2>
+                      <span class="profile-card__verified-icon" title="Verified business" aria-label="Verified business">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      </span>
+                    </div>
+                    <p class="profile-card__subtitle">Managed Web Hosting</p>
+                  </div>
+
+                  <dl class="profile-card__stats">
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Reviews</dt>
+                      <dd class="profile-card__stat-value">194</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Verified Proof</dt>
+                      <dd class="profile-card__stat-value">96%</dd>
+                    </div>
+                    <div class="profile-card__stat">
+                      <dt class="profile-card__stat-label">Active</dt>
+                      <dd class="profile-card__stat-value">5 yrs</dd>
+                    </div>
+                  </dl>
+
+                  <a class="btn btn--primary btn--block profile-card__cta" href="#cedaredge-hosting">
+                    <span>Visit Profile</span>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer">
+        <p class="footer__copy">Business Verity — Independent evidence-first reviews &amp; scam alerts.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a class="footer__link" href="#main-content">Back to top</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
