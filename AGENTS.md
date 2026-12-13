@@ -2,12 +2,12 @@
 
 ## Core Stack & Boundaries
 * **Frontend:** Zero-build semantic HTML5, modern CSS (`tokens.css`, `@layer`, BEM), and Native ES Modules (`<script type="module">`) with root-absolute imports (`/assets/js/...`). No React, Vue, Tailwind, jQuery, inline `<script>`/`onclick`, or build pipelines.
-* **Backend:** Cloudflare Workers with Static Assets (`public/`), D1 (parameterized SQL + migrations), R2 (streamed UUID uploads), and Durable Objects.
+* **Backend:** Cloudflare Workers with Static Assets (`.`, protected by root `.assetsignore`), D1 (parameterized SQL + migrations), R2 (streamed UUID uploads), and Durable Objects.
 * **File Discipline:** Keep individual files under **25 KB** (~250–400 lines) with a hard cap of **60 KB** so edits stay fast and clean. Keep HTML, CSS, and JS in separate files.
 * **Project Contracts:** Always read and keep `CONTRACTS.md` synced (exact D1 column names, `/api/*` JSON shapes, and `data-feature` / event names) before editing code.
 
 ## Which Guide File to Apply (Load Only 1–3 Per Task)
-Keep `AGENTS.md`, `CONTRACTS.md`, and `docs/guide/` at the repository root—never inside `public/`.
+Keep `AGENTS.md`, `CONTRACTS.md`, `docs/guide/`, `src/`, and `wrangler.jsonc` at the repository root and excluded from static deployment via `.assetsignore`.
 * **Starting or structuring files:** `docs/guide/01-Architecture-and-File-Structure.md`
 * **Styling, colors, or UI layout:** `docs/guide/02-UI-Design-and-Token-System.md`
 * **Page transitions, modals, or UI speed:** `docs/guide/03-App-Speed-and-Native-UX.md`

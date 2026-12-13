@@ -19,8 +19,9 @@
 * Protect public forms (contact, registration, review submission, login) with Cloudflare Turnstile verification on the backend before writing to D1.
 * Enforce strict payload size limits and basic rate limiting on `/api/*` endpoints to protect D1 write quotas.
 
-#### 5. Static Security, CSP & Caching Headers (`public/_headers`)
-* Include a `public/_headers` file in every Cloudflare Workers Static Assets project:
+#### 5. Static Security, CSP, Caching Headers (`_headers`) & Root `.assetsignore`
+* **Root `.assetsignore` Protection:** Because Cloudflare Workers Static Assets serves from the repository root (`"directory": "."`), every project **must** maintain a root `.assetsignore` excluding non-static repo, config, doc, and Worker files (`.git`, `.github`, `.gitignore`, `.dev.vars`, `.wrangler`, `AGENTS.md`, `CONTRACTS.md`, `README.md`, `docs`, `src`, `wrangler.jsonc`, `*.zip`) so backend code, local env files, and documentation are never deployed as public assets.
+* Include a root `_headers` file in every Cloudflare Workers Static Assets project:
 ```text
 /*
   X-Frame-Options: DENY
@@ -43,4 +44,4 @@
 * **Turnstile CSP Addition:** On projects using Cloudflare Turnstile, add `https://challenges.cloudflare.com` to `script-src` and add `frame-src https://challenges.cloudflare.com`.
 * **Real-Time Media Note:** On voice, video, or live classroom projects, update `Permissions-Policy` to `camera=(self), microphone=(self), geolocation=()`.
 * **Testing New Third-Party Embeds:** Temporarily use `Content-Security-Policy-Report-Only` in staging/dev to spot blocked domains in DevTools Console before tightening `Content-Security-Policy`.
-* **API Routes Reminder:** `public/_headers` never applies to Worker `/api/*` responses—always set `X-Content-Type-Options: nosniff` and `Cache-Control: no-store` inside `src/lib/response.js`.
+* **API Routes Reminder:** `_headers` never applies to Worker `/api/*` responses—always set `X-Content-Type-Options: nosniff` and `Cache-Control: no-store` inside `src/lib/response.js`.

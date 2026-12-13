@@ -24,4 +24,4 @@
   * **Dialogs & Popovers:** Native `dialog.showModal()` / `dialog.close()` and HTML Popover API
 
 #### 5. Lightweight Type Clarity (JSDoc)
-* Add brief **JSDoc** annotations (`@param`, `@returns`, `@typedef`) on exported functions in `public/assets/js/core/`, `public/assets/js/features/`, and `src/routes/` so both humans and AI understand exact data shapes without needing a TypeScript build step.
+* Add brief **JSDoc** annotations (`@param`, `@returns`, `@typedef`) on exported functions in `assets/js/core/`, `assets/js/features/`, and `src/routes/` so both humans and AI understand exact data shapes without needing a TypeScript build step.

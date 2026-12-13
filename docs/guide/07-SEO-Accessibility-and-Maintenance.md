@@ -1,11 +1,11 @@
 ### 07. SEO, Accessibility & Maintenance Rules
 #### 1. Technical SEO Foundations
 * Every public HTML page must include a unique `<title>`, `<meta name="description">`, canonical `<link rel="canonical">`, and Open Graph tags (`og:title`, `og:description`, `og:image`).
-* Include valid `public/robots.txt` and `public/sitemap.xml` files on all public-facing websites.
+* Include valid `robots.txt` and `sitemap.xml` files at the repository root on all public-facing websites.
 * Use clean semantic landmarks (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`) and a single `<h1>` per page. Keep primary SEO text in static HTML—never hide main copy behind client-side JS rendering.
 
 #### 2. Media & Layout Stability (Zero CLS)
-* Serve images in modern formats (WebP or AVIF) compressed under 150 KB where practical, stored in `public/assets/img/`.
+* Serve images in modern formats (WebP or AVIF) compressed under 150 KB where practical, stored in `assets/img/`.
 * Include explicit `width` and `height` attributes on every `<img>` tag and `loading="lazy"` on below-the-fold images (use `fetchpriority="high"` on the main hero image only).
 * Reserve explicit `min-height` on shared `<site-header>`, `<site-footer>`, and lazy-loaded feature containers (`[data-feature]`) so the page never jumps during load.
 

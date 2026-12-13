@@ -4,7 +4,7 @@ Use this pattern whenever building large, app-like custom features directly in r
 
 #### 1. Strict Folder Isolation
 * Keep every heavy custom feature completely self-contained so AI edits to one feature never break unrelated pages:
-  * **Frontend:** `public/assets/js/features/<feature-name>/` (`index.js`, optional helper modules, optional `style.css` wrapped in `@layer features`)
+  * **Frontend:** `assets/js/features/<feature-name>/` (`index.js`, optional helper modules, optional `style.css` wrapped in `@layer features`)
   * **Backend:** `src/features/<feature-name>/` (`routes.js`, optional helpers, plus a numbered migration in `src/db/migrations/`)
 * Mount backend routes cleanly in `src/worker.js` by URL prefix (e.g., `/api/reviews/*` → `src/features/reviews/routes.js`).
 

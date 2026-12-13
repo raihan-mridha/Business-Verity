@@ -1,10 +1,10 @@
 ### 05. AI Workflow & Coding Habits
 #### Before Starting Any Project
-1. Read `AGENTS.md`, `CONTRACTS.md`, and **only the 1–3 guide files in `docs/guide/` relevant to the current task** (context-budget prompting prevents AI rule fatigue—never dump all 10 guide files into every prompt). Keep `AGENTS.md`, `CONTRACTS.md`, and `docs/guide/` at the repository root, never inside `public/`.
+1. Read `AGENTS.md`, `CONTRACTS.md`, and **only the 1–3 guide files in `docs/guide/` relevant to the current task** (context-budget prompting prevents AI rule fatigue—never dump all 10 guide files into every prompt). Keep `AGENTS.md`, `CONTRACTS.md`, and `docs/guide/` at the repository root and excluded from static deployment via `.assetsignore`.
 2. Build in **vertical slices**, one step at a time—never ask for an entire multi-page app in one prompt:
-   * **Step 1:** Set up `AGENTS.md`, `CONTRACTS.md`, `docs/guide/`, `wrangler.jsonc`, `public/_headers`, `public/speculation.json`, folder structure, `reset.css`, and `tokens.css`.
+   * **Step 1:** Set up `AGENTS.md`, `CONTRACTS.md`, `docs/guide/`, `wrangler.jsonc`, `.assetsignore`, `_headers`, `speculation.json`, folder structure, `reset.css`, and `tokens.css`.
    * **Step 2:** Build one clean HTML + CSS screen with realistic placeholder content and approve the visual design.
-   * **Step 3:** Add client-side interactivity in modular ES files (`public/assets/js/...`) or isolated feature folders (`public/assets/js/features/<name>/`).
+   * **Step 3:** Add client-side interactivity in modular ES files (`assets/js/...`) or isolated feature folders (`assets/js/features/<name>/`).
    * **Step 4:** Wire up backend Worker routes, `src/lib/response.js`, D1 migrations (`src/db/migrations/`), or Durable Objects.
 
 #### During Active Coding & Edits

@@ -9,7 +9,7 @@
 * Never tie JavaScript logic to BEM styling classes—use `data-*` attributes for JS hooks instead.
 
 #### 2. CSS Cascade Layers (`@layer`) & Zero `!important`
-* Declare an explicit cascade order on line 1 of `public/assets/css/reset.css` (before any rules):
+* Declare an explicit cascade order on line 1 of `assets/css/reset.css` (before any rules):
 ```css
 @layer reset, tokens, layout, components, features, pages, utilities;
 ```
@@ -38,4 +38,4 @@
 
 #### 5. No AI-Drawn Graphics or Fake Artwork
 * **Never** ask or allow AI to hand-code complex inline `<svg>` illustrations, scenes, avatars, or fake UI mockups.
-* Use real compressed **WebP/AVIF** assets in `public/assets/img/` for photography/illustrations, and clean standardized icon sets (e.g., Lucide or Tabler SVG sprites) for UI icons only.
+* Use real compressed **WebP/AVIF** assets in `assets/img/` for photography/illustrations, and clean standardized icon sets (e.g., Lucide or Tabler SVG sprites) for UI icons only.

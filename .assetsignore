@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.dev.vars
+.wrangler
+AGENTS.md
+CONTRACTS.md
+README.md
+docs
+src
+wrangler.jsonc
+*.zip

@@ -5,7 +5,7 @@
 
 #### 2. Safe, CSP-Compatible Zero-Delay Link Loading (Speculation Rules)
 * Never use inline `<script type="speculationrules">` inside HTML (it conflicts with strict `script-src 'self'` CSP and duplicates rules across pages).
-* Instead, store rules in one static `public/speculation.json` file and attach it via `Speculation-Rules: "/speculation.json"` in `public/_headers` (see `06-Security-and-Auth-Protection`).
+* Instead, store rules in one static `speculation.json` file at the repository root and attach it via `Speculation-Rules: "/speculation.json"` in `_headers` (see `06-Security-and-Auth-Protection`).
 * Default to **`prefetch`** globally on hover (`eagerness: "moderate"`), and restrict **`prerender`** strictly to explicitly listed public static routes so authenticated pages, analytics, or `/api/*` calls are never triggered prematurely:
 ```json
 {

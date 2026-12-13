@@ -1,6 +1,6 @@
 ### 04. Cloudflare Backend & Data Rules
 #### Workers with Static Assets (`wrangler.jsonc`)
-* Serve all static HTML, CSS, JS, fonts, and images from `public/` using Cloudflare Workers Static Assets so static traffic incurs zero Worker request charges.
+* Serve all static HTML, CSS, JS, fonts, and images from the repository root (`.`) using Cloudflare Workers Static Assets so static traffic incurs zero Worker request charges, and protect non-static files (`src/`, `docs/`, `AGENTS.md`, `CONTRACTS.md`, `wrangler.jsonc`, dotfiles) with a root `.assetsignore` file.
 * Configure `run_worker_first` to route **only** backend paths (`/api/*`, `/ws/*`)—plus any specific database-driven public SEO prefixes (e.g., `/courses/*`, `/business/*`)—to `src/worker.js`:
 ```jsonc
 {
@@ -8,7 +8,7 @@
   "main": "./src/worker.js",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "./public",
+    "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/ws/*"]
@@ -23,7 +23,7 @@
 
 #### Thin Router & Consistent API Responses
 * Keep `src/worker.js` under ~100 lines as a clean URL dispatcher; place feature logic inside `src/routes/` or `src/features/<name>/routes.js`.
-* **API Response Helper (`src/lib/response.js`):** Because `public/_headers` never applies to Worker responses, every `/api/*` endpoint must return through a shared `jsonResponse(data, status = 200)` helper that automatically sets:
+* **API Response Helper (`src/lib/response.js`):** Because `_headers` never applies to Worker responses, every `/api/*` endpoint must return through a shared `jsonResponse(data, status = 200)` helper that automatically sets:
   * `Content-Type: application/json; charset=utf-8`
   * `X-Content-Type-Options: nosniff`
   * `Cache-Control: no-store`
