@@ -12,21 +12,20 @@
     --color-border: #e5ebf2;
     --color-border-strong: #d3dce7;
 
-    /* Primary Mint Brand Tokens */
+    /* Primary Mint Brand Tokens (Flat Fill + Soft Drop Shadow) */
     --color-brand: #03f0be;
     --color-brand-deep: #00d797;
-    --color-brand-hover: #00dfb0;
-    --color-brand-ink: #07221d;
-    --color-brand-badge-ink: #048c6b;
+    --color-brand-hover: #00e2b2;
+    --color-brand-ink: #0b1528;
+    --color-brand-badge-ink: #0a7e63;
     --color-focus: #00b88a;
 
-    /* Luminous Side-Mint Gradients */
-    --hero-glow-left: rgb(3 240 190 / 0.24);
-    --hero-glow-right: rgb(0 215 151 / 0.30);
+    /* Hero Side-Mint Glows & Exact Card Cover Color */
+    --hero-glow-left: rgb(3 240 190 / 0.22);
+    --hero-glow-right: rgb(0 215 151 / 0.28);
     --hero-base: #ffffff;
-    --cover-glow-edge: rgb(3 240 190 / 0.20);
-    --cover-glow-center: #f4fdfb;
-    --ring-track: #e6eff0;
+    --cover-bg: #ecfbf8;
+    --ring-track: #e2eceb;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -100,26 +99,26 @@
     --radius-xl: 1.5rem;
     --radius-pill: 9999px;
 
-    /* Flat-Neomorphic Soft Shadows */
-    --shadow-header: 0 1px 0 rgb(11 21 40 / 0.05);
+    /* Flat-Neomorphic Soft Shadows (Zero 3D Bevels) */
+    --shadow-header: 0 1px 0 rgb(11 21 40 / 0.06);
     --shadow-btn-white:
-      0 6px 18px -4px rgb(11 21 40 / 0.10),
-      0 1px 3px rgb(11 21 40 / 0.06);
+      0 8px 20px -6px rgb(11 21 40 / 0.12),
+      0 2px 6px -2px rgb(11 21 40 / 0.06);
     --shadow-btn-brand:
-      0 10px 24px -6px rgb(0 215 151 / 0.42),
-      0 2px 6px rgb(0 215 151 / 0.22);
+      0 10px 24px -8px rgb(3 240 190 / 0.55),
+      0 3px 8px -2px rgb(0 215 151 / 0.28);
     --shadow-switcher:
-      0 8px 22px -6px rgb(11 21 40 / 0.09),
+      0 8px 22px -8px rgb(11 21 40 / 0.10),
       0 1px 3px rgb(11 21 40 / 0.04);
     --shadow-search:
-      0 18px 42px -12px rgb(11 21 40 / 0.12),
-      0 4px 12px rgb(11 21 40 / 0.04);
+      0 18px 40px -12px rgb(11 21 40 / 0.12),
+      0 4px 12px -2px rgb(11 21 40 / 0.05);
     --shadow-card:
-      0 22px 48px -16px rgb(11 21 40 / 0.11),
+      0 22px 48px -14px rgb(11 21 40 / 0.12),
       0 6px 16px -4px rgb(11 21 40 / 0.05);
     --shadow-pill:
-      0 4px 12px -2px rgb(11 21 40 / 0.10),
-      0 1px 2px rgb(11 21 40 / 0.05);
+      0 4px 12px -2px rgb(11 21 40 / 0.09),
+      0 1px 2px rgb(11 21 40 / 0.04);
 
     /* Motion */
     --duration-fast: 150ms;

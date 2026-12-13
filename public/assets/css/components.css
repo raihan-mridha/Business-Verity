@@ -52,7 +52,7 @@
     min-block-size: var(--header-height);
     padding-block: var(--space-2);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
@@ -61,6 +61,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-3);
+      flex-shrink: 0;
       min-block-size: var(--tap-target);
       border-radius: var(--radius-md);
       font-size: var(--text-lg);
@@ -73,10 +74,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 2.25rem;
-      block-size: 2.25rem;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--color-brand), var(--color-brand-deep));
+      inline-size: 2.125rem;
+      block-size: 2.125rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-brand);
       color: var(--color-brand-ink);
       box-shadow: var(--shadow-btn-brand);
     }
@@ -90,7 +91,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: var(--space-1);
+      gap: var(--space-2);
     }
 
     & .navbar__link {
@@ -104,18 +105,30 @@
       font-size: var(--text-sm);
       font-weight: var(--weight-medium);
       color: var(--color-text-secondary);
+      white-space: nowrap;
       transition: opacity var(--duration-fast) var(--ease-out);
     }
 
     & .navbar__actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
       align-items: center;
       gap: var(--space-3);
     }
   }
 
-  /* Flat-Neomorphic Buttons */
+  @media (max-width: 64rem) {
+    .navbar {
+      flex-wrap: wrap;
+
+      & .navbar__actions {
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  /* Flat Buttons with Soft Drop Shadow */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -140,7 +153,7 @@
     }
 
     &.btn--primary {
-      background: linear-gradient(180deg, var(--color-brand), var(--color-brand-deep));
+      background-color: var(--color-brand);
       color: var(--color-brand-ink);
       box-shadow: var(--shadow-btn-brand);
     }
@@ -188,7 +201,7 @@
         opacity var(--duration-fast) var(--ease-out);
 
       &[aria-selected="true"] {
-        background: linear-gradient(180deg, var(--color-brand), var(--color-brand-deep));
+        background-color: var(--color-brand);
         color: var(--color-brand-ink);
         box-shadow: var(--shadow-btn-brand);
       }
@@ -359,7 +372,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-2) var(--space-4);
+    padding-inline-start: var(--space-3);
 
     & .score-legend__item {
       display: inline-flex;
@@ -398,7 +412,7 @@
     }
   }
 
-  /* Business Profile Card (White Frame + 16:9 Symmetrical Side-Mint Cover) */
+  /* Business Profile Card (White Frame + Exact #ECFBF8 16:9 Cover) */
   .card-host {
     container-type: inline-size;
   }
@@ -418,19 +432,16 @@
       aspect-ratio: 16 / 9;
       display: grid;
       place-items: center;
-      padding: var(--space-4);
+      padding: var(--space-3);
       border-radius: var(--radius-lg);
-      background:
-        radial-gradient(circle at 0% 50%, var(--cover-glow-edge), transparent 54%),
-        radial-gradient(circle at 100% 50%, var(--cover-glow-edge), transparent 54%),
-        var(--cover-glow-center);
+      background-color: var(--cover-bg);
       overflow: hidden;
     }
 
     & .profile-card__verified {
       position: absolute;
-      inset-block-start: var(--space-3);
-      inset-inline-end: var(--space-3);
+      inset-block-start: var(--space-2);
+      inset-inline-end: var(--space-2);
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);
@@ -447,13 +458,13 @@
 
     & .profile-card__monogram {
       position: absolute;
-      inset-block-end: var(--space-3);
-      inset-inline-start: var(--space-3);
+      inset-block-end: var(--space-2);
+      inset-inline-start: var(--space-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
+      inline-size: 2.625rem;
+      block-size: 2.625rem;
       border-radius: var(--radius-md);
       font-size: var(--text-base);
       font-weight: var(--weight-bold);
@@ -478,7 +489,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
-      padding-block: var(--space-4) var(--space-2);
+      padding-block: var(--space-4) var(--space-1);
       padding-inline: var(--space-2);
     }
 
@@ -509,7 +520,7 @@
       block-size: 1.25rem;
       flex-shrink: 0;
       border-radius: var(--radius-pill);
-      background-color: var(--color-brand-deep);
+      background-color: var(--color-brand);
       color: var(--color-surface);
     }
 
@@ -523,7 +534,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding-block: var(--space-3);
-      padding-inline: var(--space-2);
+      padding-inline: var(--space-1);
       background-color: var(--color-surface-subtle);
       border-radius: var(--radius-md);
     }
@@ -546,50 +557,70 @@
       font-size: var(--text-base);
       font-weight: var(--weight-bold);
       color: var(--color-text);
+      white-space: nowrap;
     }
 
     & .profile-card__stat-label {
       font-size: var(--text-sm);
       color: var(--color-text-muted);
+      white-space: nowrap;
     }
 
     & .profile-card__cta {
       margin-block-start: auto;
+      min-block-size: 3rem;
+      font-size: var(--text-base);
     }
   }
 
-  /* Circular Score Ring & Tier Pill */
+  /* Circular Rounded-Cap SVG Score Ring & Tier Pill */
   .score-ring {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-block-end: var(--space-3);
 
     & .score-ring__dial {
-      --ring-color: var(--tier-best);
-      --ring-fill: 0%;
+      position: relative;
       inline-size: 7.25rem;
       block-size: 7.25rem;
-      padding: 0.5rem;
-      border-radius: var(--radius-pill);
-      background: conic-gradient(
-        var(--ring-color) 0 var(--ring-fill),
-        var(--ring-track) var(--ring-fill) 100%
-      );
       display: grid;
       place-items: center;
     }
 
-    & .score-ring__core {
+    & .score-ring__svg {
       inline-size: 100%;
       block-size: 100%;
-      border-radius: var(--radius-pill);
-      background-color: var(--cover-glow-center);
+      transform: rotate(-90deg);
+    }
+
+    & .score-ring__track {
+      fill: var(--color-surface);
+      stroke: var(--ring-track);
+      stroke-width: 8;
+    }
+
+    & .score-ring__arc {
+      fill: none;
+      stroke: var(--tier-best);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 307.88;
+      stroke-dashoffset: 307.88;
+    }
+
+    & .score-ring__readout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block-end: var(--space-1);
+    }
+
+    & .score-ring__pair {
       display: inline-flex;
       align-items: baseline;
-      justify-content: center;
-      padding-block-start: 1.65rem;
     }
 
     & .score-ring__value {
@@ -603,22 +634,24 @@
     & .score-ring__denom {
       font-size: var(--text-sm);
       font-weight: var(--weight-semibold);
-      color: var(--color-text-muted);
+      color: var(--color-text-secondary);
     }
 
     & .score-ring__pill {
-      margin-block-start: -0.9rem;
+      position: relative;
+      z-index: 1;
+      margin-block-start: -1rem;
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);
       padding-block: var(--space-1);
       padding-inline: var(--space-3);
       background-color: var(--color-surface);
-      border: 1px solid var(--color-border);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-pill);
       font-size: var(--text-sm);
       font-weight: var(--weight-bold);
+      line-height: 1.2;
       letter-spacing: 0.02em;
       text-transform: uppercase;
 
@@ -628,8 +661,8 @@
     }
 
     &.score-ring--best {
-      & .score-ring__dial {
-        --ring-color: var(--tier-best);
+      & .score-ring__arc {
+        stroke: var(--tier-best);
       }
 
       & .score-ring__pill {
@@ -638,8 +671,8 @@
     }
 
     &.score-ring--good {
-      & .score-ring__dial {
-        --ring-color: var(--tier-good);
+      & .score-ring__arc {
+        stroke: var(--tier-good);
       }
 
       & .score-ring__pill {
@@ -647,20 +680,20 @@
       }
     }
 
-    &.score-ring--93 .score-ring__dial {
-      --ring-fill: 93%;
+    &.score-ring--93 .score-ring__arc {
+      stroke-dashoffset: 21.55;
     }
 
-    &.score-ring--87 .score-ring__dial {
-      --ring-fill: 87%;
+    &.score-ring--87 .score-ring__arc {
+      stroke-dashoffset: 40.02;
     }
 
-    &.score-ring--75 .score-ring__dial {
-      --ring-fill: 75%;
+    &.score-ring--75 .score-ring__arc {
+      stroke-dashoffset: 76.97;
     }
   }
 
-  @container (max-width: 19rem) {
+  @container (max-width: 21rem) {
     .profile-card .profile-card__stats {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
