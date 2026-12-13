@@ -146,7 +146,7 @@ function setSearchMode(mode) {
   }
 
   if (elements.dropdown) {
-    elements.dropdown.toggleAttribute('hidden', mode === 'scam');
+    elements.dropdown.hidden = false;
     closeDropdown();
   }
 
@@ -178,10 +178,13 @@ function runSearch() {
 
   if (state.mode === 'scam') {
     const matches = normalized
-      ? SCAM_REPORTS.filter((report) =>
-          report.identifier.toLowerCase().includes(normalized) ||
-          report.aliases.some((alias) => alias.toLowerCase().includes(normalized)),
-        )
+      ? SCAM_REPORTS.filter((report) => {
+          const scopeOk = state.scope === 'all' || !report.scope || report.scope === state.scope;
+          const textOk =
+            report.identifier.toLowerCase().includes(normalized) ||
+            report.aliases.some((alias) => alias.toLowerCase().includes(normalized));
+          return scopeOk && textOk;
+        })
       : [];
     renderScamSearchResults(elements.resultsPanel, matches, rawQuery);
     return;

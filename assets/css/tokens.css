@@ -25,7 +25,10 @@
     --hero-glow-right: rgb(0 215 151 / 0.28);
     --hero-base: #ffffff;
     --cover-bg: #ecfbf8;
-    --ring-track: #e2eceb;
+    --ring-track: #eef2f6;
+    --verified-badge-bg: rgb(255 255 255 / 0.22);
+    --verified-badge-border: rgb(4 155 106 / 0.20);
+    --verified-badge-ink: #049b6a;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -66,7 +69,7 @@
     --text-lg: 1.1875rem;
     --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
     --text-stat: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
-    --text-score: 1.875rem;
+    --text-score: 2rem;
     --text-hero: clamp(2.375rem, 1.7rem + 2.8vw, 4.125rem);
     --leading-hero: 1.06;
     --leading-tight: 1.2;
@@ -121,10 +124,8 @@
       0 4px 12px -2px rgb(11 21 40 / 0.09),
       0 1px 2px rgb(11 21 40 / 0.04);
     --shadow-ring-dial:
-      -4px -4px 10px rgb(255 255 255 / 0.85),
-      6px 8px 18px rgb(11 21 40 / 0.11),
-      2px 3px 6px rgb(11 21 40 / 0.06),
-      0 0 0 1px rgb(11 21 40 / 0.04);
+      0 10px 26px -6px rgb(11 21 40 / 0.14),
+      0 3px 8px -2px rgb(11 21 40 / 0.06);
 
     /* Motion */
     --duration-fast: 150ms;

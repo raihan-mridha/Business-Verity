@@ -573,16 +573,21 @@
       inset-inline-end: var(--space-2);
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
-      padding-block: var(--space-1);
-      padding-inline: var(--space-3);
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-border);
+      gap: 0.375rem;
+      padding-block: 0.3125rem;
+      padding-inline: 0.75rem;
+      background-color: var(--verified-badge-bg);
+      border: 1px solid var(--verified-badge-border);
       border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-pill);
       font-size: var(--text-sm);
       font-weight: var(--weight-semibold);
-      color: var(--color-brand-badge-ink);
+      line-height: 1.2;
+      color: var(--verified-badge-ink);
+
+      & .icon {
+        inline-size: 1.0625rem;
+        block-size: 1.0625rem;
+      }
     }
 
     & .profile-card__monogram {
@@ -714,9 +719,9 @@
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 7.75rem;
-      block-size: 7.75rem;
-      padding: var(--space-1);
+      inline-size: 8rem;
+      block-size: 8rem;
+      padding: 0.25rem;
       display: grid;
       place-items: center;
       border-radius: var(--radius-pill);
@@ -733,13 +738,13 @@
     & .score-ring__track {
       fill: var(--color-surface);
       stroke: var(--ring-track);
-      stroke-width: 16;
+      stroke-width: 11;
     }
 
     & .score-ring__arc {
       fill: none;
       stroke: var(--tier-best);
-      stroke-width: 16;
+      stroke-width: 11;
       stroke-linecap: round;
       stroke-dasharray: 320.44;
       stroke-dashoffset: 320.44;
@@ -751,48 +756,53 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-block-end: var(--space-1);
+      padding-block-end: 0.375rem;
     }
 
     & .score-ring__pair {
       display: inline-flex;
       align-items: baseline;
+      gap: 0.0625rem;
     }
 
     & .score-ring__value {
       font-size: var(--text-score);
       font-weight: var(--weight-extrabold);
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       color: var(--color-text);
     }
 
     & .score-ring__denom {
       font-size: var(--text-sm);
       font-weight: var(--weight-semibold);
-      color: var(--color-text-secondary);
+      color: var(--color-text-muted);
     }
 
     & .score-ring__pill {
       position: relative;
       z-index: 1;
-      margin-block-start: -1rem;
+      margin-block-start: -1.125rem;
+      min-inline-size: 7.5rem;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
-      padding-block: var(--space-1);
-      padding-inline: var(--space-3);
+      justify-content: center;
+      gap: 0.375rem;
+      padding-block: 0.375rem;
+      padding-inline: 0.875rem;
       background-color: var(--color-surface);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-pill);
       font-size: var(--text-sm);
       font-weight: var(--weight-bold);
       line-height: 1.2;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+      white-space: nowrap;
 
       & .icon {
         fill: currentColor;
+        stroke: none;
       }
     }
 
@@ -803,6 +813,10 @@
 
       & .score-ring__pill {
         color: var(--tier-best-ink);
+
+        & .icon {
+          color: var(--tier-best);
+        }
       }
     }
 
@@ -813,6 +827,10 @@
 
       & .score-ring__pill {
         color: var(--tier-good-ink);
+
+        & .icon {
+          color: var(--tier-good);
+        }
       }
     }
 
