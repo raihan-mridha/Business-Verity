@@ -31,15 +31,26 @@
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
     --tier-poor-ink: #c81e24;
+    --tier-poor-bg: rgb(251 71 73 / 0.12);
     --tier-below: #feaa2d;
     --tier-below-ink: #b45309;
+    --tier-below-bg: rgb(254 170 45 / 0.16);
     --tier-average: #fdcd32;
     --tier-average-ink: #926000;
+    --tier-average-bg: rgb(253 205 50 / 0.20);
     --tier-good: #92e21e;
     --tier-good-ink: #5a9508;
+    --tier-good-bg: rgb(146 226 30 / 0.16);
     --tier-best: #03f0be;
     --tier-best-deep: #00d797;
-    --tier-best-ink: #00a87e;
+    --tier-best-ink: #008a66;
+    --tier-best-bg: rgb(3 240 190 / 0.16);
+
+    /* Dialog & Notification Surfaces */
+    --color-backdrop: rgb(11 21 40 / 0.48);
+    --shadow-modal:
+      0 28px 64px -16px rgb(11 21 40 / 0.26),
+      0 8px 20px -6px rgb(11 21 40 / 0.12);
 
     /* Monogram Placeholder Surfaces */
     --monogram-text: #ffffff;

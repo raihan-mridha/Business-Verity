@@ -130,9 +130,14 @@
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     white-space: nowrap;
+    touch-action: manipulation;
     transition:
       transform var(--duration-fast) var(--ease-out),
       opacity var(--duration-fast) var(--ease-out);
+
+    &:active {
+      transform: scale(0.98);
+    }
 
     &.btn--primary {
       background: linear-gradient(180deg, var(--color-brand), var(--color-brand-deep));
@@ -177,11 +182,12 @@
       font-size: var(--text-sm);
       font-weight: var(--weight-semibold);
       color: var(--color-text-secondary);
+      touch-action: manipulation;
       transition:
         transform var(--duration-fast) var(--ease-out),
         opacity var(--duration-fast) var(--ease-out);
 
-      &.search-switcher__tab--active {
+      &[aria-selected="true"] {
         background: linear-gradient(180deg, var(--color-brand), var(--color-brand-deep));
         color: var(--color-brand-ink);
         box-shadow: var(--shadow-btn-brand);
@@ -210,28 +216,66 @@
       flex-shrink: 0;
       padding-inline-end: var(--space-3);
       border-inline-end: 1px solid var(--color-border);
+
+      &[hidden] {
+        display: none;
+      }
     }
 
-    & .search-bar__select {
-      appearance: none;
+    & .dropdown__trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
       min-block-size: var(--tap-target);
+      min-inline-size: 6.75rem;
       padding-block: var(--space-2);
-      padding-inline-start: var(--space-3);
-      padding-inline-end: var(--space-6);
-      border: 0;
+      padding-inline: var(--space-3);
       border-radius: var(--radius-pill);
-      background-color: transparent;
       font-size: var(--text-base);
       font-weight: var(--weight-semibold);
       color: var(--color-text);
-      cursor: pointer;
+      touch-action: manipulation;
     }
 
-    & .search-bar__chevron {
+    & .dropdown__menu {
       position: absolute;
-      inset-inline-end: var(--space-4);
-      pointer-events: none;
+      inset-block-start: calc(100% + var(--space-2));
+      inset-inline-start: 0;
+      z-index: var(--z-dropdown);
+      min-inline-size: 11rem;
+      padding: var(--space-2);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    & .dropdown__option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      inline-size: 100%;
+      min-block-size: var(--tap-target);
+      padding-inline: var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
       color: var(--color-text-secondary);
+      text-align: start;
+
+      &[aria-selected="true"] {
+        background-color: var(--tier-best-bg);
+        color: var(--color-text);
+        font-weight: var(--weight-semibold);
+      }
     }
 
     & .search-bar__field {
@@ -292,12 +336,12 @@
         border-block-end: 1px solid var(--color-border);
       }
 
-      & .search-bar__select {
+      & .dropdown__trigger {
         inline-size: 100%;
       }
 
-      & .search-bar__chevron {
-        inset-inline-end: var(--space-3);
+      & .dropdown__menu {
+        inline-size: 100%;
       }
 
       & .search-bar__field {

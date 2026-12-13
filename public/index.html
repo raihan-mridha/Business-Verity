@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/features.css">
   <link rel="stylesheet" href="/assets/css/home.css">
 </head>
 <body class="page">
@@ -39,6 +40,10 @@
     <symbol id="icon-check" viewBox="0 0 24 24">
       <path d="M20 6 9 17l-5-5"></path>
     </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18"></path>
+      <path d="m6 6 12 12"></path>
+    </symbol>
   </svg>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -64,8 +69,8 @@
         </nav>
 
         <div class="navbar__actions">
-          <a class="btn btn--secondary" href="#report-scam">Report a scam</a>
-          <a class="btn btn--primary" href="#write-review">Write a review</a>
+          <button type="button" class="btn btn--secondary" data-action="open-scam">Report a scam</button>
+          <button type="button" class="btn btn--primary" data-action="open-review">Write a review</button>
         </div>
       </div>
     </div>
@@ -81,12 +86,13 @@
           </header>
 
           <div class="hero__search">
-            <div class="search-switcher" role="tablist" aria-label="Search mode">
+            <div class="search-switcher" role="tablist" aria-label="Search mode" data-search-switcher>
               <button
                 type="button"
-                class="search-switcher__tab search-switcher__tab--active"
+                class="search-switcher__tab"
                 role="tab"
                 aria-selected="true"
+                data-search-mode="reviews"
               >
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
                 <span>Reviews &amp; Ratings</span>
@@ -96,23 +102,33 @@
                 class="search-switcher__tab"
                 role="tab"
                 aria-selected="false"
+                data-search-mode="scam"
               >
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
                 <span>Check for Scam</span>
               </button>
             </div>
 
-            <form class="search-bar" action="#businesses" method="get" role="search" aria-label="Search Business Verity">
-              <div class="search-bar__scope">
-                <label class="sr-only" for="search-scope">Filter search type</label>
-                <select id="search-scope" name="scope" class="search-bar__select">
-                  <option value="all" selected>Select</option>
-                  <option value="businesses">Businesses</option>
-                  <option value="products">Products</option>
-                </select>
-                <svg class="icon icon--sm search-bar__chevron" aria-hidden="true">
-                  <use href="#icon-chevron-down"></use>
-                </svg>
+            <form class="search-bar" action="#businesses" method="get" role="search" aria-label="Search Business Verity" data-search-form>
+              <div class="search-bar__scope" data-dropdown>
+                <button
+                  type="button"
+                  class="dropdown__trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-label="Filter search type"
+                  data-dropdown-trigger
+                >
+                  <span data-dropdown-label>Select</span>
+                  <svg class="icon icon--sm" aria-hidden="true">
+                    <use href="#icon-chevron-down"></use>
+                  </svg>
+                </button>
+                <div class="dropdown__menu" role="listbox" aria-label="Search scope" hidden data-dropdown-menu>
+                  <button type="button" class="dropdown__option" role="option" aria-selected="true" data-dropdown-option="all">Select</button>
+                  <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="businesses">Businesses</button>
+                  <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="products">Products</button>
+                </div>
               </div>
 
               <div class="search-bar__field">
@@ -127,16 +143,23 @@
                   class="search-bar__input"
                   placeholder="Search a business or product...."
                   autocomplete="off"
+                  data-search-input
                 >
               </div>
 
               <button type="submit" class="btn btn--primary search-bar__submit">
-                <span>Check Truth</span>
+                <span data-search-submit-label>Check Truth</span>
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
               </button>
             </form>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="search-results-section" aria-live="polite" hidden data-results-section>
+      <div class="container">
+        <div class="search-results" data-results-panel></div>
       </div>
     </section>
 
@@ -217,10 +240,15 @@
                     </div>
                   </dl>
 
-                  <a class="btn btn--primary btn--block profile-card__cta" href="#northstar-cloud">
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--block profile-card__cta"
+                    data-action="open-breakdown"
+                    data-business-id="northstar-cloud"
+                  >
                     <span>Visit Profile</span>
                     <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </a>
+                  </button>
                 </div>
               </article>
             </div>
@@ -275,10 +303,15 @@
                     </div>
                   </dl>
 
-                  <a class="btn btn--primary btn--block profile-card__cta" href="#kestrel-nomad-pack">
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--block profile-card__cta"
+                    data-action="open-breakdown"
+                    data-business-id="kestrel-nomad-pack"
+                  >
                     <span>Visit Profile</span>
                     <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </a>
+                  </button>
                 </div>
               </article>
             </div>
@@ -333,10 +366,15 @@
                     </div>
                   </dl>
 
-                  <a class="btn btn--primary btn--block profile-card__cta" href="#cedaredge-hosting">
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--block profile-card__cta"
+                    data-action="open-breakdown"
+                    data-business-id="cedaredge-hosting"
+                  >
                     <span>Visit Profile</span>
                     <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-                  </a>
+                  </button>
                 </div>
               </article>
             </div>
@@ -356,5 +394,108 @@
       </div>
     </div>
   </footer>
+
+  <!-- 10-Criteria Breakdown Dialog -->
+  <dialog class="modal" aria-labelledby="breakdown-dialog-title" data-modal="breakdown">
+    <header class="modal__header">
+      <h2 id="breakdown-dialog-title" class="modal__title" data-breakdown-title>Business Breakdown</h2>
+      <button type="button" class="modal__close" aria-label="Close breakdown" data-action="close-modal">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal__body" data-breakdown-body></div>
+  </dialog>
+
+  <!-- Write a Review Dialog -->
+  <dialog class="modal" aria-labelledby="review-dialog-title" data-modal="review">
+    <header class="modal__header">
+      <h2 id="review-dialog-title" class="modal__title">Write a Human-Checked Review</h2>
+      <button type="button" class="modal__close" aria-label="Close review form" data-action="close-modal">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal__body">
+      <form class="modal-form" data-review-form>
+        <p class="modal-form__note">
+          Every review is checked by a human moderator before publishing. Your overall score is calculated automatically from the 10 criteria and cannot be manually overridden.
+        </p>
+
+        <div class="form-field">
+          <label class="form-field__label" for="review-business">Business or Product Name</label>
+          <input id="review-business" name="business" type="text" class="form-field__input" required placeholder="e.g., Northstar Cloud">
+        </div>
+
+        <div class="modal-form__auto-score">
+          <span>Automatic Overall Score</span>
+          <span class="tier-pill tier-pill--best" data-review-auto-score>8.0/10 · Best (Auto)</span>
+        </div>
+
+        <div class="criteria-form-grid" data-review-criteria></div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="review-text">Your Experience</label>
+          <textarea id="review-text" name="text" rows="3" class="form-field__textarea" required placeholder="Share factual details about your experience..."></textarea>
+        </div>
+
+        <fieldset class="form-field">
+          <legend class="form-field__label">Optional Evidence-Backed Red Flags (Separate from Score)</legend>
+          <div class="flag-grid" data-review-red-flags></div>
+        </fieldset>
+
+        <div class="form-field">
+          <label class="form-field__label" for="review-evidence">Proof / Evidence Upload</label>
+          <input id="review-evidence" name="evidence" type="file" class="form-field__input" accept="image/*,.pdf" data-review-evidence>
+          <p class="form-field__hint" data-review-evidence-hint>Optional unless you select one or more Red Flags below.</p>
+        </div>
+
+        <div class="modal-form__actions">
+          <button type="button" class="btn btn--secondary" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Submit for Moderation</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Report a Scam Dialog -->
+  <dialog class="modal" aria-labelledby="scam-dialog-title" data-modal="scam">
+    <header class="modal__header">
+      <h2 id="scam-dialog-title" class="modal__title">Report a Scam</h2>
+      <button type="button" class="modal__close" aria-label="Close scam report form" data-action="close-modal">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal__body">
+      <form class="modal-form" data-scam-form>
+        <p class="modal-form__note">
+          First reports begin with private mediation to give the counterparty a window to resolve and refund. Unresolved cases and repeat reports are published publicly with outcome details. No company logos are displayed on scam reports.
+        </p>
+
+        <div class="form-field">
+          <label class="form-field__label" for="scam-identifier">Domain, URL, or Payment Identifier</label>
+          <input id="scam-identifier" name="identifier" type="text" class="form-field__input" required placeholder="e.g., checkout-example.com">
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="scam-details">Incident Summary</label>
+          <textarea id="scam-details" name="details" rows="3" class="form-field__textarea" required placeholder="Describe what happened, dates, and whether a refund was requested..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="scam-proof">Transaction Proof (Required)</label>
+          <input id="scam-proof" name="proof" type="file" class="form-field__input" accept="image/*,.pdf" required>
+          <p class="form-field__hint" data-required="true">Every scam report requires verifiable proof of the transaction.</p>
+        </div>
+
+        <div class="modal-form__actions">
+          <button type="button" class="btn btn--secondary" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Submit Scam Report</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" hidden data-toast></div>
+
+  <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>
