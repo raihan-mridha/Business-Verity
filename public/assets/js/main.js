@@ -26,7 +26,12 @@ const state = {
   scope: /** @type {'all' | 'businesses' | 'products'} */ ('all'),
 };
 
+const mobileNavQuery = window.matchMedia('(max-width: 68rem)');
+
 const elements = {
+  navbar: /** @type {HTMLElement | null} */ (document.querySelector('[data-navbar]')),
+  navToggle: /** @type {HTMLButtonElement | null} */ (document.querySelector('[data-nav-toggle]')),
+  navPanel: /** @type {HTMLElement | null} */ (document.querySelector('[data-nav-panel]')),
   switcher: document.querySelector('[data-search-switcher]'),
   searchForm: document.querySelector('[data-search-form]'),
   searchInput: /** @type {HTMLInputElement | null} */ (document.querySelector('[data-search-input]')),
@@ -51,6 +56,43 @@ const elements = {
   scamForm: /** @type {HTMLFormElement | null} */ (document.querySelector('[data-scam-form]')),
   toast: /** @type {HTMLElement | null} */ (document.querySelector('[data-toast]')),
 };
+
+/**
+ * Sync the mobile navigation drawer open/closed state and accessibility attributes.
+ * @param {boolean} open
+ * @param {{ restoreFocus?: boolean }} [options]
+ */
+function setNavOpen(open, { restoreFocus = false } = {}) {
+  if (!elements.navbar || !elements.navToggle || !elements.navPanel) return;
+  const shouldOpen = Boolean(open) && mobileNavQuery.matches;
+  elements.navbar.dataset.navOpen = String(shouldOpen);
+  elements.navToggle.setAttribute('aria-expanded', String(shouldOpen));
+  elements.navToggle.setAttribute(
+    'aria-label',
+    shouldOpen ? 'Close navigation menu' : 'Open navigation menu',
+  );
+  elements.navPanel.inert = mobileNavQuery.matches ? !shouldOpen : false;
+
+  if (!shouldOpen && restoreFocus) {
+    elements.navToggle.focus();
+  }
+}
+
+/**
+ * Toggle the mobile navigation drawer.
+ */
+function toggleNav() {
+  if (!elements.navbar) return;
+  const isOpen = elements.navbar.dataset.navOpen === 'true';
+  setNavOpen(!isOpen);
+}
+
+/**
+ * Close the mobile navigation drawer when crossing to desktop or on initial load.
+ */
+function syncNavForViewport() {
+  setNavOpen(false);
+}
 
 /**
  * Close the custom scope dropdown menu.
@@ -225,11 +267,27 @@ function init() {
   }
   syncReviewAutoScore();
   syncRedFlagEvidenceRequirement();
+  syncNavForViewport();
+  mobileNavQuery.addEventListener('change', syncNavForViewport);
 
   /* Global click delegation using data-* hooks only */
   document.addEventListener('click', (event) => {
     const target = /** @type {HTMLElement | null} */ (event.target);
     if (!target) return;
+
+    if (target.closest('[data-nav-toggle]')) {
+      toggleNav();
+      return;
+    }
+
+    if (target.closest('[data-nav-backdrop]') || target.closest('[data-nav-link]')) {
+      setNavOpen(false);
+      return;
+    }
+
+    if (!target.closest('[data-navbar]') && elements.navbar?.dataset.navOpen === 'true') {
+      setNavOpen(false);
+    }
 
     const modeTab = target.closest('[data-search-mode]');
     if (modeTab) {
@@ -271,12 +329,14 @@ function init() {
 
     if (action === 'open-review') {
       event.preventDefault();
+      setNavOpen(false);
       elements.reviewDialog?.showModal();
       return;
     }
 
     if (action === 'open-scam') {
       event.preventDefault();
+      setNavOpen(false);
       elements.scamDialog?.showModal();
       return;
     }
@@ -301,10 +361,13 @@ function init() {
     }
   });
 
-  /* Escape closes custom dropdown */
+  /* Escape closes custom dropdown and mobile nav drawer */
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeDropdown();
+      if (elements.navbar?.dataset.navOpen === 'true') {
+        setNavOpen(false, { restoreFocus: true });
+      }
     }
   });
 

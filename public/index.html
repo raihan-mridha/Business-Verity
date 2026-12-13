@@ -40,6 +40,11 @@
     <symbol id="icon-check" viewBox="0 0 24 24">
       <path d="M20 6 9 17l-5-5"></path>
     </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16"></path>
+      <path d="M4 12h16"></path>
+      <path d="M4 18h16"></path>
+    </symbol>
     <symbol id="icon-x" viewBox="0 0 24 24">
       <path d="M18 6 6 18"></path>
       <path d="m6 6 12 12"></path>
@@ -50,7 +55,7 @@
 
   <header class="site-header">
     <div class="container">
-      <div class="navbar">
+      <div class="navbar" data-navbar data-nav-open="false">
         <a class="navbar__brand" href="/">
           <span class="navbar__logo-mark" aria-hidden="true">
             <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
@@ -58,19 +63,35 @@
           <span>Business Verity</span>
         </a>
 
-        <nav class="navbar__nav" aria-label="Primary">
-          <ul class="navbar__list">
-            <li><a class="navbar__link" href="#businesses">Businesses</a></li>
-            <li><a class="navbar__link" href="#scam-tracker">Scam Tracker</a></li>
-            <li><a class="navbar__link" href="#top-ranked">Top Ranked</a></li>
-            <li><a class="navbar__link" href="#for-businesses">For Businesses</a></li>
-            <li><a class="navbar__link" href="#how-it-works">How It Works</a></li>
-          </ul>
-        </nav>
+        <button
+          type="button"
+          class="navbar__toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-panel"
+          aria-label="Open navigation menu"
+          data-nav-toggle
+        >
+          <svg class="icon navbar__toggle-icon navbar__toggle-icon--menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon navbar__toggle-icon navbar__toggle-icon--close" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
 
-        <div class="navbar__actions">
-          <button type="button" class="btn btn--secondary" data-action="open-scam">Report a scam</button>
-          <button type="button" class="btn btn--primary" data-action="open-review">Write a review</button>
+        <div class="navbar__backdrop" aria-hidden="true" data-nav-backdrop></div>
+
+        <div id="primary-nav-panel" class="navbar__panel" data-nav-panel>
+          <nav class="navbar__nav" aria-label="Primary">
+            <ul class="navbar__list">
+              <li><a class="navbar__link" href="#businesses" data-nav-link>Businesses</a></li>
+              <li><a class="navbar__link" href="#scam-tracker" data-nav-link>Scam Tracker</a></li>
+              <li><a class="navbar__link" href="#top-ranked" data-nav-link>Top Ranked</a></li>
+              <li><a class="navbar__link" href="#for-businesses" data-nav-link>For Businesses</a></li>
+              <li><a class="navbar__link" href="#how-it-works" data-nav-link>How It Works</a></li>
+            </ul>
+          </nav>
+
+          <div class="navbar__actions">
+            <button type="button" class="btn btn--secondary" data-action="open-scam">Report a scam</button>
+            <button type="button" class="btn btn--primary" data-action="open-review">Write a review</button>
+          </div>
         </div>
       </div>
     </div>

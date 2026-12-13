@@ -63,11 +63,13 @@
       gap: var(--space-3);
       flex-shrink: 0;
       min-block-size: var(--tap-target);
+      min-inline-size: 0;
       border-radius: var(--radius-md);
       font-size: var(--text-lg);
       font-weight: var(--weight-bold);
       letter-spacing: -0.02em;
       color: var(--color-text);
+      white-space: nowrap;
     }
 
     & .navbar__logo-mark {
@@ -76,22 +78,67 @@
       justify-content: center;
       inline-size: 2.125rem;
       block-size: 2.125rem;
+      flex-shrink: 0;
       border-radius: var(--radius-sm);
       background-color: var(--color-brand);
       color: var(--color-brand-ink);
       box-shadow: var(--shadow-btn-brand);
     }
 
+    & .navbar__toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      inline-size: var(--tap-target);
+      block-size: var(--tap-target);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: var(--shadow-btn-white);
+      touch-action: manipulation;
+      transition:
+        transform var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+
+      &:active {
+        transform: scale(0.96);
+      }
+    }
+
+    & .navbar__toggle-icon--close {
+      display: none;
+    }
+
+    &[data-nav-open="true"] .navbar__toggle-icon--menu {
+      display: none;
+    }
+
+    &[data-nav-open="true"] .navbar__toggle-icon--close {
+      display: block;
+    }
+
+    & .navbar__backdrop {
+      display: none;
+    }
+
+    & .navbar__panel {
+      display: contents;
+    }
+
     & .navbar__nav {
       margin-inline: auto;
+      min-inline-size: 0;
     }
 
     & .navbar__list {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: center;
-      gap: var(--space-2);
+      gap: var(--space-1);
     }
 
     & .navbar__link {
@@ -106,7 +153,10 @@
       font-weight: var(--weight-medium);
       color: var(--color-text-secondary);
       white-space: nowrap;
-      transition: opacity var(--duration-fast) var(--ease-out);
+      transition:
+        color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
     }
 
     & .navbar__actions {
@@ -118,12 +168,136 @@
     }
   }
 
-  @media (max-width: 64rem) {
+  @media (max-width: 68rem) {
+    body:has([data-navbar][data-nav-open="true"]) {
+      overflow: hidden;
+    }
+
     .navbar {
-      flex-wrap: wrap;
+      min-block-size: 4rem;
+      gap: var(--space-3);
+
+      & .navbar__toggle {
+        display: inline-flex;
+      }
+
+      & .navbar__backdrop {
+        display: block;
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        block-size: 100dvh;
+        z-index: 1;
+        background-color: var(--color-backdrop);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity var(--duration-base) var(--ease-out),
+          visibility var(--duration-base) var(--ease-out);
+      }
+
+      & .navbar__panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        z-index: 2;
+        max-block-size: calc(100dvh - 4rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: var(--space-4) var(--space-5);
+        padding-inline: var(--space-5);
+        background-color: var(--color-surface);
+        border-block-start: 1px solid var(--color-border);
+        border-block-end: 1px solid var(--color-border);
+        box-shadow: var(--shadow-modal);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-0.5rem);
+        transition:
+          opacity var(--duration-base) var(--ease-out),
+          transform var(--duration-base) var(--ease-out),
+          visibility var(--duration-base) var(--ease-out);
+      }
+
+      &[data-nav-open="true"] .navbar__backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      &[data-nav-open="true"] .navbar__panel {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      & .navbar__nav {
+        margin-inline: 0;
+        inline-size: 100%;
+      }
+
+      & .navbar__list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-1);
+      }
+
+      & .navbar__link {
+        justify-content: flex-start;
+        inline-size: 100%;
+        padding-inline: var(--space-3);
+        border-radius: var(--radius-md);
+        font-size: var(--text-base);
+        color: var(--color-text);
+
+        &:active {
+          background-color: var(--color-surface-subtle);
+        }
+      }
 
       & .navbar__actions {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+        padding-block-start: var(--space-4);
+        border-block-start: 1px solid var(--color-border);
+
+        & .btn {
+          inline-size: 100%;
+          padding-inline: var(--space-4);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 45rem) {
+    .navbar {
+      & .navbar__brand {
+        font-size: var(--text-md);
+        gap: var(--space-2);
+      }
+
+      & .navbar__logo-mark {
+        inline-size: 2rem;
+        block-size: 2rem;
+      }
+
+      & .navbar__panel {
+        padding-inline: var(--space-4);
+      }
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .navbar {
+      & .navbar__actions {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   }
@@ -742,6 +916,11 @@
     .footer .footer__link:hover {
       color: var(--color-text);
       opacity: 0.85;
+    }
+
+    .navbar .navbar__toggle:hover {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-surface-subtle);
     }
 
     .btn:hover {
