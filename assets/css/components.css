@@ -835,8 +835,8 @@
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 7.5rem;
-      block-size: 7.5rem;
+      inline-size: 7.1875rem;
+      block-size: 7.1875rem;
       padding: 0.125rem;
       display: grid;
       place-items: center;
@@ -884,7 +884,7 @@
 
     & .score-ring__value {
       font-family: var(--font-sans);
-      font-size: 2.0625rem;
+      font-size: 1.96875rem;
       font-weight: var(--weight-extrabold);
       line-height: 1;
       letter-spacing: -0.03em;
@@ -894,7 +894,7 @@
 
     & .score-ring__denom {
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: 0.96875rem;
       font-weight: var(--weight-medium);
       line-height: 1;
       letter-spacing: -0.02em;
@@ -905,18 +905,18 @@
     & .score-ring__pill {
       position: relative;
       z-index: 1;
-      margin-block-start: -1.125rem;
+      margin-block-start: -1.0625rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.3125rem;
-      padding-block: 0.3125rem;
-      padding-inline: 0.75rem;
+      gap: 0.28125rem;
+      padding-block: 0.28125rem;
+      padding-inline: 0.71875rem;
       background-color: var(--color-surface);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-ring-pill);
-      font-size: 0.71875rem;
+      font-size: 0.6875rem;
       font-weight: var(--weight-bold);
       line-height: 1.25;
       letter-spacing: 0.02em;
@@ -924,8 +924,8 @@
       white-space: nowrap;
 
       & .icon {
-        inline-size: 0.875rem;
-        block-size: 0.875rem;
+        inline-size: 0.84375rem;
+        block-size: 0.84375rem;
         fill: currentColor;
         stroke: currentColor;
         stroke-width: 1.4;
@@ -985,22 +985,27 @@
       margin-inline-end: -0.1875rem;
 
       & .score-ring__dial {
-        inline-size: 6.5rem;
-        block-size: 6.5rem;
+        inline-size: 6.25rem;
+        block-size: 6.25rem;
         padding: 0.125rem;
       }
 
       & .score-ring__value {
-        font-size: 1.75rem;
+        font-size: 1.6875rem;
       }
 
       & .score-ring__denom {
-        font-size: 0.875rem;
+        font-size: 0.84375rem;
       }
 
       & .score-ring__pill {
-        padding-inline: 0.5625rem;
-        font-size: 0.65625rem;
+        padding-inline: 0.53125rem;
+        font-size: 0.625rem;
+
+        & .icon {
+          inline-size: 0.78125rem;
+          block-size: 0.78125rem;
+        }
       }
     }
   }
