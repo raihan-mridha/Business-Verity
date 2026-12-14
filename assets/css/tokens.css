@@ -38,10 +38,9 @@
     --hero-glow-bottom: rgb(0 215 151 / 0.16);
     --hero-base: #ffffff;
     --ring-track: #f2f3f6;
-    --card-border: rgb(15 23 42 / 0.04);
+    --card-border: rgb(15 23 42 / 0.11);
     --card-subtitle: #424854;
     --card-domain: #7a7c88;
-    --card-stats-bg: #f6f5fa;
     --card-stats-divider: #e2e1e9;
     --card-stat-label: #424450;
 
@@ -86,11 +85,11 @@
     --text-md: 1.0625rem;
     --text-lg: 1.1875rem;
     --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-    --text-card-title: clamp(1.1875rem, 0.4375rem + 4.2cqi, 1.4375rem);
-    --text-card-subtitle: clamp(0.875rem, 0.6875rem + 1.05cqi, 0.9375rem);
-    --text-card-domain: clamp(0.6875rem, 0.5rem + 1.05cqi, 0.75rem);
-    --text-stat: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
-    --text-score: 2rem;
+    --text-card-title: clamp(1.25rem, 0.5rem + 3.6cqi, 1.5rem);
+    --text-card-subtitle: clamp(0.9375rem, 0.5625rem + 1.65cqi, 1.0625rem);
+    --text-card-domain: clamp(0.84375rem, 0.5rem + 1.45cqi, 0.96875rem);
+    --text-card-stat: clamp(1.25rem, 0.4375rem + 3.8cqi, 1.5rem);
+    --text-card-stat-label: clamp(0.8125rem, 0.5625rem + 1.05cqi, 0.9375rem);
     --text-hero: clamp(4.25rem, 6.2vw, 5.75rem);
     --text-hero-mobile: clamp(2.875rem, 12.6vw, 3.375rem);
     --leading-hero: 1.02;
@@ -123,6 +122,7 @@
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
+    --radius-card: 1.25rem;
     --radius-xl: 1.5rem;
     --radius-pill: 9999px;
 
@@ -141,20 +141,17 @@
       0 16px 36px -10px rgb(11 21 40 / 0.14),
       0 4px 12px -2px rgb(11 21 40 / 0.06);
     --shadow-card:
-      0 18px 44px -10px rgb(15 23 42 / 0.11),
-      0 4px 14px -2px rgb(15 23 42 / 0.05);
-    --shadow-card-cta:
-      0 12px 24px -6px rgb(0 215 151 / 0.42),
-      0 4px 10px -2px rgb(0 215 151 / 0.20);
-    --shadow-pill:
-      0 4px 12px -2px rgb(11 21 40 / 0.09),
-      0 1px 2px rgb(11 21 40 / 0.04);
-    --shadow-pill-best:
-      0 6px 14px -2px rgb(0 215 151 / 0.24),
-      0 2px 6px -1px rgb(11 21 40 / 0.05);
-    --shadow-pill-good:
-      0 6px 14px -2px rgb(146 226 30 / 0.24),
-      0 2px 6px -1px rgb(11 21 40 / 0.05);
+      0 14px 32px -6px rgb(15 23 42 / 0.13),
+      0 4px 12px -2px rgb(15 23 42 / 0.07);
+    --shadow-logo-frame:
+      0 6px 14px -4px rgb(15 23 42 / 0.14),
+      0 2px 5px -1px rgb(15 23 42 / 0.08);
+    --shadow-ring-dial:
+      0 8px 18px -6px rgb(15 23 42 / 0.12),
+      0 2px 6px -2px rgb(15 23 42 / 0.06);
+    --shadow-ring-pill:
+      0 6px 14px -2px rgb(15 23 42 / 0.14),
+      0 2px 5px -1px rgb(15 23 42 / 0.08);
 
     /* Motion */
     --duration-fast: 150ms;

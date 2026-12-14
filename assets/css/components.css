@@ -640,14 +640,16 @@
   }
 
   .profile-card {
+    --stat-icon-size: 1.1875rem;
+    --stat-icon-gap: 0.5625rem;
     display: flex;
     flex-direction: column;
     block-size: 100%;
-    padding-block: 1.375rem 1.25rem;
-    padding-inline: 1.25rem;
+    padding-block: 1.0625rem 1.5rem;
+    padding-inline: 1.5rem;
     background-color: var(--color-surface);
     border: 1px solid var(--card-border);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     cursor: pointer;
     touch-action: manipulation;
@@ -666,8 +668,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: var(--space-2);
-      padding-inline-start: var(--space-1);
+      gap: var(--space-3);
     }
 
     & .profile-card__identity {
@@ -676,22 +677,29 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      padding-block-start: 0.25rem;
     }
 
     & .profile-card__logo {
       position: relative;
       display: inline-flex;
-      margin-block: 0.125rem 0.9375rem;
+      padding: 0.25rem;
+      margin-inline-start: -0.25rem;
+      margin-block-end: 0.75rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 1.125rem;
+      box-shadow: var(--shadow-logo-frame);
     }
 
     & .profile-card__monogram {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 4rem;
-      block-size: 4rem;
-      border-radius: 1.0625rem;
-      font-size: 1.75rem;
+      inline-size: 3.75rem;
+      block-size: 3.75rem;
+      border-radius: 0.875rem;
+      font-size: 1.6875rem;
       font-weight: var(--weight-bold);
       line-height: 1;
       letter-spacing: -0.02em;
@@ -712,10 +720,10 @@
 
     & .profile-card__verified-seal {
       position: absolute;
-      inset-block-start: -0.375rem;
+      inset-block-end: -0.375rem;
       inset-inline-end: -0.375rem;
-      inline-size: 1.75rem;
-      block-size: 1.75rem;
+      inline-size: 1.5625rem;
+      block-size: 1.5625rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -736,9 +744,9 @@
 
     & .profile-card__title {
       font-size: var(--text-card-title);
-      font-weight: var(--weight-bold);
-      line-height: 1.2;
-      letter-spacing: -0.025em;
+      font-weight: var(--weight-extrabold);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
       color: var(--color-text);
       text-wrap: normal;
     }
@@ -746,13 +754,13 @@
     & .profile-card__subtitle {
       margin-block-start: 0.375rem;
       font-size: var(--text-card-subtitle);
-      font-weight: var(--weight-medium);
+      font-weight: var(--weight-regular);
       line-height: 1.3;
       color: var(--card-subtitle);
     }
 
     & .profile-card__domain {
-      margin-block-start: 0.3125rem;
+      margin-block-start: 0.25rem;
       font-size: var(--text-card-domain);
       font-weight: var(--weight-regular);
       line-height: 1.3;
@@ -760,82 +768,82 @@
     }
 
     & .profile-card__stats {
-      margin-block: 1.125rem 0;
+      margin-block: 1.875rem 0;
       margin-inline: 0;
+      padding-block-start: 1.75rem;
+      border-block-start: 1px solid var(--card-stats-divider);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-block: 0.5625rem;
-      padding-inline: 0.25rem;
-      background-color: var(--card-stats-bg);
-      border-radius: 0.875rem;
+      gap: var(--space-2);
     }
 
     & .profile-card__stat {
       display: flex;
       flex-direction: column-reverse;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.25rem;
-      padding-block: 0.0625rem;
-      padding-inline: 0.25rem;
-
-      & + .profile-card__stat {
-        border-inline-start: 1px solid var(--card-stats-divider);
-      }
+      align-items: flex-start;
+      justify-self: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
     }
 
     & .profile-card__stat-value {
       margin: 0;
-      font-size: 1.25rem;
-      font-weight: var(--weight-bold);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--stat-icon-gap);
+      font-size: var(--text-card-stat);
+      font-weight: var(--weight-extrabold);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
       color: var(--color-text);
       white-space: nowrap;
     }
 
+    & .profile-card__stat-icon {
+      inline-size: var(--stat-icon-size);
+      block-size: var(--stat-icon-size);
+      flex-shrink: 0;
+      color: var(--color-text);
+
+      &.profile-card__stat-icon--star {
+        fill: currentColor;
+        stroke: currentColor;
+        stroke-width: 1.25;
+        stroke-linejoin: round;
+      }
+    }
+
     & .profile-card__stat-label {
-      font-size: 0.84375rem;
+      padding-inline-start: calc(var(--stat-icon-size) + var(--stat-icon-gap));
+      font-size: var(--text-card-stat-label);
       font-weight: var(--weight-regular);
       line-height: 1.25;
       color: var(--card-stat-label);
       white-space: nowrap;
     }
-
-    & .profile-card__cta {
-      margin-block-start: auto;
-      min-block-size: 3.25rem;
-      padding-block: 0.75rem;
-      gap: var(--space-2);
-      font-size: 1.125rem;
-      font-weight: var(--weight-semibold);
-      letter-spacing: -0.01em;
-      box-shadow: var(--shadow-card-cta);
-
-      & .icon {
-        inline-size: 1.25rem;
-        block-size: 1.25rem;
-        stroke-width: 2.3;
-      }
-    }
   }
 
-  /* Circular Rounded-Cap SVG Score Ring & Tier Pill */
+  /* Circular Rounded-Cap SVG Score Ring & Floating Pill */
   .score-ring {
     position: relative;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-inline-end: -0.375rem;
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 6.8125rem;
-      block-size: 6.8125rem;
+      inline-size: 7.5rem;
+      block-size: 7.5rem;
+      padding: 0.3125rem;
       display: grid;
       place-items: center;
+      background-color: var(--color-surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-ring-dial);
     }
 
     & .score-ring__svg {
@@ -847,16 +855,16 @@
     & .score-ring__track {
       fill: none;
       stroke: var(--ring-track);
-      stroke-width: 11.5;
+      stroke-width: 11;
     }
 
     & .score-ring__arc {
       fill: none;
       stroke: var(--tier-best);
-      stroke-width: 11.5;
+      stroke-width: 11;
       stroke-linecap: round;
-      stroke-dasharray: 326.73;
-      stroke-dashoffset: 326.73;
+      stroke-dasharray: 320.44;
+      stroke-dashoffset: 320.44;
     }
 
     & .score-ring__readout {
@@ -865,7 +873,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-block-end: 0.375rem;
+      padding-block-end: 0.25rem;
     }
 
     & .score-ring__pair {
@@ -875,7 +883,7 @@
     }
 
     & .score-ring__value {
-      font-size: 1.875rem;
+      font-size: 2rem;
       font-weight: var(--weight-extrabold);
       line-height: 1;
       letter-spacing: -0.04em;
@@ -892,18 +900,18 @@
     & .score-ring__pill {
       position: relative;
       z-index: 1;
-      margin-block-start: -1.0625rem;
+      margin-block-start: -1.125rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.25rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.5625rem;
+      gap: 0.3125rem;
+      padding-block: 0.3125rem;
+      padding-inline: 0.75rem;
       background-color: var(--color-surface);
-      border: 1px solid var(--tier-best-pill-border);
+      border: 1px solid var(--card-border);
       border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-pill-best);
-      font-size: 0.65625rem;
+      box-shadow: var(--shadow-ring-pill);
+      font-size: 0.71875rem;
       font-weight: var(--weight-bold);
       line-height: 1.25;
       letter-spacing: 0.02em;
@@ -911,11 +919,11 @@
       white-space: nowrap;
 
       & .icon {
-        inline-size: 0.75rem;
-        block-size: 0.75rem;
+        inline-size: 0.875rem;
+        block-size: 0.875rem;
         fill: currentColor;
         stroke: currentColor;
-        stroke-width: 1.5;
+        stroke-width: 1.4;
         stroke-linejoin: round;
       }
     }
@@ -927,8 +935,6 @@
 
       & .score-ring__pill {
         color: var(--tier-best-ink);
-        border-color: var(--tier-best-pill-border);
-        box-shadow: var(--shadow-pill-best);
       }
     }
 
@@ -939,30 +945,30 @@
 
       & .score-ring__pill {
         color: var(--tier-good-ink);
-        border-color: var(--tier-good-pill-border);
-        box-shadow: var(--shadow-pill-good);
       }
     }
 
     &.score-ring--93 .score-ring__arc {
-      stroke-dashoffset: 31;
+      stroke-dashoffset: 33;
     }
 
     &.score-ring--87 .score-ring__arc {
-      stroke-dashoffset: 50;
+      stroke-dashoffset: 52;
     }
 
     &.score-ring--75 .score-ring__arc {
-      stroke-dashoffset: 90;
+      stroke-dashoffset: 91;
     }
   }
 
   @container (max-width: 21.5rem) {
     .profile-card {
-      padding-inline: var(--space-4);
+      --stat-icon-size: 1rem;
+      --stat-icon-gap: 0.375rem;
+      padding-inline: 1.125rem;
 
       & .profile-card__stat-value {
-        font-size: 1.125rem;
+        font-size: 1.1875rem;
       }
 
       & .profile-card__stat-label {
@@ -971,17 +977,21 @@
     }
 
     .score-ring {
+      margin-inline-end: -0.1875rem;
+
       & .score-ring__dial {
-        inline-size: 6rem;
-        block-size: 6rem;
+        inline-size: 6.375rem;
+        block-size: 6.375rem;
+        padding: 0.25rem;
       }
 
       & .score-ring__value {
-        font-size: 1.5625rem;
+        font-size: 1.6875rem;
       }
 
       & .score-ring__pill {
-        padding-inline: 0.5rem;
+        padding-inline: 0.5625rem;
+        font-size: 0.65625rem;
       }
     }
   }
@@ -989,13 +999,11 @@
   @container (max-width: 18rem) {
     .profile-card .profile-card__stats {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
+      gap: var(--space-3);
     }
 
-    .profile-card .profile-card__stat + .profile-card__stat {
-      border-inline-start: 0;
-      border-block-start: 1px solid var(--card-stats-divider);
-      padding-block-start: var(--space-2);
+    .profile-card .profile-card__stat {
+      justify-self: start;
     }
   }
 
