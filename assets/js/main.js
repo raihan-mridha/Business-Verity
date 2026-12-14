@@ -381,12 +381,23 @@ function init() {
     }
   });
 
-  /* Escape closes custom dropdown and mobile nav drawer */
+  /* Escape closes custom dropdown and mobile nav drawer; Enter/Space activates clickable cards */
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeDropdown();
       if (elements.navbar?.dataset.navOpen === 'true') {
         setNavOpen(false, { restoreFocus: true });
+      }
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      const target = /** @type {HTMLElement | null} */ (event.target);
+      const card = target?.closest('[role="button"][data-action="open-breakdown"]');
+      if (card) {
+        event.preventDefault();
+        const businessId = card.getAttribute('data-business-id');
+        if (businessId) openBreakdown(businessId);
       }
     }
   });
