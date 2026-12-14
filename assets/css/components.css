@@ -744,7 +744,7 @@
 
     & .profile-card__title {
       font-size: var(--text-card-title);
-      font-weight: var(--weight-bold);
+      font-weight: var(--weight-extrabold);
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--card-title);
