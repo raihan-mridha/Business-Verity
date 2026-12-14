@@ -837,7 +837,7 @@
       position: relative;
       inline-size: 7.5rem;
       block-size: 7.5rem;
-      padding: 0.3125rem;
+      padding: 0.125rem;
       display: grid;
       place-items: center;
       background-color: var(--color-surface);
@@ -855,16 +855,16 @@
     & .score-ring__track {
       fill: none;
       stroke: var(--ring-track);
-      stroke-width: 11;
+      stroke-width: 13;
     }
 
     & .score-ring__arc {
       fill: none;
       stroke: var(--tier-best);
-      stroke-width: 11;
+      stroke-width: 13;
       stroke-linecap: round;
-      stroke-dasharray: 320.44;
-      stroke-dashoffset: 320.44;
+      stroke-dasharray: 333.01;
+      stroke-dashoffset: 333.01;
     }
 
     & .score-ring__readout {
@@ -883,17 +883,22 @@
     }
 
     & .score-ring__value {
-      font-size: 2rem;
+      font-family: var(--font-sans);
+      font-size: 2.0625rem;
       font-weight: var(--weight-extrabold);
       line-height: 1;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
+      font-variant-numeric: lining-nums tabular-nums;
       color: var(--color-text);
     }
 
     & .score-ring__denom {
-      font-size: 0.9375rem;
-      font-weight: var(--weight-regular);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: var(--weight-medium);
       line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums tabular-nums;
       color: var(--card-subtitle);
     }
 
@@ -949,15 +954,15 @@
     }
 
     &.score-ring--93 .score-ring__arc {
-      stroke-dashoffset: 33;
+      stroke-dashoffset: 36;
     }
 
     &.score-ring--87 .score-ring__arc {
-      stroke-dashoffset: 52;
+      stroke-dashoffset: 56;
     }
 
     &.score-ring--75 .score-ring__arc {
-      stroke-dashoffset: 91;
+      stroke-dashoffset: 96;
     }
   }
 
@@ -980,13 +985,17 @@
       margin-inline-end: -0.1875rem;
 
       & .score-ring__dial {
-        inline-size: 6.375rem;
-        block-size: 6.375rem;
-        padding: 0.25rem;
+        inline-size: 6.5rem;
+        block-size: 6.5rem;
+        padding: 0.125rem;
       }
 
       & .score-ring__value {
-        font-size: 1.6875rem;
+        font-size: 1.75rem;
+      }
+
+      & .score-ring__denom {
+        font-size: 0.875rem;
       }
 
       & .score-ring__pill {
