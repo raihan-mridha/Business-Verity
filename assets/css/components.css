@@ -640,13 +640,12 @@
   }
 
   .profile-card {
-    --stat-icon-size: 1.1875rem;
-    --stat-icon-gap: 0.5625rem;
+    --stat-icon-size: 0.875rem;
+    --stat-icon-gap: 0.34375rem;
     display: flex;
     flex-direction: column;
     block-size: 100%;
-    padding-block: 1.0625rem 1.5rem;
-    padding-inline: 1.5rem;
+    padding: 0;
     background-color: var(--color-surface);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-card);
@@ -655,20 +654,22 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
 
     &:active {
-      background-color: var(--color-surface-subtle);
-      transform: scale(0.99);
+      transform: translateY(-1px) scale(0.992);
     }
 
     & .profile-card__header {
+      flex: 1 0 auto;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-3);
+      padding-block: 1.375rem 1.25rem;
+      padding-inline: 1.375rem;
     }
 
     & .profile-card__identity {
@@ -677,18 +678,18 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-block-start: 0.25rem;
+      padding-block-start: 0.125rem;
     }
 
     & .profile-card__logo {
       position: relative;
       display: inline-flex;
       padding: 0.25rem;
-      margin-inline-start: -0.25rem;
+      margin-inline-start: -0.125rem;
       margin-block-end: 0.875rem;
       background-color: var(--color-surface);
       border: 1px solid var(--card-border);
-      border-radius: 1.125rem;
+      border-radius: 1.0625rem;
       box-shadow: var(--shadow-logo-frame);
     }
 
@@ -696,10 +697,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      inline-size: 3.75rem;
-      block-size: 3.75rem;
-      border-radius: 0.875rem;
-      font-size: 1.6875rem;
+      inline-size: 3.375rem;
+      block-size: 3.375rem;
+      border-radius: 0.8125rem;
+      font-size: 1.5rem;
       font-weight: var(--weight-bold);
       line-height: 1;
       letter-spacing: -0.02em;
@@ -720,10 +721,10 @@
 
     & .profile-card__verified-seal {
       position: absolute;
-      inset-block-end: -0.375rem;
-      inset-inline-end: -0.375rem;
-      inline-size: 1.5625rem;
-      block-size: 1.5625rem;
+      inset-block-end: -0.34375rem;
+      inset-inline-end: -0.34375rem;
+      inline-size: 1.4375rem;
+      block-size: 1.4375rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -745,56 +746,74 @@
     & .profile-card__title {
       font-size: var(--text-card-title);
       font-weight: var(--weight-extrabold);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
       color: var(--card-title);
-      text-wrap: normal;
+      text-wrap: balance;
     }
 
     & .profile-card__subtitle {
       margin-block-start: 0.25rem;
       font-size: var(--text-card-subtitle);
       font-weight: var(--weight-medium);
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--card-subtitle);
     }
 
     & .profile-card__domain {
-      margin-block-start: 0.375rem;
+      margin-block-start: 0.21875rem;
       font-size: var(--text-card-domain);
       font-weight: var(--weight-regular);
       line-height: 1.35;
+      letter-spacing: 0.005em;
       color: var(--card-domain);
     }
 
     & .profile-card__stats {
-      margin-block: 1.25rem 0;
-      margin-inline: 0;
-      padding-block-start: 1.75rem;
-      border-block-start: 1px solid var(--card-stats-divider);
+      margin-block: auto 0.625rem;
+      margin-inline: 0.625rem;
+      padding-block: 0.875rem;
+      padding-inline: 0.375rem;
+      background-color: var(--card-stats-bg);
+      border: none;
+      border-radius: var(--radius-card-stats);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-2);
+      align-items: center;
     }
 
     & .profile-card__stat {
+      position: relative;
       display: flex;
       flex-direction: column-reverse;
-      align-items: flex-start;
-      justify-self: center;
-      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding-inline: 0.25rem;
       min-inline-size: 0;
+
+      & + .profile-card__stat::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 50%;
+        inline-size: 1px;
+        block-size: 1.75rem;
+        transform: translateY(-50%);
+        background-color: var(--card-stats-divider);
+      }
     }
 
     & .profile-card__stat-value {
       margin: 0;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: var(--stat-icon-gap);
       font-size: var(--text-card-stat);
-      font-weight: var(--weight-extrabold);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      font-weight: var(--weight-bold);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--color-text);
       white-space: nowrap;
@@ -804,7 +823,7 @@
       inline-size: var(--stat-icon-size);
       block-size: var(--stat-icon-size);
       flex-shrink: 0;
-      color: var(--color-text);
+      color: var(--card-stat-icon);
 
       &.profile-card__stat-icon--star {
         fill: currentColor;
@@ -815,10 +834,11 @@
     }
 
     & .profile-card__stat-label {
-      padding-inline-start: calc(var(--stat-icon-size) + var(--stat-icon-gap));
+      padding-inline-start: 0;
       font-size: var(--text-card-stat-label);
-      font-weight: var(--weight-regular);
-      line-height: 1.25;
+      font-weight: var(--weight-medium);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
       color: var(--card-stat-label);
       white-space: nowrap;
     }
@@ -831,12 +851,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-inline-end: -0.375rem;
+    margin-inline-end: 0;
 
     & .score-ring__dial {
       position: relative;
-      inline-size: 7.1875rem;
-      block-size: 7.1875rem;
+      inline-size: 6.75rem;
+      block-size: 6.75rem;
       padding: 0.125rem;
       display: grid;
       place-items: center;
@@ -884,7 +904,7 @@
 
     & .score-ring__value {
       font-family: var(--font-sans);
-      font-size: 1.96875rem;
+      font-size: 1.84375rem;
       font-weight: var(--weight-extrabold);
       line-height: 1;
       letter-spacing: -0.03em;
@@ -894,7 +914,7 @@
 
     & .score-ring__denom {
       font-family: var(--font-sans);
-      font-size: 0.96875rem;
+      font-size: 0.90625rem;
       font-weight: var(--weight-medium);
       line-height: 1;
       letter-spacing: -0.02em;
@@ -905,13 +925,13 @@
     & .score-ring__pill {
       position: relative;
       z-index: 1;
-      margin-block-start: -1.0625rem;
+      margin-block-start: -1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.28125rem;
-      padding-block: 0.28125rem;
-      padding-inline: 0.71875rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.6875rem;
       background-color: var(--color-surface);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-pill);
@@ -924,8 +944,8 @@
       white-space: nowrap;
 
       & .icon {
-        inline-size: 0.84375rem;
-        block-size: 0.84375rem;
+        inline-size: 0.8125rem;
+        block-size: 0.8125rem;
         fill: currentColor;
         stroke: currentColor;
         stroke-width: 1.4;
@@ -940,6 +960,7 @@
 
       & .score-ring__pill {
         color: var(--tier-best-ink);
+        border-color: var(--tier-best-pill-border);
       }
     }
 
@@ -950,6 +971,7 @@
 
       & .score-ring__pill {
         color: var(--tier-good-ink);
+        border-color: var(--tier-good-pill-border);
       }
     }
 
@@ -968,56 +990,80 @@
 
   @container (max-width: 21.5rem) {
     .profile-card {
-      --stat-icon-size: 1rem;
-      --stat-icon-gap: 0.375rem;
-      padding-inline: 1.125rem;
+      --stat-icon-size: 0.8125rem;
+      --stat-icon-gap: 0.28125rem;
+
+      & .profile-card__header {
+        padding-block: 1.125rem 1rem;
+        padding-inline: 1.125rem;
+      }
+
+      & .profile-card__stats {
+        margin-block: auto 0.5rem;
+        margin-inline: 0.5rem;
+        padding-block: 0.75rem;
+        padding-inline: 0.25rem;
+      }
 
       & .profile-card__stat-value {
-        font-size: 1.1875rem;
+        font-size: 0.9375rem;
       }
 
       & .profile-card__stat-label {
-        font-size: var(--text-xs);
+        font-size: 0.71875rem;
       }
     }
 
     .score-ring {
-      margin-inline-end: -0.1875rem;
-
       & .score-ring__dial {
-        inline-size: 6.25rem;
-        block-size: 6.25rem;
+        inline-size: 5.875rem;
+        block-size: 5.875rem;
         padding: 0.125rem;
       }
 
       & .score-ring__value {
-        font-size: 1.6875rem;
+        font-size: 1.5625rem;
       }
 
       & .score-ring__denom {
-        font-size: 0.84375rem;
+        font-size: 0.8125rem;
       }
 
       & .score-ring__pill {
+        margin-block-start: -0.9375rem;
         padding-inline: 0.53125rem;
         font-size: 0.625rem;
 
         & .icon {
-          inline-size: 0.78125rem;
-          block-size: 0.78125rem;
+          inline-size: 0.75rem;
+          block-size: 0.75rem;
         }
       }
     }
   }
 
-  @container (max-width: 18rem) {
-    .profile-card .profile-card__stats {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
-    }
+  @container (max-width: 17.5rem) {
+    .profile-card {
+      & .profile-card__stats {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 0.375rem;
+        padding-inline: 0.875rem;
+      }
 
-    .profile-card .profile-card__stat {
-      justify-self: start;
+      & .profile-card__stat {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        padding-block: 0.5rem;
+        padding-inline: 0;
+
+        & + .profile-card__stat::before {
+          inset-inline: 0;
+          inset-block-start: 0;
+          inline-size: auto;
+          block-size: 1px;
+          transform: none;
+        }
+      }
     }
   }
 
@@ -1081,9 +1127,9 @@
     }
 
     .profile-card:hover {
-      background-color: var(--color-surface-subtle);
-      border-color: var(--color-border-strong);
-      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-3px);
     }
   }
 }

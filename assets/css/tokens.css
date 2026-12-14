@@ -38,12 +38,16 @@
     --hero-glow-bottom: rgb(0 215 151 / 0.16);
     --hero-base: #ffffff;
     --ring-track: #f2f3f6;
-    --card-border: rgb(15 23 42 / 0.11);
+    --card-border: rgb(15 23 42 / 0.09);
+    --card-border-hover: rgb(15 23 42 / 0.16);
     --card-title: #0b1229;
-    --card-subtitle: #4e586b;
+    --card-subtitle: #4a5568;
     --card-domain: #6b768a;
-    --card-stats-divider: #e2e1e9;
-    --card-stat-label: #424450;
+    --card-stats-bg: #ffffff;
+    --card-stats-border: rgb(15 23 42 / 0.075);
+    --card-stats-divider: rgb(15 23 42 / 0.08);
+    --card-stat-icon: #5c6575;
+    --card-stat-label: #5f6878;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -86,11 +90,11 @@
     --text-md: 1.0625rem;
     --text-lg: 1.1875rem;
     --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-    --text-card-title: 1.5rem;
-    --text-card-subtitle: 1rem;
+    --text-card-title: clamp(1.1875rem, 0.85rem + 1.45cqi, 1.375rem);
+    --text-card-subtitle: 0.9375rem;
     --text-card-domain: 0.8125rem;
-    --text-card-stat: clamp(1.25rem, 0.4375rem + 3.8cqi, 1.5rem);
-    --text-card-stat-label: clamp(0.8125rem, 0.5625rem + 1.05cqi, 0.9375rem);
+    --text-card-stat: clamp(0.9375rem, 0.72rem + 0.95cqi, 1.0625rem);
+    --text-card-stat-label: 0.75rem;
     --text-hero: clamp(4.25rem, 6.2vw, 5.75rem);
     --text-hero-mobile: clamp(2.875rem, 12.6vw, 3.375rem);
     --leading-hero: 1.02;
@@ -124,6 +128,7 @@
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-card: 1.25rem;
+    --radius-card-stats: 0.8125rem;
     --radius-xl: 1.5rem;
     --radius-pill: 9999px;
 
@@ -142,8 +147,11 @@
       0 16px 36px -10px rgb(11 21 40 / 0.14),
       0 4px 12px -2px rgb(11 21 40 / 0.06);
     --shadow-card:
-      0 14px 32px -6px rgb(15 23 42 / 0.13),
-      0 4px 12px -2px rgb(15 23 42 / 0.07);
+      0 12px 28px -8px rgb(15 23 42 / 0.10),
+      0 3px 10px -2px rgb(15 23 42 / 0.05);
+    --shadow-card-hover:
+      0 18px 36px -10px rgb(15 23 42 / 0.14),
+      0 6px 14px -4px rgb(15 23 42 / 0.07);
     --shadow-logo-frame:
       0 6px 14px -4px rgb(15 23 42 / 0.14),
       0 2px 5px -1px rgb(15 23 42 / 0.08);
