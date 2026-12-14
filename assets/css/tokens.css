@@ -92,7 +92,7 @@
     --text-stat: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
     --text-score: 2rem;
     --text-hero: clamp(4.25rem, 6.2vw, 5.75rem);
-    --text-hero-mobile: clamp(2.625rem, 12vw, 3.375rem);
+    --text-hero-mobile: clamp(2.875rem, 12.6vw, 3.375rem);
     --leading-hero: 1.02;
     --leading-tight: 1.2;
     --leading-base: 1.55;
