@@ -754,7 +754,7 @@
     & .profile-card__subtitle {
       margin-block-start: 0.25rem;
       font-size: var(--text-card-subtitle);
-      font-weight: var(--weight-regular);
+      font-weight: var(--weight-medium);
       line-height: 1.3;
       color: var(--card-subtitle);
     }
