@@ -1,4 +1,14 @@
 @layer tokens {
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src:
+      url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2-variations"),
+      url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     /* Core Brand & Surfaces */
     --color-bg: #f8fafc;
@@ -13,16 +23,19 @@
     --color-border-strong: #d3dce7;
 
     /* Primary Mint Brand Tokens (Flat Fill + Soft Drop Shadow) */
-    --color-brand: #03f0be;
+    --color-brand: #00d797;
     --color-brand-deep: #00d797;
-    --color-brand-hover: #00e2b2;
+    --color-brand-hover: #00c489;
     --color-brand-ink: #0b1528;
+    --color-brand-on-deep: #ffffff;
     --color-brand-badge-ink: #0a7e63;
     --color-focus: #00b88a;
 
-    /* Hero Side-Mint Glows & Profile Card Tokens */
-    --hero-glow-left: rgb(3 240 190 / 0.22);
-    --hero-glow-right: rgb(0 215 151 / 0.28);
+    /* Hero Dot-Grid, Mint Glows & Profile Card Tokens */
+    --hero-dot-color: rgb(15 23 42 / 0.085);
+    --hero-glow-left: rgb(0 215 151 / 0.12);
+    --hero-glow-right: rgb(3 240 190 / 0.20);
+    --hero-glow-bottom: rgb(0 215 151 / 0.16);
     --hero-base: #ffffff;
     --ring-track: #f2f3f6;
     --card-border: rgb(15 23 42 / 0.04);
@@ -46,10 +59,10 @@
     --tier-good-ink: #5a9508;
     --tier-good-bg: rgb(146 226 30 / 0.16);
     --tier-good-pill-border: rgb(146 226 30 / 0.35);
-    --tier-best: #03f0be;
+    --tier-best: #00d797;
     --tier-best-deep: #00d797;
     --tier-best-ink: #009c7e;
-    --tier-best-bg: rgb(3 240 190 / 0.16);
+    --tier-best-bg: rgb(0 215 151 / 0.16);
     --tier-best-pill-border: #d7eeea;
 
     /* Dialog & Notification Surfaces */
@@ -65,7 +78,7 @@
     --monogram-forest: #1f4a1e;
 
     /* Typography (14px minimum across standard UI text) */
-    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
@@ -78,8 +91,9 @@
     --text-card-domain: clamp(0.6875rem, 0.5rem + 1.05cqi, 0.75rem);
     --text-stat: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
     --text-score: 2rem;
-    --text-hero: clamp(2.375rem, 1.7rem + 2.8vw, 4.125rem);
-    --leading-hero: 1.06;
+    --text-hero: clamp(3.75rem, 5.6vw, 5.25rem);
+    --text-hero-mobile: clamp(2.625rem, 12vw, 3.375rem);
+    --leading-hero: 1.02;
     --leading-tight: 1.2;
     --leading-base: 1.55;
     --weight-regular: 400;
@@ -100,8 +114,9 @@
 
     /* Layout & Tap Targets */
     --container-max: 75rem;
-    --container-narrow: 46rem;
+    --container-narrow: 54rem;
     --header-height: 4.5rem;
+    --header-height-mobile: 4.25rem;
     --tap-target: 2.75rem;
 
     /* Border Radii */
@@ -117,25 +132,25 @@
       0 8px 20px -6px rgb(11 21 40 / 0.12),
       0 2px 6px -2px rgb(11 21 40 / 0.06);
     --shadow-btn-brand:
-      0 10px 24px -8px rgb(3 240 190 / 0.55),
+      0 10px 24px -8px rgb(0 215 151 / 0.52),
       0 3px 8px -2px rgb(0 215 151 / 0.28);
     --shadow-switcher:
-      0 8px 22px -8px rgb(11 21 40 / 0.10),
+      0 6px 18px -6px rgb(11 21 40 / 0.08),
       0 1px 3px rgb(11 21 40 / 0.04);
     --shadow-search:
-      0 18px 40px -12px rgb(11 21 40 / 0.12),
-      0 4px 12px -2px rgb(11 21 40 / 0.05);
+      0 16px 36px -10px rgb(11 21 40 / 0.14),
+      0 4px 12px -2px rgb(11 21 40 / 0.06);
     --shadow-card:
       0 18px 44px -10px rgb(15 23 42 / 0.11),
       0 4px 14px -2px rgb(15 23 42 / 0.05);
     --shadow-card-cta:
-      0 12px 24px -6px rgb(3 240 190 / 0.44),
+      0 12px 24px -6px rgb(0 215 151 / 0.42),
       0 4px 10px -2px rgb(0 215 151 / 0.20);
     --shadow-pill:
       0 4px 12px -2px rgb(11 21 40 / 0.09),
       0 1px 2px rgb(11 21 40 / 0.04);
     --shadow-pill-best:
-      0 6px 14px -2px rgb(3 240 190 / 0.24),
+      0 6px 14px -2px rgb(0 215 151 / 0.24),
       0 2px 6px -1px rgb(11 21 40 / 0.05);
     --shadow-pill-good:
       0 6px 14px -2px rgb(146 226 30 / 0.24),

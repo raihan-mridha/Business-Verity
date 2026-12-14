@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Verity — Human-Checked Reviews &amp; Scam Alerts</title>
   <meta name="description" content="Business Verity — independent human-checked business reviews and evidence-backed scam alerts.">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -117,80 +118,97 @@
 
   <main id="main-content" class="site-main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
+      <div class="container hero__container">
         <div class="hero__inner">
-          <header class="hero__header">
-            <h1 id="hero-title" class="hero__title">Check before<br>you trust.</h1>
-            <p class="hero__lead">Human-checked reviews &amp; scam alerts.</p>
-          </header>
+          <div class="hero__core">
+            <header class="hero__header">
+              <h1 id="hero-title" class="hero__title">Check before<br>you trust<span class="hero__accent">.</span></h1>
+              <p class="hero__lead">Human-checked reviews &amp; scam alerts.</p>
+            </header>
 
-          <div class="hero__search">
-            <div class="search-switcher" role="tablist" aria-label="Search mode" data-search-switcher>
-              <button
-                type="button"
-                class="search-switcher__tab"
-                role="tab"
-                aria-selected="true"
-                data-search-mode="reviews"
-              >
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
-                <span>Reviews &amp; Ratings</span>
-              </button>
-              <button
-                type="button"
-                class="search-switcher__tab"
-                role="tab"
-                aria-selected="false"
-                data-search-mode="scam"
-              >
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
-                <span>Check for Scam</span>
-              </button>
-            </div>
-
-            <form class="search-bar" action="#businesses" method="get" role="search" aria-label="Search Business Verity" data-search-form>
-              <div class="search-bar__scope" data-dropdown>
+            <div class="hero__search">
+              <div class="search-switcher" role="tablist" aria-label="Search mode" data-search-switcher>
                 <button
                   type="button"
-                  class="dropdown__trigger"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  aria-label="Filter search type"
-                  data-dropdown-trigger
+                  class="search-switcher__tab"
+                  role="tab"
+                  aria-selected="true"
+                  data-search-mode="reviews"
                 >
-                  <span data-dropdown-label>Select</span>
-                  <svg class="icon icon--sm" aria-hidden="true">
-                    <use href="#icon-chevron-down"></use>
-                  </svg>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                  <span>Reviews &amp; Ratings</span>
                 </button>
-                <div class="dropdown__menu" role="listbox" aria-label="Search scope" hidden data-dropdown-menu>
-                  <button type="button" class="dropdown__option" role="option" aria-selected="true" data-dropdown-option="all">Select</button>
-                  <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="businesses">Businesses</button>
-                  <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="products">Products</button>
-                </div>
-              </div>
-
-              <div class="search-bar__field">
-                <svg class="icon search-bar__icon" aria-hidden="true">
-                  <use href="#icon-search"></use>
-                </svg>
-                <label class="sr-only" for="search-query">Search a business or product</label>
-                <input
-                  id="search-query"
-                  name="q"
-                  type="search"
-                  class="search-bar__input"
-                  placeholder="Search a business or product...."
-                  autocomplete="off"
-                  data-search-input
+                <button
+                  type="button"
+                  class="search-switcher__tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-search-mode="scam"
                 >
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                  <span>Check for Scam</span>
+                </button>
               </div>
 
-              <button type="submit" class="btn btn--primary search-bar__submit">
-                <span data-search-submit-label>Check Truth</span>
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
-              </button>
-            </form>
+              <form class="search-bar" action="#businesses" method="get" role="search" aria-label="Search Business Verity" data-search-form>
+                <div class="search-bar__scope" data-dropdown>
+                  <button
+                    type="button"
+                    class="dropdown__trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-label="Filter search type"
+                    data-dropdown-trigger
+                  >
+                    <span data-dropdown-label>All</span>
+                    <svg class="icon icon--sm dropdown__chevron" aria-hidden="true">
+                      <use href="#icon-chevron-down"></use>
+                    </svg>
+                  </button>
+                  <div class="dropdown__menu" role="listbox" aria-label="Search scope" hidden data-dropdown-menu>
+                    <button type="button" class="dropdown__option" role="option" aria-selected="true" data-dropdown-option="all">All</button>
+                    <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="businesses">Businesses</button>
+                    <button type="button" class="dropdown__option" role="option" aria-selected="false" data-dropdown-option="products">Products</button>
+                  </div>
+                </div>
+
+                <div class="search-bar__field">
+                  <label class="sr-only" for="search-query">Search a business or product</label>
+                  <input
+                    id="search-query"
+                    name="q"
+                    type="search"
+                    class="search-bar__input"
+                    placeholder="Search a business or product..."
+                    autocomplete="off"
+                    data-search-input
+                  >
+                </div>
+
+                <button type="submit" class="btn btn--primary search-bar__submit">
+                  <svg class="icon search-bar__submit-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                  <span class="search-bar__submit-label" data-search-submit-label>Check Truth</span>
+                </button>
+              </form>
+
+              <div class="hero__trending" aria-label="Trending categories">
+                <span class="hero__trending-label">Trending:</span>
+                <ul class="hero__trending-list">
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Hosting">Hosting</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Travel">Travel</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Retail">Retail</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Finance">Finance</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>

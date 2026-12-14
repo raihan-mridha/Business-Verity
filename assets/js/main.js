@@ -16,7 +16,7 @@ import {
 } from '/assets/js/ui.js';
 
 const SCOPE_LABELS = Object.freeze({
-  all: 'Select',
+  all: 'All',
   businesses: 'Businesses',
   products: 'Products',
 });
@@ -120,7 +120,7 @@ function toggleDropdown() {
 function setScope(scope) {
   state.scope = scope;
   if (elements.dropdownLabel) {
-    elements.dropdownLabel.textContent = SCOPE_LABELS[scope] ?? 'Select';
+    elements.dropdownLabel.textContent = SCOPE_LABELS[scope] ?? 'All';
   }
   if (elements.dropdownMenu) {
     for (const option of elements.dropdownMenu.querySelectorAll('[data-dropdown-option]')) {
@@ -154,7 +154,7 @@ function setSearchMode(mode) {
     elements.searchInput.placeholder =
       mode === 'scam'
         ? 'Check a domain, URL, or payment identifier...'
-        : 'Search a business or product....';
+        : 'Search a business or product...';
   }
 
   if (elements.searchSubmitLabel) {
@@ -318,6 +318,22 @@ function init() {
 
     if (!target.closest('[data-dropdown]')) {
       closeDropdown();
+    }
+
+    const trendingBtn = target.closest('[data-trending-query]');
+    if (trendingBtn) {
+      const query = trendingBtn.getAttribute('data-trending-query') ?? '';
+      if (elements.searchInput) {
+        elements.searchInput.value = query;
+      }
+      if (state.scope !== 'all') {
+        setScope('all');
+      }
+      if (state.mode !== 'reviews') {
+        setSearchMode('reviews');
+      }
+      runSearch();
+      return;
     }
 
     const actionEl = target.closest('[data-action]');
