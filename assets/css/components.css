@@ -665,9 +665,7 @@
     overflow: hidden;
     display: flex;
     block-size: 100%;
-    background:
-      radial-gradient(circle 10rem at 92% 16%, var(--pillar-sheen), transparent 72%),
-      linear-gradient(180deg, var(--pillar-bg-top) 0%, var(--pillar-bg-bottom) 100%);
+    background-color: var(--color-surface);
     border: 1px solid var(--pillar-border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-pillar);
