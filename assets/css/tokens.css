@@ -14,7 +14,7 @@
     --color-bg: #f8fafc;
     --color-surface: #ffffff;
     --color-surface-subtle: #f3f6fa;
-    --color-surface-header: rgb(255 255 255 / 0.92);
+    --color-surface-header: #ffffff;
     --color-surface-pill: #ffffff;
     --color-text: #0b1528;
     --color-text-secondary: #334155;
@@ -31,12 +31,10 @@
     --color-brand-badge-ink: #0a7e63;
     --color-focus: #00b88a;
 
-    /* Hero Dot-Grid, Mint Glows & Profile Card Tokens */
-    --hero-dot-color: rgb(15 23 42 / 0.085);
-    --hero-glow-left: rgb(0 215 151 / 0.12);
-    --hero-glow-right: rgb(3 240 190 / 0.20);
-    --hero-glow-bottom: rgb(0 215 151 / 0.16);
-    --hero-base: #ffffff;
+    /* Hero Surface & Profile Card Tokens */
+    --hero-base: #f8fafc;
+    --hero-search-border: rgb(15 23 42 / 0.09);
+    --hero-search-focus-ring: rgb(0 215 151 / 0.22);
     --ring-track: #f2f3f6;
     --card-border: rgb(15 23 42 / 0.09);
     --card-border-hover: rgb(15 23 42 / 0.16);
@@ -95,8 +93,8 @@
     --text-card-domain: 0.8125rem;
     --text-card-stat: clamp(0.9375rem, 0.72rem + 0.95cqi, 1.0625rem);
     --text-card-stat-label: 0.75rem;
-    --text-hero: clamp(4.25rem, 6.2vw, 5.75rem);
-    --text-hero-mobile: clamp(2.875rem, 12.6vw, 3.375rem);
+    --text-hero: clamp(3.875rem, 5.8vw, 5.375rem);
+    --text-hero-mobile: clamp(2.75rem, 11.8vw, 3.25rem);
     --leading-hero: 1.02;
     --leading-tight: 1.2;
     --leading-base: 1.55;
@@ -133,19 +131,30 @@
     --radius-pill: 9999px;
 
     /* Flat-Neomorphic Soft Shadows (Zero 3D Bevels) */
-    --shadow-header: 0 1px 0 rgb(11 21 40 / 0.06);
+    --shadow-header:
+      0 4px 16px -4px rgb(11 21 40 / 0.08),
+      0 1px 2px rgb(11 21 40 / 0.04);
     --shadow-btn-white:
       0 8px 20px -6px rgb(11 21 40 / 0.12),
       0 2px 6px -2px rgb(11 21 40 / 0.06);
     --shadow-btn-brand:
-      0 10px 24px -8px rgb(0 215 151 / 0.52),
-      0 3px 8px -2px rgb(0 215 151 / 0.28);
+      0 10px 24px -8px rgb(0 215 151 / 0.50),
+      0 3px 8px -2px rgb(0 215 151 / 0.26),
+      inset 0 1px 0 rgb(255 255 255 / 0.32);
+    --shadow-btn-brand-hover:
+      0 14px 28px -8px rgb(0 215 151 / 0.58),
+      0 4px 10px -2px rgb(0 215 151 / 0.32),
+      inset 0 1px 0 rgb(255 255 255 / 0.38);
     --shadow-switcher:
-      0 6px 18px -6px rgb(11 21 40 / 0.08),
-      0 1px 3px rgb(11 21 40 / 0.04);
+      0 8px 22px -8px rgb(11 21 40 / 0.10),
+      0 2px 6px -1px rgb(11 21 40 / 0.05);
     --shadow-search:
-      0 16px 36px -10px rgb(11 21 40 / 0.14),
+      0 18px 40px -12px rgb(11 21 40 / 0.14),
       0 4px 12px -2px rgb(11 21 40 / 0.06);
+    --shadow-search-focus:
+      0 0 0 3px var(--hero-search-focus-ring),
+      0 20px 44px -12px rgb(11 21 40 / 0.16),
+      0 4px 12px -2px rgb(0 215 151 / 0.14);
     --shadow-card:
       0 12px 28px -8px rgb(15 23 42 / 0.10),
       0 3px 10px -2px rgb(15 23 42 / 0.05);
