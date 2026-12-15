@@ -68,7 +68,7 @@
 
   .profile-grid {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     & > * {
@@ -89,6 +89,7 @@
 
     .profile-grid {
       grid-template-columns: minmax(0, 1fr);
+      margin-inline: calc(var(--space-1) * -1);
     }
   }
 }

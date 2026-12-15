@@ -905,9 +905,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: calc(var(--u) * 3.2);
+      gap: calc(var(--u) * 5.6);
       padding-block: calc(var(--u) * 10.26) calc(var(--u) * 9.75);
-      padding-inline: calc(var(--u) * 7.01);
+      padding-inline: calc(var(--u) * 5.5);
     }
 
     & .profile-card__identity {
@@ -997,7 +997,7 @@
 
     & .profile-card__stats {
       margin-block: auto calc(var(--u) * 4.99);
-      margin-inline: calc(var(--u) * 5.06);
+      margin-inline: calc(var(--u) * 4.5);
       padding-block: calc(var(--u) * 3.4);
       padding-inline: calc(var(--u) * 0.5);
       background-color: var(--card-stats-bg);
