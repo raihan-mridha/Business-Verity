@@ -11,7 +11,7 @@
 
   :root {
     /* Core Brand & Surfaces */
-    --color-bg: #f8fafc;
+    --color-bg: #eef2f7;
     --color-surface: #ffffff;
     --color-surface-subtle: #f3f6fa;
     --color-surface-header: #ffffff;
@@ -32,11 +32,12 @@
     --color-focus: #00b88a;
 
     /* Hero Surface & Expandable Pillar Card Tokens */
-    --hero-base: #f8fafc;
+    --hero-base: #ffffff;
+    --intro-bg: #f4f7fa;
     --hero-search-border: rgb(15 23 42 / 0.09);
     --hero-search-focus-ring: rgb(0 215 151 / 0.22);
     --pillar-bg-top: #ffffff;
-    --pillar-bg-bottom: #f6f8fb;
+    --pillar-bg-bottom: #fafcff;
     --pillar-dot: rgb(15 23 42 / 0.065);
     --pillar-sheen: rgb(15 23 42 / 0.035);
     --pillar-title-lead: #334155;
