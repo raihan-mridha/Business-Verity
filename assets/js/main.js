@@ -260,6 +260,29 @@ function syncRedFlagEvidenceRequirement() {
 }
 
 /**
+ * Toggle a homepage pillar card with mutually exclusive accordion behavior.
+ * @param {HTMLElement} cardEl
+ */
+function togglePillarCard(cardEl) {
+  const isOpen = cardEl.dataset.open === 'true';
+  for (const card of document.querySelectorAll('[data-pillar-card]')) {
+    const nextOpen = card === cardEl && !isOpen;
+    card.dataset.open = String(nextOpen);
+    card.querySelector('[data-pillar-toggle]')?.setAttribute('aria-expanded', String(nextOpen));
+  }
+}
+
+/**
+ * Close all open homepage pillar cards.
+ */
+function closeAllPillarCards() {
+  for (const card of document.querySelectorAll('[data-pillar-card][data-open="true"]')) {
+    card.dataset.open = 'false';
+    card.querySelector('[data-pillar-toggle]')?.setAttribute('aria-expanded', 'false');
+  }
+}
+
+/**
  * Bind all delegated UI listeners cleanly.
  */
 function init() {
@@ -336,6 +359,15 @@ function init() {
       return;
     }
 
+    const pillarToggle = target.closest('[data-pillar-toggle]');
+    if (pillarToggle) {
+      const card = pillarToggle.closest('[data-pillar-card]');
+      if (card instanceof HTMLElement) {
+        togglePillarCard(card);
+      }
+      return;
+    }
+
     const actionEl = target.closest('[data-action]');
     if (!actionEl) return;
 
@@ -385,6 +417,7 @@ function init() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeDropdown();
+      closeAllPillarCards();
       if (elements.navbar?.dataset.navOpen === 'true') {
         setNavOpen(false, { restoreFocus: true });
       }

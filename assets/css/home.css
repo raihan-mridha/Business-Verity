@@ -5,7 +5,7 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    padding-block: clamp(6.25rem, 12.5vh, 8.5rem) clamp(4.75rem, 9vh, 6.25rem);
+    padding-block: clamp(5.75rem, 11vh, 7.5rem) clamp(3.5rem, 6.5vh, 4.75rem);
     background-color: var(--hero-base);
 
     & .hero__container {
@@ -121,7 +121,7 @@
   }
 
   .intro-slot {
-    min-block-size: clamp(12rem, 24vh, 18rem);
+    padding-block: clamp(2.25rem, 4.5vh, 3rem);
     background-color: var(--color-surface);
     border-block: 1px solid var(--color-border);
   }
@@ -145,7 +145,7 @@
 
   @media (max-width: 45rem) {
     .hero {
-      padding-block: clamp(4.5rem, 11svh, 5.75rem) clamp(3.5rem, 8.5svh, 4.75rem);
+      padding-block: clamp(4rem, 9.5svh, 5rem) clamp(2.25rem, 5svh, 3rem);
 
       & .hero__inner {
         gap: var(--space-5);

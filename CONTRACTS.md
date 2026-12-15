@@ -17,6 +17,9 @@ Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` pay
   * `[data-search-switcher]` / `[data-search-mode="reviews" | "scam"]` — switches between Reviews & Ratings and brand-safe Check for Scam mode.
   * `[data-dropdown]` / `[data-dropdown-trigger]` / `[data-dropdown-label]` / `[data-dropdown-menu]` / `[data-dropdown-option="all" | "businesses" | "products"]` — custom accessible scope dropdown (`all` displays as `"All"`).
   * `[data-search-form]` / `[data-search-input]` / `[data-search-submit-label]` / `[data-trending-query]` / `[data-results-section]` / `[data-results-panel]` — search execution, trending quick-query buttons, and live results panel.
+* **Expandable Pillar Cards (`assets/js/main.js`, `assets/css/components.css`):**
+  * `[data-pillar-card]` (`data-open="true" | "false"`) — homepage pillar card container with mutually exclusive in-place description reveal.
+  * `[data-pillar-toggle]` (`aria-expanded="true" | "false"`) — full-card button toggling its card open while closing any other open pillar card.
 * **Modals & Delegated Actions (`assets/js/main.js`, `assets/js/ui.js`):**
   * `[data-action="open-breakdown"]` + `[data-business-id]` → opens `<dialog data-modal="breakdown">` (`[data-breakdown-title]`, `[data-breakdown-body]`).
   * `[data-action="open-review"]` → opens `<dialog data-modal="review">` (`[data-review-form]`, `[data-review-criteria]`, `[data-review-auto-score]`, `[data-review-red-flags]`, `[data-review-evidence]`, `[data-review-evidence-hint]`).

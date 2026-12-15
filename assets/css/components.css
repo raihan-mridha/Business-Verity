@@ -648,6 +648,229 @@
     }
   }
 
+  /* Expandable In-Place Editorial Pillar Cards */
+  .pillar-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    & > * {
+      min-inline-size: 0;
+    }
+  }
+
+  .pillar-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    block-size: 100%;
+    background:
+      radial-gradient(circle 10rem at 92% 16%, var(--pillar-sheen), transparent 72%),
+      linear-gradient(180deg, var(--pillar-bg-top) 0%, var(--pillar-bg-bottom) 100%);
+    border: 1px solid var(--pillar-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pillar);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, var(--pillar-dot) 1.05px, transparent 1.05px);
+      background-size: 1rem 1rem;
+      mask-image: radial-gradient(ellipse 84% 92% at 82% 38%, #000 22%, transparent 82%);
+    }
+
+    &[data-open="true"] {
+      border-color: var(--pillar-border-active);
+      box-shadow: var(--shadow-pillar-hover);
+    }
+
+    & .pillar-card__btn {
+      position: relative;
+      display: grid;
+      grid-template-areas: "stack";
+      inline-size: 100%;
+      min-block-size: 10.5rem;
+      padding-block: 1.375rem 1.5rem;
+      padding-inline: 1.5rem;
+      border-radius: var(--radius-card);
+      text-align: start;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+
+    & .pillar-card__face {
+      grid-area: stack;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.875rem;
+      transition:
+        opacity 260ms var(--ease-out),
+        transform 280ms var(--ease-out);
+    }
+
+    & .pillar-card__face--front {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    & .pillar-card__face--detail {
+      justify-content: flex-start;
+      gap: 0.75rem;
+      opacity: 0;
+      transform: translateY(0.625rem);
+      pointer-events: none;
+    }
+
+    &[data-open="true"] .pillar-card__face--front {
+      opacity: 0;
+      transform: translateY(-0.625rem);
+      pointer-events: none;
+    }
+
+    &[data-open="true"] .pillar-card__face--detail {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    & .pillar-card__top,
+    & .pillar-card__detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    & .pillar-card__detail-head {
+      padding-block-end: 0.625rem;
+      border-block-end: 1px solid var(--pillar-divider);
+    }
+
+    & .pillar-card__detail-title {
+      font-size: 0.96875rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: -0.02em;
+      color: var(--card-title);
+    }
+
+    & .pillar-card__plus {
+      position: relative;
+      flex-shrink: 0;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--pillar-plus-bg);
+      border: 1px solid var(--pillar-border);
+      transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        transform 280ms var(--ease-out);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        background-color: var(--color-text-secondary);
+        border-radius: var(--radius-pill);
+        transform: translate(-50%, -50%);
+        transition: background-color var(--duration-fast) var(--ease-out);
+      }
+
+      &::before {
+        inline-size: 0.6875rem;
+        block-size: 1.75px;
+      }
+
+      &::after {
+        inline-size: 1.75px;
+        block-size: 0.6875rem;
+      }
+    }
+
+    &[data-open="true"] .pillar-card__plus {
+      background-color: var(--color-text);
+      border-color: var(--color-text);
+      transform: rotate(45deg);
+
+      &::before,
+      &::after {
+        background-color: var(--color-surface);
+      }
+    }
+
+    & .pillar-card__title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1875rem;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    & .pillar-card__title-lead {
+      font-size: clamp(1.5rem, 1.35rem + 0.45vw, 1.75rem);
+      font-weight: var(--weight-bold);
+      color: var(--pillar-title-lead);
+      text-shadow: var(--text-shadow-pillar-light);
+    }
+
+    & .pillar-card__title-sub {
+      font-size: clamp(1.1875rem, 1.1rem + 0.25vw, 1.3125rem);
+      font-weight: var(--weight-medium);
+      letter-spacing: -0.02em;
+      color: var(--pillar-title-sub);
+      text-shadow: var(--text-shadow-pillar-light);
+    }
+
+    & .pillar-card__desc {
+      font-size: 0.96875rem;
+      font-weight: var(--weight-regular);
+      line-height: 1.58;
+      color: var(--color-text-secondary);
+      text-wrap: pretty;
+    }
+  }
+
+  /* Soft Mint-Halo Circle + Crisp Obsidian Outline Icons */
+  .pillar-motif {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.875rem;
+    block-size: 2.875rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--pillar-motif-bg);
+    pointer-events: none;
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    & .pillar-motif__svg {
+      inline-size: 1.4375rem;
+      block-size: 1.4375rem;
+      display: block;
+      overflow: visible;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .pillar-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
   /* Business Profile Card */
   .card-host {
     container-type: inline-size;
@@ -1143,6 +1366,26 @@
 
     .search-bar .dropdown__trigger:hover {
       background-color: var(--color-surface-subtle);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--pillar-border-active);
+      box-shadow: var(--shadow-pillar-hover);
+      transform: translateY(-3px);
+
+      & .pillar-motif {
+        transform: translateY(-1px) scale(1.04);
+      }
+
+      &[data-open="false"] .pillar-card__plus {
+        background-color: var(--color-text);
+        border-color: var(--color-text);
+
+        &::before,
+        &::after {
+          background-color: var(--color-surface);
+        }
+      }
     }
 
     .profile-card:hover {

@@ -31,10 +31,32 @@
     --color-brand-badge-ink: #0a7e63;
     --color-focus: #00b88a;
 
-    /* Hero Surface & Profile Card Tokens */
+    /* Hero Surface & Expandable Pillar Card Tokens */
     --hero-base: #f8fafc;
     --hero-search-border: rgb(15 23 42 / 0.09);
     --hero-search-focus-ring: rgb(0 215 151 / 0.22);
+    --pillar-bg-top: #ffffff;
+    --pillar-bg-bottom: #f6f8fb;
+    --pillar-dot: rgb(15 23 42 / 0.065);
+    --pillar-sheen: rgb(15 23 42 / 0.035);
+    --pillar-title-lead: #334155;
+    --pillar-title-sub: #64748b;
+    --pillar-motif-bg: rgb(0 215 151 / 0.11);
+    --pillar-border: rgb(15 23 42 / 0.09);
+    --pillar-border-active: rgb(15 23 42 / 0.16);
+    --pillar-divider: rgb(15 23 42 / 0.075);
+    --pillar-plus-bg: #f1f5f9;
+    --shadow-pillar:
+      0 8px 20px -10px rgb(15 23 42 / 0.065),
+      0 2px 6px -2px rgb(15 23 42 / 0.035),
+      inset 0 1px 0 rgb(255 255 255 / 0.96);
+    --shadow-pillar-hover:
+      0 14px 28px -12px rgb(15 23 42 / 0.095),
+      0 4px 10px -3px rgb(15 23 42 / 0.045),
+      inset 0 1px 0 rgb(255 255 255 / 0.98);
+    --text-shadow-pillar-light:
+      0 1px 0 rgb(255 255 255 / 0.95),
+      0 2px 6px rgb(15 23 42 / 0.065);
     --ring-track: #f2f3f6;
     --card-border: rgb(15 23 42 / 0.09);
     --card-border-hover: rgb(15 23 42 / 0.16);
