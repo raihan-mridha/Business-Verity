@@ -21,9 +21,9 @@
     </symbol>
     <symbol id="icon-badge-check" viewBox="-2 -2 28 28">
       <path
-        fill="var(--color-brand)"
+        fill="var(--card-verified-seal)"
         stroke="var(--color-surface)"
-        stroke-width="3.2"
+        stroke-width="4.4"
         stroke-linejoin="round"
         paint-order="stroke fill"
         d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
@@ -31,10 +31,10 @@
       <path
         fill="none"
         stroke="var(--color-surface)"
-        stroke-width="2.6"
+        stroke-width="2.7"
         stroke-linecap="round"
         stroke-linejoin="round"
-        d="m8.8 12.2 2.2 2.2 4.3-4.5"
+        d="m8.6 12.2 2.3 2.3 4.6-4.7"
       ></path>
     </symbol>
     <symbol id="icon-shield-alert" viewBox="0 0 24 24">
@@ -53,29 +53,25 @@
       <path d="m6 9 6 6 6-6"></path>
     </symbol>
     <symbol id="icon-verified-solid" viewBox="0 0 24 24">
-      <path
-        fill="currentColor"
-        stroke="none"
-        d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-      ></path>
-      <path
-        fill="none"
-        stroke="var(--color-surface)"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="m8.8 12.2 2.2 2.2 4.3-4.5"
-      ></path>
-    </symbol>
-    <symbol id="icon-clock-solid" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"></circle>
       <path
         fill="none"
-        stroke="var(--color-surface)"
-        stroke-width="2.4"
+        stroke="var(--card-stats-bg)"
+        stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round"
-        d="M12 6.5V12l3.6 2.3"
+        d="m8.2 12.3 2.5 2.5 5.1-5.2"
+      ></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.1"></circle>
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M12 7.2V12l3.2 2"
       ></path>
     </symbol>
     <symbol id="icon-check" viewBox="0 0 24 24">
@@ -397,22 +393,16 @@
                   </div>
 
                   <div class="score-ring score-ring--best score-ring--93" aria-label="Score 9.3 out of 10, Rated Best">
-                    <div class="score-ring__dial">
-                      <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
-                      </svg>
-                      <div class="score-ring__readout">
-                        <span class="score-ring__pair">
-                          <span class="score-ring__value">9.3</span>
-                          <span class="score-ring__denom">/10</span>
-                        </span>
-                      </div>
+                    <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
+                      <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
+                    </svg>
+                    <div class="score-ring__readout">
+                      <span class="score-ring__pair">
+                        <span class="score-ring__value">9.3</span>
+                        <span class="score-ring__denom">/10</span>
+                      </span>
                     </div>
-                    <span class="score-ring__pill">
-                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
-                      <span>Rated Best</span>
-                    </span>
                   </div>
                 </div>
 
@@ -434,7 +424,7 @@
                   <div class="profile-card__stat">
                     <dt class="profile-card__stat-label">Active</dt>
                     <dd class="profile-card__stat-value">
-                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock-solid"></use></svg>
+                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
                       <span>6 yrs</span>
                     </dd>
                   </div>
@@ -467,22 +457,16 @@
                   </div>
 
                   <div class="score-ring score-ring--best score-ring--87" aria-label="Score 8.7 out of 10, Rated Best">
-                    <div class="score-ring__dial">
-                      <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
-                      </svg>
-                      <div class="score-ring__readout">
-                        <span class="score-ring__pair">
-                          <span class="score-ring__value">8.7</span>
-                          <span class="score-ring__denom">/10</span>
-                        </span>
-                      </div>
+                    <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
+                      <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
+                    </svg>
+                    <div class="score-ring__readout">
+                      <span class="score-ring__pair">
+                        <span class="score-ring__value">8.7</span>
+                        <span class="score-ring__denom">/10</span>
+                      </span>
                     </div>
-                    <span class="score-ring__pill">
-                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
-                      <span>Rated Best</span>
-                    </span>
                   </div>
                 </div>
 
@@ -504,7 +488,7 @@
                   <div class="profile-card__stat">
                     <dt class="profile-card__stat-label">Active</dt>
                     <dd class="profile-card__stat-value">
-                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock-solid"></use></svg>
+                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
                       <span>4 yrs</span>
                     </dd>
                   </div>
@@ -537,22 +521,16 @@
                   </div>
 
                   <div class="score-ring score-ring--good score-ring--75" aria-label="Score 7.5 out of 10, Rated Good">
-                    <div class="score-ring__dial">
-                      <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
-                        <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
-                      </svg>
-                      <div class="score-ring__readout">
-                        <span class="score-ring__pair">
-                          <span class="score-ring__value">7.5</span>
-                          <span class="score-ring__denom">/10</span>
-                        </span>
-                      </div>
+                    <svg class="score-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="score-ring__track" cx="60" cy="60" r="53"></circle>
+                      <circle class="score-ring__arc" cx="60" cy="60" r="53"></circle>
+                    </svg>
+                    <div class="score-ring__readout">
+                      <span class="score-ring__pair">
+                        <span class="score-ring__value">7.5</span>
+                        <span class="score-ring__denom">/10</span>
+                      </span>
                     </div>
-                    <span class="score-ring__pill">
-                      <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
-                      <span>Rated Good</span>
-                    </span>
                   </div>
                 </div>
 
@@ -574,7 +552,7 @@
                   <div class="profile-card__stat">
                     <dt class="profile-card__stat-label">Active</dt>
                     <dd class="profile-card__stat-value">
-                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock-solid"></use></svg>
+                      <svg class="profile-card__stat-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
                       <span>5 yrs</span>
                     </dd>
                   </div>
