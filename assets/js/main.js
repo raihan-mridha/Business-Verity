@@ -4,6 +4,7 @@
  */
 
 import { BUSINESSES, CRITERIA, SCAM_REPORTS } from '/assets/js/data.js';
+import { initRatingShowcase } from '/assets/js/rating-showcase.js';
 import { computeReviewAverage } from '/assets/js/scoring.js';
 import {
   renderBreakdownModal,
@@ -273,6 +274,23 @@ function togglePillarCard(cardEl) {
 }
 
 /**
+ * Filter featured profile cards by scope ('all' | 'businesses' | 'products').
+ * @param {'all' | 'businesses' | 'products'} filter
+ */
+function setProfileFilter(filter) {
+  for (const btn of document.querySelectorAll('[data-profile-filter]')) {
+    const isPressed = btn.getAttribute('data-profile-filter') === filter;
+    btn.setAttribute('aria-pressed', String(isPressed));
+  }
+
+  for (const host of document.querySelectorAll('[data-profile-scope]')) {
+    if (!(host instanceof HTMLElement)) continue;
+    const scope = host.getAttribute('data-profile-scope');
+    host.hidden = filter !== 'all' && scope !== filter;
+  }
+}
+
+/**
  * Close all open homepage pillar cards.
  */
 function closeAllPillarCards() {
@@ -295,6 +313,7 @@ function init() {
   syncReviewAutoScore();
   syncRedFlagEvidenceRequirement();
   syncNavForViewport();
+  initRatingShowcase();
   mobileNavQuery.addEventListener('change', syncNavForViewport);
 
   /* Global click delegation using data-* hooks only */
@@ -368,6 +387,15 @@ function init() {
       return;
     }
 
+    const profileFilter = target.closest('[data-profile-filter]');
+    if (profileFilter) {
+      const nextFilter = profileFilter.getAttribute('data-profile-filter');
+      if (nextFilter === 'all' || nextFilter === 'businesses' || nextFilter === 'products') {
+        setProfileFilter(nextFilter);
+      }
+      return;
+    }
+
     const actionEl = target.closest('[data-action]');
     if (!actionEl) return;
 
@@ -396,6 +424,14 @@ function init() {
     if (action === 'close-modal') {
       const dialog = actionEl.closest('dialog');
       dialog?.close();
+      return;
+    }
+
+    if (action === 'focus-scam-search') {
+      event.preventDefault();
+      setSearchMode('scam');
+      elements.searchInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      elements.searchInput?.focus({ preventScroll: true });
       return;
     }
 

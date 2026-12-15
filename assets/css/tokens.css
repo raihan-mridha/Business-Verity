@@ -87,6 +87,11 @@
     --tier-best-ink: #009c7e;
     --tier-best-bg: rgb(0 215 151 / 0.16);
 
+    /* Single-Line 10-Criteria Ribbon Tokens */
+    --ribbon-bg: #f1faf6;
+    --ribbon-border: #dceee6;
+    --star-idle: #cbd5e1;
+
     /* Dialog & Notification Surfaces */
     --color-backdrop: rgb(11 21 40 / 0.48);
     --shadow-modal:

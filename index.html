@@ -283,6 +283,60 @@
       </div>
     </section>
 
+    <section class="criteria-ribbon" aria-label="10-criteria review system" data-rating-showcase>
+      <div class="container">
+        <div class="criteria-ribbon__inner">
+          <div class="criteria-ribbon__main">
+            <div class="criteria-stars" role="group" aria-label="10 review criteria" data-star-strip>
+              <button type="button" class="criteria-star" data-star-index="1" data-lit="true" aria-label="Criterion 1 of 10: As Advertised">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="2" data-lit="true" aria-label="Criterion 2 of 10: Refund Handling">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="3" data-lit="true" aria-label="Criterion 3 of 10: Transparency">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="4" data-lit="true" aria-label="Criterion 4 of 10: Business Longevity">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="5" data-lit="true" aria-label="Criterion 5 of 10: Delivery Speed">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="6" data-lit="true" aria-label="Criterion 6 of 10: Customer Treatment">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="7" data-lit="true" aria-label="Criterion 7 of 10: Value for Money">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="8" data-lit="true" aria-label="Criterion 8 of 10: After-Sale Support">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="9" data-lit="true" aria-label="Criterion 9 of 10: Checkout Experience">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button type="button" class="criteria-star" data-star-index="10" data-lit="true" aria-label="Criterion 10 of 10: Market Reputation">
+                <svg class="criteria-star__icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+            </div>
+
+            <span class="criteria-ribbon__divider" aria-hidden="true"></span>
+
+            <p class="criteria-ribbon__text">
+              <span class="criteria-ribbon__count" data-rating-score>10/10</span>
+              <span class="criteria-ribbon__prefix">Scored on</span>
+              <strong class="criteria-ribbon__label" data-rating-label>Market Reputation</strong>
+            </p>
+          </div>
+
+          <a class="criteria-ribbon__cta" href="#how-it-works">
+            <span>How scoring works</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section intro-slot" aria-label="How Business Verity helps">
       <div class="container">
         <div class="pillar-grid">
@@ -364,11 +418,25 @@
       </div>
     </section>
 
-    <section id="businesses" class="section featured-profiles" aria-label="Featured business profiles">
+    <section id="businesses" class="section featured-profiles" aria-labelledby="top-ranked">
       <div class="container">
         <div class="featured-profiles__inner">
+          <header class="section-head">
+            <div class="section-head__copy">
+              <p class="section-head__eyebrow">Top Ranked</p>
+              <h2 id="top-ranked" class="section-head__title">Human-checked profiles</h2>
+              <p class="section-head__lead">Scored automatically across 10 independent criteria. Click any card to inspect its full breakdown.</p>
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter featured profiles">
+              <button type="button" class="filter-pills__btn" aria-pressed="true" data-profile-filter="all">All</button>
+              <button type="button" class="filter-pills__btn" aria-pressed="false" data-profile-filter="businesses">Businesses</button>
+              <button type="button" class="filter-pills__btn" aria-pressed="false" data-profile-filter="products">Products</button>
+            </div>
+          </header>
+
           <div class="profile-grid">
-            <div class="card-host">
+            <div class="card-host" data-profile-scope="businesses">
               <article
                 class="profile-card"
                 role="button"
@@ -432,7 +500,7 @@
               </article>
             </div>
 
-            <div class="card-host">
+            <div class="card-host" data-profile-scope="products">
               <article
                 class="profile-card"
                 role="button"
@@ -496,7 +564,7 @@
               </article>
             </div>
 
-            <div class="card-host">
+            <div class="card-host" data-profile-scope="businesses">
               <article
                 class="profile-card"
                 role="button"
@@ -558,6 +626,141 @@
                   </div>
                 </dl>
               </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scam-tracker" class="section scam-tracker" aria-labelledby="scam-tracker-title">
+      <div class="container">
+        <div class="scam-tracker__inner">
+          <header class="section-head">
+            <div class="section-head__copy">
+              <p class="section-head__eyebrow section-head__eyebrow--alert">Scam Tracker</p>
+              <h2 id="scam-tracker-title" class="section-head__title">Verified scam alerts</h2>
+              <p class="section-head__lead">Published only after transaction proof is verified and private mediation goes unresolved. No company logos are displayed.</p>
+            </div>
+
+            <div class="section-head__actions">
+              <button type="button" class="btn btn--secondary" data-action="focus-scam-search">Check a domain</button>
+              <button type="button" class="btn btn--primary" data-action="open-scam">Report a scam</button>
+            </div>
+          </header>
+
+          <div class="scam-grid">
+            <article class="scam-alert-card">
+              <div class="scam-alert-card__head">
+                <div class="scam-alert-card__id-group">
+                  <span class="scam-alert-card__icon" aria-hidden="true">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                  </span>
+                  <div class="scam-alert-card__id-text">
+                    <h3 class="scam-alert-card__identifier">fast-yield-vault.example</h3>
+                    <p class="scam-alert-card__category">Unverified Investment Portal</p>
+                  </div>
+                </div>
+                <span class="tier-pill tier-pill--poor">Repeat Report</span>
+              </div>
+
+              <p class="scam-alert-card__summary">
+                Two verified transaction proofs submitted. Mediation window expired without response; second report published automatically.
+              </p>
+
+              <dl class="scam-alert-card__meta">
+                <div class="scam-alert-card__meta-item">
+                  <dt>Verified reports</dt>
+                  <dd>2 proofs</dd>
+                </div>
+                <div class="scam-alert-card__meta-item">
+                  <dt>Outcome</dt>
+                  <dd>No refund issued</dd>
+                </div>
+                <div class="scam-alert-card__meta-item">
+                  <dt>Published</dt>
+                  <dd>Oct 14, 2026</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="scam-alert-card">
+              <div class="scam-alert-card__head">
+                <div class="scam-alert-card__id-group">
+                  <span class="scam-alert-card__icon" aria-hidden="true">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                  </span>
+                  <div class="scam-alert-card__id-text">
+                    <h3 class="scam-alert-card__identifier">instant-ticket-resell.example</h3>
+                    <p class="scam-alert-card__category">Event Ticket Advance-Fee Fraud</p>
+                  </div>
+                </div>
+                <span class="tier-pill tier-pill--poor">Unresolved</span>
+              </div>
+
+              <p class="scam-alert-card__summary">
+                Payment proof verified by moderation team. Counterparty declined mediation and failed to deliver valid passes within the resolution window.
+              </p>
+
+              <dl class="scam-alert-card__meta">
+                <div class="scam-alert-card__meta-item">
+                  <dt>Verified reports</dt>
+                  <dd>1 proof</dd>
+                </div>
+                <div class="scam-alert-card__meta-item">
+                  <dt>Outcome</dt>
+                  <dd>No refund issued</dd>
+                </div>
+                <div class="scam-alert-card__meta-item">
+                  <dt>Published</dt>
+                  <dd>Nov 2, 2026</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section how-it-works" aria-labelledby="how-it-works-title">
+      <div class="container">
+        <div class="how-it-works__inner">
+          <header class="section-head">
+            <div class="section-head__copy">
+              <p class="section-head__eyebrow">How It Works</p>
+              <h2 id="how-it-works-title" class="section-head__title">Evidence first, zero pay-to-remove</h2>
+              <p class="section-head__lead">Every score and alert follows a transparent moderation standard so neither fake hype nor unfair claims slip through.</p>
+            </div>
+          </header>
+
+          <ol class="step-grid">
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">01</span>
+              <h3 class="step-card__title">Proof-checked submissions</h3>
+              <p class="step-card__desc">Red flags and scam reports require verifiable receipts or billing evidence checked by a human moderator.</p>
+            </li>
+
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">02</span>
+              <h3 class="step-card__title">10-criteria auto-scoring</h3>
+              <p class="step-card__desc">Overall scores are calculated strictly from 10 weighted criteria with no manual overrides or paid boosts.</p>
+            </li>
+
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">03</span>
+              <h3 class="step-card__title">Mediation before listing</h3>
+              <p class="step-card__desc">First-time scam reports open a private resolution window so honest disputes can be refunded before publication.</p>
+            </li>
+          </ol>
+
+          <div id="for-businesses" class="business-cta">
+            <div class="business-cta__copy">
+              <p class="section-head__eyebrow">For Businesses &amp; Reviewers</p>
+              <h2 class="business-cta__title">Share verified proof or respond transparently</h2>
+              <p class="business-cta__desc">Businesses can reply publicly to human-checked reviews and resolve billing issues—never pay to hide them.</p>
+            </div>
+            <div class="business-cta__actions">
+              <button type="button" class="btn btn--secondary" data-action="open-scam">Report a scam</button>
+              <button type="button" class="btn btn--primary" data-action="open-review">Write a review</button>
             </div>
           </div>
         </div>
