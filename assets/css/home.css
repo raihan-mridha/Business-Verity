@@ -80,7 +80,7 @@
       font-family: var(--font-display);
       font-optical-sizing: auto;
       font-size: var(--text-hero);
-      font-weight: 560;
+      font-weight: 570;
       line-height: var(--leading-hero);
       letter-spacing: -0.025em;
       color: var(--color-hero-ink);
@@ -769,6 +769,31 @@
     }
     .hero {
       padding-block: clamp(4rem, 9.5svh, 5rem);
+
+      & .hero__ambient {
+        &::before,
+        &::after {
+          inline-size: 20rem;
+          block-size: 20rem;
+          background-image: repeating-radial-gradient(
+            circle at center,
+            transparent 0,
+            transparent 1.625rem,
+            var(--hero-dot) 1.625rem,
+            var(--hero-dot) calc(1.625rem + 1px)
+          );
+        }
+
+        &::before {
+          inset-block-start: -10rem;
+          inset-inline-start: -9rem;
+        }
+
+        &::after {
+          inset-block-end: -10rem;
+          inset-inline-end: -9rem;
+        }
+      }
 
       & .hero__inner {
         gap: var(--space-5);
