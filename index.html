@@ -17,6 +17,24 @@
 </head>
 <body class="page">
   <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="icon-brand-mark" viewBox="0 0 32 32">
+      <path
+        fill="none"
+        stroke="var(--color-text)"
+        stroke-width="2.65"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M26.8 16.4A10.8 10.8 0 1 1 21.4 6.7"
+      ></path>
+      <path
+        fill="none"
+        stroke="var(--color-brand)"
+        stroke-width="2.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m11.5 16.1 3.4 3.5L26.9 7.6"
+      ></path>
+    </symbol>
     <symbol id="icon-shield-check" viewBox="0 0 24 24">
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
       <path d="m9 12 2 2 4-4"></path>
@@ -147,9 +165,9 @@
       <div class="navbar" data-navbar data-nav-open="false">
         <a class="navbar__brand" href="/">
           <span class="navbar__logo-mark" aria-hidden="true">
-            <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+            <svg class="navbar__logo-svg" aria-hidden="true"><use href="#icon-brand-mark"></use></svg>
           </span>
-          <span>Business Verity</span>
+          <span class="navbar__wordmark">Business <span class="navbar__wordmark-sub">Verity</span></span>
         </a>
 
         <button
@@ -177,8 +195,14 @@
           </nav>
 
           <div class="navbar__actions">
-            <button type="button" class="btn btn--secondary" data-action="open-scam">Report a scam</button>
-            <button type="button" class="btn btn--primary" data-action="open-review">Write a review</button>
+            <button type="button" class="btn btn--secondary" data-action="open-scam">
+              <svg class="icon navbar__btn-icon navbar__btn-icon--muted" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+              <span>Report a scam</span>
+            </button>
+            <button type="button" class="btn btn--primary" data-action="open-review">
+              <svg class="icon navbar__btn-icon navbar__btn-icon--brand" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <span>Write a review</span>
+            </button>
           </div>
         </div>
       </div>
@@ -260,6 +284,27 @@
                   <span class="sr-only" data-search-submit-label>Search</span>
                 </button>
               </form>
+
+              <div class="hero__trending" aria-label="Trending categories">
+                <span class="hero__trending-label">Trending:</span>
+                <ul class="hero__trending-list">
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="E-commerce">E-commerce</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Web Hosting">Web Hosting</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Travel">Travel</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Retail">Retail</button>
+                  </li>
+                  <li class="hero__trending-item">
+                    <button type="button" class="hero__trending-btn" data-trending-query="Finance">Finance</button>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -320,7 +365,7 @@
           </div>
 
           <a class="criteria-ribbon__cta" href="#how-it-works">
-            <span>How rating works</span>
+            <span>How ratings work</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
