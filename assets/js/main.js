@@ -362,22 +362,6 @@ function init() {
       closeDropdown();
     }
 
-    const trendingBtn = target.closest('[data-trending-query]');
-    if (trendingBtn) {
-      const query = trendingBtn.getAttribute('data-trending-query') ?? '';
-      if (elements.searchInput) {
-        elements.searchInput.value = query;
-      }
-      if (state.scope !== 'all') {
-        setScope('all');
-      }
-      if (state.mode !== 'reviews') {
-        setSearchMode('reviews');
-      }
-      runSearch();
-      return;
-    }
-
     const pillarToggle = target.closest('[data-pillar-toggle]');
     if (pillarToggle) {
       const card = pillarToggle.closest('[data-pillar-card]');

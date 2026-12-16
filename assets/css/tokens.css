@@ -44,24 +44,29 @@
     --color-border-strong: #d3dce7;
     --color-border-hover: #b6c2d2;
 
-    /* Primary Mint Brand Tokens (Clean Flat Fill) */
+    /* Primary Mint & Deep Teal Brand Tokens (Clean Flat Fill) */
     --color-brand: #00d797;
     --color-brand-deep: #00d797;
     --color-brand-hover: #00c489;
+    --color-brand-teal: #015255;
+    --color-brand-teal-hover: #014346;
     --color-brand-ink: #0b1528;
     --color-brand-on-deep: #ffffff;
     --color-brand-badge-ink: #0a7e63;
     --color-cta-dark: #0b1528;
     --color-cta-dark-hover: #172540;
     --color-focus: #00b88a;
+    --color-placeholder: #8c95a3;
 
     /* Hero Surface & Expandable Pillar Card Tokens */
-    --color-hero-ink: #28384f;
-    --hero-base: #f8fafc;
-    --hero-dot: rgb(15 23 42 / 0.075);
+    --hero-bg: #015255;
+    --hero-text: #ffffff;
+    --hero-text-muted: rgb(255 255 255 / 0.88);
+    --hero-text-subtle: rgb(255 255 255 / 0.78);
+    --hero-tab-border: rgb(255 255 255 / 0.22);
+    --hero-link: rgb(255 255 255 / 0.86);
+    --hero-link-underline: rgb(255 255 255 / 0.58);
     --intro-bg: #f4f7fa;
-    --hero-search-border: #d5dde7;
-    --hero-search-focus-ring: rgb(0 215 151 / 0.18);
     --pillar-bg-top: #ffffff;
     --pillar-bg-bottom: #ffffff;
     --pillar-dot: rgb(15 23 42 / 0.065);
@@ -114,8 +119,9 @@
     --tier-best-bg: rgb(0 215 151 / 0.16);
 
     /* Single-Line 10-Criteria Ribbon Tokens */
-    --ribbon-bg: #f1faf6;
-    --ribbon-border: #dceee6;
+    --ribbon-bg: #f1f7f4;
+    --ribbon-border: #e2eee9;
+    --ribbon-cta-border: #2b3545;
     --star-idle: #cbd5e1;
 
     /* Dialog & Notification Surfaces */
@@ -146,11 +152,12 @@
     --text-card-subtitle: calc(var(--card-unit) * 3.3);
     --text-card-stat: calc(var(--card-unit) * 4.7);
     --text-card-stat-label: calc(var(--card-unit) * 3.51);
-    --text-hero: clamp(2.75rem, 4.6vw, 4rem);
-    --text-hero-mobile: clamp(2.625rem, 11.2vw, 3.25rem);
-    --leading-hero: 1.08;
+    --text-hero: clamp(3rem, 4.8vw, 4.125rem);
+    --text-hero-mobile: clamp(2.75rem, 11.5vw, 3.125rem);
+    --leading-hero: 1.12;
     --leading-tight: 1.2;
     --leading-base: 1.55;
+    --weight-light: 300;
     --weight-regular: 400;
     --weight-medium: 500;
     --weight-semibold: 600;
@@ -176,7 +183,10 @@
 
     /* Border Radii */
     --radius-sm: 0.5rem;
+    --radius-ribbon-cta: 0.5625rem;
+    --radius-search-btn: 0.625rem;
     --radius-md: 0.75rem;
+    --radius-search: 0.875rem;
     --radius-lg: 1rem;
     --radius-card: 1.25rem;
     --radius-xl: 1.5rem;
@@ -191,9 +201,9 @@
     --shadow-switcher:
       0 1px 2px rgb(11 21 40 / 0.04);
     --shadow-search:
-      0 2px 8px -2px rgb(11 21 40 / 0.05);
+      0 6px 20px -6px rgb(0 28 30 / 0.24);
     --shadow-search-focus:
-      0 2px 8px -2px rgb(11 21 40 / 0.08);
+      0 8px 24px -6px rgb(0 28 30 / 0.32);
     --shadow-card:
       0 14px 32px -6px rgb(15 23 42 / 0.11),
       0 4px 12px -2px rgb(15 23 42 / 0.06),
