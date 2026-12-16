@@ -20,6 +20,7 @@
   .site-main {
     flex: 1 0 auto;
     min-inline-size: 0;
+    background-color: var(--color-surface);
 
     & [id] {
       scroll-margin-block-start: calc(var(--header-height) + var(--space-4));
@@ -92,7 +93,6 @@
 
     .profile-grid {
       grid-template-columns: minmax(0, 1fr);
-      margin-inline: calc(var(--space-1) * -1);
     }
   }
 }

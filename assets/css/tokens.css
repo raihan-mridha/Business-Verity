@@ -19,16 +19,6 @@
     font-display: swap;
   }
 
-  @font-face {
-    font-family: "Manrope";
-    src:
-      url("/assets/fonts/manrope-latin.woff2") format("woff2-variations"),
-      url("/assets/fonts/manrope-latin.woff2") format("woff2");
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
   :root {
     /* Core Brand & Surfaces */
     --color-bg: #eef2f7;
@@ -58,7 +48,7 @@
     --color-focus: #00b88a;
     --color-placeholder: #8c95a3;
 
-    /* Hero Surface & Expandable Pillar Card Tokens */
+    /* Hero Surface & Card Tokens */
     --hero-bg: #015255;
     --hero-text: #ffffff;
     --hero-text-muted: rgb(255 255 255 / 0.88);
@@ -66,39 +56,18 @@
     --hero-tab-border: rgb(255 255 255 / 0.22);
     --hero-link: rgb(255 255 255 / 0.86);
     --hero-link-underline: rgb(255 255 255 / 0.58);
-    --intro-bg: #f4f7fa;
-    --pillar-bg-top: #ffffff;
-    --pillar-bg-bottom: #ffffff;
-    --pillar-dot: rgb(15 23 42 / 0.065);
-    --pillar-sheen: rgb(15 23 42 / 0.035);
-    --pillar-title-lead: #334155;
-    --pillar-title-sub: #64748b;
-    --pillar-motif-bg: rgb(0 215 151 / 0.11);
-    --pillar-border: rgb(15 23 42 / 0.09);
-    --pillar-border-active: rgb(15 23 42 / 0.16);
-    --pillar-divider: rgb(15 23 42 / 0.075);
-    --pillar-plus-bg: #f1f5f9;
-    --shadow-pillar:
-      0 8px 20px -10px rgb(15 23 42 / 0.065),
-      0 2px 6px -2px rgb(15 23 42 / 0.035),
-      inset 0 1px 0 rgb(255 255 255 / 0.96);
-    --shadow-pillar-hover:
-      0 14px 28px -12px rgb(15 23 42 / 0.095),
-      0 4px 10px -3px rgb(15 23 42 / 0.045),
-      inset 0 1px 0 rgb(255 255 255 / 0.98);
-    --text-shadow-pillar-light:
-      0 1px 0 rgb(255 255 255 / 0.95),
-      0 2px 6px rgb(15 23 42 / 0.065);
-    --ring-track: #f4f5f9;
-    --card-border: rgb(15 23 42 / 0.065);
-    --card-border-hover: rgb(15 23 42 / 0.13);
-    --card-title: #050b1a;
-    --card-subtitle: #374051;
+    --ring-track: #edf2f7;
+    --card-border: #e5ebf1;
+    --card-border-hover: #cdd7e3;
+    --card-title: #0b1528;
+    --card-subtitle: #64748b;
     --card-verified-seal: #20ba81;
-    --card-stats-bg: #f4f3f8;
-    --card-stats-divider: #e3e3eb;
-    --card-stat-icon: #425066;
-    --card-stat-label: #3f4759;
+    --card-stats-bg: #f1f7f4;
+    --card-stats-divider: #e1ebe7;
+    --card-stat-icon: #3b4b5e;
+    --card-stat-label: #64748b;
+    --filter-pill-bg: #eff3f7;
+    --filter-pill-border: #e2e8f0;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -139,7 +108,6 @@
     /* Typography (14px minimum across standard UI text) */
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
@@ -200,18 +168,19 @@
     --shadow-btn-brand-hover: none;
     --shadow-switcher:
       0 1px 2px rgb(11 21 40 / 0.04);
+    --shadow-filter-pill:
+      0 1px 3px rgb(15 23 42 / 0.08),
+      0 1px 1px rgb(15 23 42 / 0.04);
     --shadow-search:
       0 6px 20px -6px rgb(0 28 30 / 0.24);
     --shadow-search-focus:
       0 8px 24px -6px rgb(0 28 30 / 0.32);
     --shadow-card:
-      0 14px 32px -6px rgb(15 23 42 / 0.11),
-      0 4px 12px -2px rgb(15 23 42 / 0.06),
-      0 1px 3px rgb(15 23 42 / 0.035);
+      0 2px 10px -2px rgb(15 23 42 / 0.045),
+      0 1px 3px rgb(15 23 42 / 0.03);
     --shadow-card-hover:
-      0 20px 40px -8px rgb(15 23 42 / 0.14),
-      0 6px 16px -3px rgb(15 23 42 / 0.075),
-      0 2px 4px rgb(15 23 42 / 0.04);
+      0 12px 28px -8px rgb(15 23 42 / 0.1),
+      0 4px 10px -2px rgb(15 23 42 / 0.05);
 
     /* Motion */
     --duration-fast: 150ms;

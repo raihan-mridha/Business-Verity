@@ -21,9 +21,6 @@ Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` pay
   * `[data-rating-showcase]` — slim single-line ribbon directly below the hero showing 10 standalone primary-mint stars (`#00d797`) progressing 1-by-1 across the 10 review criteria.
   * `[data-star-strip]` / `[data-star-index="1..10"]` (`data-lit`) — 10 interactive standalone stars pausing and previewing their criterion on hover/tap/focus.
   * `[data-rating-label]` (`data-state="enter" | "exit"`) — smoothly transitioning criterion name.
-* **Expandable Pillar Cards (`assets/js/main.js`, `assets/css/components.css`):**
-  * `[data-pillar-card]` (`data-open="true" | "false"`) — homepage pillar card container with mutually exclusive in-place description reveal.
-  * `[data-pillar-toggle]` (`aria-expanded="true" | "false"`) — full-card button toggling its card open while closing any other open pillar card.
 * **Featured Profiles Filter (`assets/js/main.js`, `assets/css/home.css`):**
   * `[data-profile-filter="all" | "businesses" | "products"]` — pill toggle buttons (`aria-pressed`) filtering featured profile cards.
   * `[data-profile-scope="businesses" | "products"]` — `.card-host` scope marker toggled via `hidden`.

@@ -261,19 +261,6 @@ function syncRedFlagEvidenceRequirement() {
 }
 
 /**
- * Toggle a homepage pillar card with mutually exclusive accordion behavior.
- * @param {HTMLElement} cardEl
- */
-function togglePillarCard(cardEl) {
-  const isOpen = cardEl.dataset.open === 'true';
-  for (const card of document.querySelectorAll('[data-pillar-card]')) {
-    const nextOpen = card === cardEl && !isOpen;
-    card.dataset.open = String(nextOpen);
-    card.querySelector('[data-pillar-toggle]')?.setAttribute('aria-expanded', String(nextOpen));
-  }
-}
-
-/**
  * Filter featured profile cards by scope ('all' | 'businesses' | 'products').
  * @param {'all' | 'businesses' | 'products'} filter
  */
@@ -287,16 +274,6 @@ function setProfileFilter(filter) {
     if (!(host instanceof HTMLElement)) continue;
     const scope = host.getAttribute('data-profile-scope');
     host.hidden = filter !== 'all' && scope !== filter;
-  }
-}
-
-/**
- * Close all open homepage pillar cards.
- */
-function closeAllPillarCards() {
-  for (const card of document.querySelectorAll('[data-pillar-card][data-open="true"]')) {
-    card.dataset.open = 'false';
-    card.querySelector('[data-pillar-toggle]')?.setAttribute('aria-expanded', 'false');
   }
 }
 
@@ -360,15 +337,6 @@ function init() {
 
     if (!target.closest('[data-dropdown]')) {
       closeDropdown();
-    }
-
-    const pillarToggle = target.closest('[data-pillar-toggle]');
-    if (pillarToggle) {
-      const card = pillarToggle.closest('[data-pillar-card]');
-      if (card instanceof HTMLElement) {
-        togglePillarCard(card);
-      }
-      return;
     }
 
     const profileFilter = target.closest('[data-profile-filter]');
@@ -437,7 +405,6 @@ function init() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeDropdown();
-      closeAllPillarCards();
       if (elements.navbar?.dataset.navOpen === 'true') {
         setNavOpen(false, { restoreFocus: true });
       }
