@@ -6,6 +6,8 @@
   <title>Business Verity — Human-Checked Reviews &amp; Scam Alerts</title>
   <meta name="description" content="Business Verity — independent human-checked business reviews and evidence-backed scam alerts.">
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -41,6 +43,11 @@
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
       <path d="M12 8v4"></path>
       <path d="M12 16h.01"></path>
+    </symbol>
+    <symbol id="icon-shield-alert-solid" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <path fill="none" stroke="var(--color-surface)" stroke-width="2.2" stroke-linecap="round" d="M12 8v4"></path>
+      <path fill="none" stroke="var(--color-surface)" stroke-width="2.4" stroke-linecap="round" d="M12 16h.01"></path>
     </symbol>
     <symbol id="icon-star" viewBox="0 0 24 24">
       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -162,10 +169,9 @@
         <div id="primary-nav-panel" class="navbar__panel" data-nav-panel>
           <nav class="navbar__nav" aria-label="Primary">
             <ul class="navbar__list">
-              <li><a class="navbar__link" href="#businesses" data-nav-link>Businesses</a></li>
-              <li><a class="navbar__link" href="#scam-tracker" data-nav-link>Scam Tracker</a></li>
+              <li><a class="navbar__link" href="#businesses" data-nav-link>Reviews</a></li>
+              <li><a class="navbar__link" href="#scam-tracker" data-nav-link>Scam Reports</a></li>
               <li><a class="navbar__link" href="#top-ranked" data-nav-link>Top Ranked</a></li>
-              <li><a class="navbar__link" href="#for-businesses" data-nav-link>For Businesses</a></li>
               <li><a class="navbar__link" href="#how-it-works" data-nav-link>How It Works</a></li>
             </ul>
           </nav>
@@ -181,12 +187,12 @@
 
   <main id="main-content" class="site-main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__ambient" aria-hidden="true"></div>
       <div class="container hero__container">
         <div class="hero__inner">
           <div class="hero__core">
             <header class="hero__header">
               <h1 id="hero-title" class="hero__title">Check before<br>you trust<span class="hero__accent">.</span></h1>
-              <p class="hero__lead">Human-checked reviews &amp; scam alerts.</p>
             </header>
 
             <div class="hero__search">
@@ -198,7 +204,7 @@
                   aria-selected="true"
                   data-search-mode="reviews"
                 >
-                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+                  <svg class="icon icon--sm search-switcher__icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
                   <span>Reviews &amp; Ratings</span>
                 </button>
                 <button
@@ -208,7 +214,8 @@
                   aria-selected="false"
                   data-search-mode="scam"
                 >
-                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                  <svg class="icon icon--sm search-switcher__icon--outline" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
+                  <svg class="icon icon--sm search-switcher__icon--solid" aria-hidden="true"><use href="#icon-shield-alert-solid"></use></svg>
                   <span>Check for Scam</span>
                 </button>
               </div>
@@ -248,29 +255,11 @@
                   >
                 </div>
 
-                <button type="submit" class="btn btn--primary search-bar__submit">
+                <button type="submit" class="btn btn--primary search-bar__submit" aria-label="Search">
                   <svg class="icon search-bar__submit-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-                  <span class="search-bar__submit-label" data-search-submit-label>Check Truth</span>
+                  <span class="sr-only" data-search-submit-label>Search</span>
                 </button>
               </form>
-
-              <div class="hero__trending" aria-label="Trending categories">
-                <span class="hero__trending-label">Trending:</span>
-                <ul class="hero__trending-list">
-                  <li class="hero__trending-item">
-                    <button type="button" class="hero__trending-btn" data-trending-query="Hosting">Hosting</button>
-                  </li>
-                  <li class="hero__trending-item">
-                    <button type="button" class="hero__trending-btn" data-trending-query="Travel">Travel</button>
-                  </li>
-                  <li class="hero__trending-item">
-                    <button type="button" class="hero__trending-btn" data-trending-query="Retail">Retail</button>
-                  </li>
-                  <li class="hero__trending-item">
-                    <button type="button" class="hero__trending-btn" data-trending-query="Finance">Finance</button>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         </div>

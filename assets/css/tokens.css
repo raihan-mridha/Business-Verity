@@ -9,12 +9,33 @@
     font-display: swap;
   }
 
+  @font-face {
+    font-family: "DM Sans";
+    src:
+      url("/assets/fonts/dm-sans-latin.woff2") format("woff2-variations"),
+      url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Manrope";
+    src:
+      url("/assets/fonts/manrope-latin.woff2") format("woff2-variations"),
+      url("/assets/fonts/manrope-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     /* Core Brand & Surfaces */
     --color-bg: #eef2f7;
     --color-surface: #ffffff;
     --color-surface-subtle: #f3f6fa;
-    --color-surface-header: #ffffff;
+    --color-surface-header: rgb(255 255 255 / 0.94);
+    --color-header-border: #e2e8f0;
     --color-surface-pill: #ffffff;
     --color-text: #0b1528;
     --color-text-secondary: #334155;
@@ -22,20 +43,24 @@
     --color-border: #e5ebf2;
     --color-border-strong: #d3dce7;
 
-    /* Primary Mint Brand Tokens (Flat Fill + Soft Drop Shadow) */
+    /* Primary Mint Brand Tokens (Clean Flat Fill) */
     --color-brand: #00d797;
     --color-brand-deep: #00d797;
     --color-brand-hover: #00c489;
     --color-brand-ink: #0b1528;
     --color-brand-on-deep: #ffffff;
     --color-brand-badge-ink: #0a7e63;
+    --color-cta-dark: #0b1528;
+    --color-cta-dark-hover: #172540;
     --color-focus: #00b88a;
 
     /* Hero Surface & Expandable Pillar Card Tokens */
-    --hero-base: #ffffff;
+    --color-hero-ink: #142033;
+    --hero-base: #f8fafc;
+    --hero-dot: rgb(15 23 42 / 0.075);
     --intro-bg: #f4f7fa;
-    --hero-search-border: rgb(15 23 42 / 0.09);
-    --hero-search-focus-ring: rgb(0 215 151 / 0.22);
+    --hero-search-border: #d5dde7;
+    --hero-search-focus-ring: rgb(0 215 151 / 0.18);
     --pillar-bg-top: #ffffff;
     --pillar-bg-bottom: #ffffff;
     --pillar-dot: rgb(15 23 42 / 0.065);
@@ -106,6 +131,8 @@
 
     /* Typography (14px minimum across standard UI text) */
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
@@ -118,9 +145,9 @@
     --text-card-subtitle: calc(var(--card-unit) * 3.3);
     --text-card-stat: calc(var(--card-unit) * 4.7);
     --text-card-stat-label: calc(var(--card-unit) * 3.51);
-    --text-hero: clamp(3.875rem, 5.8vw, 5.375rem);
-    --text-hero-mobile: clamp(2.75rem, 11.8vw, 3.25rem);
-    --leading-hero: 1.02;
+    --text-hero: clamp(2.875rem, 4.8vw, 4.125rem);
+    --text-hero-mobile: clamp(2.25rem, 9.5vw, 2.875rem);
+    --leading-hero: 1.08;
     --leading-tight: 1.2;
     --leading-base: 1.55;
     --weight-regular: 400;
@@ -154,31 +181,18 @@
     --radius-xl: 1.5rem;
     --radius-pill: 9999px;
 
-    /* Flat-Neomorphic Soft Shadows (Zero 3D Bevels) */
+    /* Flat, Grounded Elevation (Zero 3D, Zero Mint Glow) */
     --shadow-header:
-      0 4px 16px -4px rgb(11 21 40 / 0.08),
-      0 1px 2px rgb(11 21 40 / 0.04);
-    --shadow-btn-white:
-      0 8px 20px -6px rgb(11 21 40 / 0.12),
-      0 2px 6px -2px rgb(11 21 40 / 0.06);
-    --shadow-btn-brand:
-      0 10px 24px -8px rgb(0 215 151 / 0.50),
-      0 3px 8px -2px rgb(0 215 151 / 0.26),
-      inset 0 1px 0 rgb(255 255 255 / 0.32);
-    --shadow-btn-brand-hover:
-      0 14px 28px -8px rgb(0 215 151 / 0.58),
-      0 4px 10px -2px rgb(0 215 151 / 0.32),
-      inset 0 1px 0 rgb(255 255 255 / 0.38);
+      0 1px 3px rgb(11 21 40 / 0.04);
+    --shadow-btn-white: none;
+    --shadow-btn-brand: none;
+    --shadow-btn-brand-hover: none;
     --shadow-switcher:
-      0 8px 22px -8px rgb(11 21 40 / 0.10),
-      0 2px 6px -1px rgb(11 21 40 / 0.05);
+      0 1px 2px rgb(11 21 40 / 0.04);
     --shadow-search:
-      0 18px 40px -12px rgb(11 21 40 / 0.14),
-      0 4px 12px -2px rgb(11 21 40 / 0.06);
+      0 2px 8px -2px rgb(11 21 40 / 0.05);
     --shadow-search-focus:
-      0 0 0 3px var(--hero-search-focus-ring),
-      0 20px 44px -12px rgb(11 21 40 / 0.16),
-      0 4px 12px -2px rgb(0 215 151 / 0.14);
+      0 2px 8px -2px rgb(11 21 40 / 0.08);
     --shadow-card:
       0 14px 32px -6px rgb(15 23 42 / 0.11),
       0 4px 12px -2px rgb(15 23 42 / 0.06),

@@ -159,7 +159,7 @@ function setSearchMode(mode) {
   }
 
   if (elements.searchSubmitLabel) {
-    elements.searchSubmitLabel.textContent = mode === 'scam' ? 'Check Scam' : 'Check Truth';
+    elements.searchSubmitLabel.textContent = mode === 'scam' ? 'Check Scam' : 'Search';
   }
 
   if (elements.resultsSection && !elements.resultsSection.hidden) {
