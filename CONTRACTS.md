@@ -20,7 +20,7 @@ Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` pay
 * **Single-Line 10-Criteria Ribbon (`assets/js/rating-showcase.js`, `assets/css/home.css`):**
   * `[data-rating-showcase]` — slim single-line ribbon directly below the hero showing 10 standalone primary-mint stars (`#00d797`) progressing 1-by-1 across the 10 review criteria.
   * `[data-star-strip]` / `[data-star-index="1..10"]` (`data-lit`) — 10 interactive standalone stars pausing and previewing their criterion on hover/tap/focus.
-  * `[data-rating-score]` / `[data-rating-label]` (`data-swap`) — tabular `01/10`–`10/10` counter and smoothly cross-fading criterion name.
+  * `[data-rating-label]` (`data-state="enter" | "exit"`) — smoothly transitioning criterion name.
 * **Expandable Pillar Cards (`assets/js/main.js`, `assets/css/components.css`):**
   * `[data-pillar-card]` (`data-open="true" | "false"`) — homepage pillar card container with mutually exclusive in-place description reveal.
   * `[data-pillar-toggle]` (`aria-expanded="true" | "false"`) — full-card button toggling its card open while closing any other open pillar card.

@@ -4,8 +4,8 @@
  * across all 10 review criteria, with subtle hover/tap inspection.
  */
 
-const STEP_HOLD_MS = 2100;
-const COMPLETE_HOLD_MS = 3500;
+const STEP_HOLD_MS = 2800;
+const COMPLETE_HOLD_MS = 4000;
 const RESUME_DELAY_MS = 1400;
 
 /** @type {readonly string[]} */
@@ -23,14 +23,6 @@ const RIBBON_CRITERIA = Object.freeze([
 ]);
 
 /**
- * Format 1–10 as a zero-padded ratio string (e.g. "03/10").
- * @param {number} step
- */
-function formatStepCount(step) {
-  return `${String(step).padStart(2, '0')}/10`;
-}
-
-/**
  * Initialize the single-line 10-criteria star ribbon if present.
  */
 export function initRatingShowcase() {
@@ -38,7 +30,6 @@ export function initRatingShowcase() {
   if (!root) return;
 
   const strip = /** @type {HTMLElement | null} */ (root.querySelector('[data-star-strip]'));
-  const countEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-rating-score]'));
   const labelEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-rating-label]'));
   const stars = /** @type {HTMLButtonElement[]} */ (
     Array.from(root.querySelectorAll('[data-star-index]'))
@@ -52,6 +43,8 @@ export function initRatingShowcase() {
   let isInView = true;
   /** @type {number | null} */
   let timerId = null;
+  /** @type {number | null} */
+  let swapTimerId = null;
 
   function clearTimer() {
     if (timerId !== null) {
@@ -60,8 +53,59 @@ export function initRatingShowcase() {
     }
   }
 
+  function clearSwapTimer() {
+    if (swapTimerId !== null) {
+      window.clearTimeout(swapTimerId);
+      swapTimerId = null;
+    }
+  }
+
   /**
-   * Light stars 1..step in primary mint and softly cross-fade the criterion label.
+   * Sequentially exit the current criterion text completely before entering
+   * the next one so two labels never overlap on desktop or mobile.
+   * @param {string} nextText
+   * @param {boolean} animate
+   */
+  function swapLabel(nextText, animate) {
+    if (!labelEl) return;
+    clearSwapTimer();
+
+    const currentItem = /** @type {HTMLElement | null} */ (
+      labelEl.querySelector('.criteria-ribbon__label-item')
+    );
+
+    if (currentItem && currentItem.textContent === nextText && currentItem.dataset.state !== 'exit') {
+      return;
+    }
+
+    if (!animate || reducedMotionQuery.matches || !currentItem) {
+      const span = document.createElement('span');
+      span.className = 'criteria-ribbon__label-item';
+      span.textContent = nextText;
+      labelEl.replaceChildren(span);
+      return;
+    }
+
+    currentItem.dataset.state = 'exit';
+
+    let swapped = false;
+    const finishSwap = () => {
+      if (swapped) return;
+      swapped = true;
+      clearSwapTimer();
+      const incoming = document.createElement('span');
+      incoming.className = 'criteria-ribbon__label-item';
+      incoming.dataset.state = 'enter';
+      incoming.textContent = nextText;
+      labelEl.replaceChildren(incoming);
+    };
+
+    currentItem.addEventListener('animationend', finishSwap, { once: true });
+    swapTimerId = window.setTimeout(finishSwap, 260);
+  }
+
+  /**
+   * Light stars 1..step in primary mint and softly transition the criterion label.
    * @param {number} step
    * @param {{ animateLabel?: boolean }} [options]
    */
@@ -73,20 +117,7 @@ export function initRatingShowcase() {
       star.dataset.lit = String(index + 1 <= clamped);
     });
 
-    if (countEl) {
-      countEl.textContent = formatStepCount(clamped);
-    }
-
-    if (labelEl) {
-      labelEl.textContent = RIBBON_CRITERIA[clamped - 1];
-      if (animateLabel && !reducedMotionQuery.matches) {
-        labelEl.dataset.swap = 'false';
-        void labelEl.offsetWidth;
-        labelEl.dataset.swap = 'true';
-      } else {
-        labelEl.dataset.swap = 'false';
-      }
-    }
+    swapLabel(RIBBON_CRITERIA[clamped - 1], animateLabel);
   }
 
   /**
@@ -118,7 +149,7 @@ export function initRatingShowcase() {
       return;
     }
     if (isInteractive || !isInView || document.hidden) return;
-    renderStep(startAt, { animateLabel: true });
+    renderStep(startAt, { animateLabel: false });
     scheduleAdvance();
   }
 
