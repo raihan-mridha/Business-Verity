@@ -5,7 +5,9 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    padding-block: clamp(5.5rem, 11vh, 7.5rem) clamp(3.75rem, 7.5vh, 5rem);
+    justify-content: center;
+    min-block-size: calc(100svh - 17.125rem);
+    padding-block: clamp(4.5rem, 8vh, 6.5rem) clamp(3.75rem, 7vh, 5rem);
     background-color: var(--hero-bg);
 
     & .hero__container {
@@ -22,6 +24,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
     }
 
@@ -43,9 +46,9 @@
     & .hero__title {
       font-family: var(--font-sans);
       font-size: var(--text-hero);
-      font-weight: var(--weight-bold);
+      font-weight: var(--weight-medium);
       line-height: var(--leading-hero);
-      letter-spacing: -0.028em;
+      letter-spacing: -0.038em;
       color: var(--hero-text);
     }
 
@@ -84,13 +87,8 @@
       font-weight: var(--weight-regular);
       line-height: 1.4;
       color: var(--hero-link);
-      text-decoration: underline;
-      text-underline-offset: 0.25rem;
-      text-decoration-thickness: 1px;
-      text-decoration-color: var(--hero-link-underline);
-      transition:
-        color var(--duration-fast) var(--ease-out),
-        text-decoration-color var(--duration-fast) var(--ease-out);
+      text-decoration: none;
+      transition: color var(--duration-fast) var(--ease-out);
     }
   }
 
@@ -361,13 +359,18 @@
   }
 
   .featured-profiles {
-    padding-block: clamp(2.25rem, 5vh, 4rem);
+    padding-block: 4.0625rem clamp(2.25rem, 5vh, 4rem);
     background-color: var(--color-surface);
 
     & .featured-profiles__inner {
       display: flex;
       flex-direction: column;
       gap: var(--space-5);
+    }
+
+    & .section-head__title {
+      font-size: 1.625rem;
+      font-weight: 450;
     }
 
     & .section-head__lead {
@@ -382,7 +385,6 @@
   @media (hover: hover) and (pointer: fine) {
     .hero .hero__guide-link:hover {
       color: var(--hero-text);
-      text-decoration-color: var(--hero-text);
     }
 
     .criteria-star:hover {
@@ -462,6 +464,7 @@
 
   @media (max-width: 45rem) {
     .hero {
+      min-block-size: auto;
       padding-block: 5rem 3.75rem;
 
       & .hero__core {
