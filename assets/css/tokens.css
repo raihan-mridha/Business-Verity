@@ -57,8 +57,8 @@
     --hero-link: rgb(255 255 255 / 0.86);
     --hero-link-underline: rgb(255 255 255 / 0.58);
     --ring-track: #edf2f7;
-    --card-border: #cfd8e3;
-    --card-border-hover: #aebec9;
+    --card-border: #e2e6ec;
+    --card-border-hover: #cbd5e1;
     --card-title: #0b1528;
     --card-subtitle: #64748b;
     --card-verified-seal: #20ba81;
@@ -88,8 +88,8 @@
     --tier-best-bg: rgb(0 215 151 / 0.16);
 
     /* Single-Line 10-Criteria Ribbon Tokens */
-    --ribbon-bg: #f1f7f4;
-    --ribbon-border: #e2eee9;
+    --ribbon-bg: #f3f7fa;
+    --ribbon-border: #e3ebf2;
     --ribbon-cta-border: #2b3545;
     --star-idle: #cbd5e1;
 
