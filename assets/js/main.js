@@ -154,8 +154,8 @@ function setSearchMode(mode) {
   if (elements.searchInput) {
     elements.searchInput.placeholder =
       mode === 'scam'
-        ? 'Check a domain, URL, or payment identifier...'
-        : 'Search a business or product...';
+        ? 'Check domain, URL, or ID...'
+        : 'Search business or product...';
   }
 
   if (elements.searchSubmitLabel) {

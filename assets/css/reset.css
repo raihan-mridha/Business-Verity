@@ -31,6 +31,7 @@
   h5,
   h6 {
     margin-block: 0;
+    font-family: var(--font-header);
     line-height: var(--leading-tight);
     text-wrap: balance;
     overflow-wrap: break-word;

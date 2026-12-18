@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Verity — Human-Checked Reviews &amp; Scam Alerts</title>
   <meta name="description" content="Business Verity — independent human-checked business reviews and evidence-backed scam alerts.">
-  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -268,7 +267,7 @@
                     name="q"
                     type="search"
                     class="search-bar__input"
-                    placeholder="Search a business or product..."
+                    placeholder="Search business or product..."
                     autocomplete="off"
                     data-search-input
                   >
@@ -280,10 +279,13 @@
                 </button>
               </form>
 
-              <a class="hero__guide-link" href="#how-it-works">
-                <span>Learn how our 10-criteria rating works</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
+              <ul class="hero__trust-strip" aria-label="Platform standards">
+                <li class="hero__trust-item">Human-checked reviews</li>
+                <li class="hero__trust-sep" aria-hidden="true"></li>
+                <li class="hero__trust-item">Evidence-backed alerts</li>
+                <li class="hero__trust-sep" aria-hidden="true"></li>
+                <li class="hero__trust-item">No pay-to-remove</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -336,6 +338,7 @@
             <span class="criteria-ribbon__divider" aria-hidden="true"></span>
 
             <p class="criteria-ribbon__text">
+              <span class="criteria-ribbon__step" data-rating-step>1/10</span>
               <span class="criteria-ribbon__prefix">Rated on</span>
               <strong class="criteria-ribbon__label" data-rating-label>
                 <span class="criteria-ribbon__label-item">As Advertised</span>
