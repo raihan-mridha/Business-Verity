@@ -465,6 +465,7 @@
 
       & .hero__title {
         font-size: var(--text-hero-mobile);
+        font-weight: var(--weight-semibold);
       }
 
       & .hero__search {
