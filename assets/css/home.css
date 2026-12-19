@@ -468,6 +468,13 @@
         font-weight: var(--weight-semibold);
       }
 
+      & .hero__subtitle {
+        max-inline-size: 20rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        text-wrap: balance;
+      }
+
       & .hero__search {
         gap: 0.875rem;
       }
