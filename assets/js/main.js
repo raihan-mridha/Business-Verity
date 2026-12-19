@@ -147,7 +147,7 @@ function setSearchMode(mode) {
   }
 
   if (elements.dropdown) {
-    elements.dropdown.hidden = false;
+    elements.dropdown.hidden = mode === 'scam';
     closeDropdown();
   }
 

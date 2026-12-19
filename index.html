@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Verity — Human-Checked Reviews &amp; Scam Alerts</title>
   <meta name="description" content="Business Verity — independent human-checked business reviews and evidence-backed scam alerts.">
-  <link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -18,25 +17,17 @@
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="icon-brand-mark" viewBox="0 0 32 32">
       <path
-        fill="var(--color-brand-teal)"
+        fill="var(--color-brand)"
         stroke="none"
         d="M16 2.5 5 6.4v8.2c0 7.1 4.7 13 11 15.1 6.3-2.1 11-8 11-15.1V6.4L16 2.5Z"
       ></path>
       <path
         fill="none"
-        stroke="var(--color-surface)"
-        stroke-width="6.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="m10.2 15.6 4.4 4.4L28.2 6.5"
-      ></path>
-      <path
-        fill="none"
-        stroke="var(--color-brand)"
+        stroke="var(--hero-bg)"
         stroke-width="3.2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        d="m10.2 15.6 4.4 4.4L28.2 6.5"
+        d="m10.5 16.2 3.8 3.8 7.6-8.2"
       ></path>
     </symbol>
     <symbol id="icon-bell" viewBox="0 0 24 24">
@@ -191,11 +182,9 @@
 
           <div class="navbar__actions">
             <button type="button" class="btn btn--secondary" data-action="open-scam">
-              <svg class="icon navbar__btn-icon navbar__btn-icon--muted" aria-hidden="true"><use href="#icon-shield-alert"></use></svg>
               <span>Report a scam</span>
             </button>
             <button type="button" class="btn btn--primary" data-action="open-review">
-              <svg class="icon navbar__btn-icon navbar__btn-icon--brand" aria-hidden="true"><use href="#icon-star"></use></svg>
               <span>Write a review</span>
             </button>
           </div>
@@ -210,7 +199,8 @@
         <div class="hero__inner">
           <div class="hero__core">
             <header class="hero__header">
-              <h1 id="hero-title" class="hero__title">Check before<br>you trust<span class="hero__accent">.</span></h1>
+              <h1 id="hero-title" class="hero__title">Check before you trust</h1>
+              <p class="hero__subtitle">Independent 10-criteria reviews and evidence-backed scam alerts.</p>
             </header>
 
             <div class="hero__search">
@@ -278,14 +268,6 @@
                   <span class="sr-only" data-search-submit-label>Search</span>
                 </button>
               </form>
-
-              <ul class="hero__trust-strip" aria-label="Platform standards">
-                <li class="hero__trust-item">Human-checked reviews</li>
-                <li class="hero__trust-sep" aria-hidden="true"></li>
-                <li class="hero__trust-item">Evidence-backed alerts</li>
-                <li class="hero__trust-sep" aria-hidden="true"></li>
-                <li class="hero__trust-item">No pay-to-remove</li>
-              </ul>
             </div>
           </div>
         </div>
@@ -338,7 +320,6 @@
             <span class="criteria-ribbon__divider" aria-hidden="true"></span>
 
             <p class="criteria-ribbon__text">
-              <span class="criteria-ribbon__step" data-rating-step>1/10</span>
               <span class="criteria-ribbon__prefix">Rated on</span>
               <strong class="criteria-ribbon__label" data-rating-label>
                 <span class="criteria-ribbon__label-item">As Advertised</span>

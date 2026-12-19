@@ -20,29 +20,30 @@
   }
 
   @font-face {
-    font-family: "Figtree";
+    font-family: "Schibsted Grotesk";
     src:
-      url("/assets/fonts/figtree-latin.woff2") format("woff2-variations"),
-      url("/assets/fonts/figtree-latin.woff2") format("woff2");
-    font-weight: 300 900;
+      url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2-variations"),
+      url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+    font-weight: 400 800;
     font-style: normal;
     font-display: swap;
   }
 
   :root {
-    /* Core Brand & Surfaces */
-    --color-bg: #eef2f7;
+    /* Core Brand & Surfaces (Deep Teal + Warm Editorial Stone) */
+    --color-bg: #f6f5f1;
     --color-surface: #ffffff;
-    --color-surface-subtle: #f3f6fa;
+    --color-surface-section: #f6f5f1;
+    --color-surface-subtle: #efeee8;
     --color-surface-header: rgb(255 255 255 / 0.94);
-    --color-header-border: #e2e8f0;
+    --color-header-border: #e5e3db;
     --color-surface-pill: #ffffff;
-    --color-text: #0b1528;
-    --color-text-secondary: #334155;
-    --color-text-muted: #526074;
-    --color-border: #e5ebf2;
-    --color-border-strong: #d3dce7;
-    --color-border-hover: #b6c2d2;
+    --color-text: #0c2426;
+    --color-text-secondary: #344444;
+    --color-text-muted: #5b6665;
+    --color-border: #e6e4dc;
+    --color-border-strong: #d4d1c7;
+    --color-border-hover: #bab6a9;
 
     /* Primary Mint & Deep Teal Brand Tokens (Clean Flat Fill) */
     --color-brand: #00d797;
@@ -50,34 +51,48 @@
     --color-brand-hover: #00c489;
     --color-brand-teal: #015255;
     --color-brand-teal-hover: #014346;
-    --color-brand-ink: #0b1528;
+    --color-brand-ink: #072729;
     --color-brand-on-deep: #ffffff;
     --color-brand-badge-ink: #0a7e63;
     --color-cta-dark: #0b1528;
     --color-cta-dark-hover: #172540;
     --color-focus: #00b88a;
-    --color-placeholder: #8c95a3;
+    --color-placeholder: #526074;
 
     /* Hero Surface & Card Tokens */
     --hero-bg: #015255;
+    --hero-bg-header: #015255;
+    --hero-header-border: rgb(255 255 255 / 0.14);
+    --hero-nav-hover: rgb(255 255 255 / 0.08);
+    --hero-btn-border: rgb(255 255 255 / 0.28);
+    --hero-shell-bg: #013b3e;
+    --hero-shell-border: rgb(255 255 255 / 0.16);
+    --hero-tab-active-bg: rgb(255 255 255 / 0.14);
+    --hero-tab-active-border: rgb(255 255 255 / 0.18);
+    --hero-glass-bar: rgb(1 46 49 / 0.72);
+    --hero-grid-line: rgb(255 255 255 / 0.055);
+    --hero-input-bg: rgb(255 255 255 / 0.08);
+    --hero-input-border: rgb(255 255 255 / 0.18);
+    --hero-input-placeholder: rgb(255 255 255 / 0.68);
     --hero-text: #ffffff;
     --hero-text-muted: rgb(255 255 255 / 0.88);
     --hero-text-subtle: rgb(255 255 255 / 0.78);
+    --hero-trust-sep: rgb(255 255 255 / 0.38);
     --hero-tab-border: rgb(255 255 255 / 0.22);
     --hero-link: rgb(255 255 255 / 0.86);
     --hero-link-underline: rgb(255 255 255 / 0.58);
-    --ring-track: #edf2f7;
-    --card-border: #e2e6ec;
-    --card-border-hover: #cbd5e1;
-    --card-title: #0b1528;
-    --card-subtitle: #64748b;
+    --ring-track: #eceae3;
+    --card-border: #e7e5dd;
+    --card-border-hover: #d2cfc4;
+    --card-title: #0c2426;
+    --card-subtitle: #5b6665;
     --card-verified-seal: #20ba81;
     --card-stats-bg: #f1f7f4;
     --card-stats-divider: #e1ebe7;
-    --card-stat-icon: #64748b;
-    --card-stat-label: #64748b;
-    --filter-pill-bg: #eff3f7;
-    --filter-pill-border: #e2e8f0;
+    --card-stat-icon: #5b6665;
+    --card-stat-label: #5b6665;
+    --filter-pill-bg: #eae8e0;
+    --filter-pill-border: #dfddd3;
 
     /* 5-Tier Rating Palette (Exact Spec Bands) */
     --tier-poor: #fb4749;
@@ -97,11 +112,11 @@
     --tier-best-ink: #009c7e;
     --tier-best-bg: rgb(0 215 151 / 0.16);
 
-    /* Single-Line 10-Criteria Ribbon Tokens */
-    --ribbon-bg: #f3f7fa;
-    --ribbon-border: #e3ebf2;
+    /* Single-Line 10-Criteria Ribbon Tokens (Warm Linen-Stone Bridge) */
+    --ribbon-bg: #efeee8;
+    --ribbon-border: #e1dfd6;
     --ribbon-cta-border: var(--color-border-strong);
-    --star-idle: #cbd5e1;
+    --star-idle: #cbc7ba;
 
     /* Dialog & Notification Surfaces */
     --color-backdrop: rgb(11 21 40 / 0.48);
@@ -115,10 +130,10 @@
     --monogram-navy: #01516a;
     --monogram-forest: #1f4a1e;
 
-    /* Typography (2 self-hosted fonts: Figtree headings/header + DM Sans body/UI) */
-    --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-header: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Typography (Single self-hosted variable font: Schibsted Grotesk) */
+    --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-ui: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-header: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
@@ -131,9 +146,9 @@
     --text-card-subtitle: calc(var(--card-unit) * 3.3);
     --text-card-stat: calc(var(--card-unit) * 4.7);
     --text-card-stat-label: calc(var(--card-unit) * 3.51);
-    --text-hero: clamp(2.75rem, 5.2vw, 4.6875rem);
-    --text-hero-mobile: clamp(2.75rem, 11.5vw, 3.125rem);
-    --leading-hero: 1.12;
+    --text-hero: clamp(2.5rem, 4.1vw, 3.875rem);
+    --text-hero-mobile: clamp(2.125rem, 8.5vw, 2.75rem);
+    --leading-hero: 1.1;
     --leading-tight: 1.2;
     --leading-base: 1.55;
     --weight-light: 300;
@@ -163,7 +178,7 @@
     /* Border Radii */
     --radius-sm: 0.5rem;
     --radius-ribbon-cta: 0.5625rem;
-    --radius-search-btn: 0.625rem;
+    --radius-search-btn: 0.5rem;
     --radius-md: 0.75rem;
     --radius-search: 0.875rem;
     --radius-lg: 1rem;
@@ -183,10 +198,18 @@
       0 1px 3px rgb(15 23 42 / 0.08),
       0 1px 1px rgb(15 23 42 / 0.04);
     --shadow-search:
-      0 6px 20px -6px rgb(0 28 30 / 0.24);
+      inset 0 1px 0 rgb(255 255 255 / 0.11),
+      0 16px 36px -14px rgb(0 18 20 / 0.42);
     --shadow-search-focus:
-      0 8px 24px -6px rgb(0 28 30 / 0.32);
-    --shadow-card: none;
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 16px 36px -14px rgb(0 18 20 / 0.48),
+      0 0 0 1px var(--color-brand);
+    --shadow-dropdown:
+      0 12px 28px -6px rgb(7 39 41 / 0.18),
+      0 4px 10px -2px rgb(7 39 41 / 0.08);
+    --shadow-card:
+      0 1px 2px rgb(16 24 22 / 0.04),
+      0 6px 18px -8px rgb(16 24 22 / 0.08);
     --shadow-card-hover:
       0 12px 28px -8px rgb(15 23 42 / 0.1),
       0 4px 10px -2px rgb(15 23 42 / 0.05);

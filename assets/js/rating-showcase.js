@@ -31,7 +31,6 @@ export function initRatingShowcase() {
 
   const strip = /** @type {HTMLElement | null} */ (root.querySelector('[data-star-strip]'));
   const labelEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-rating-label]'));
-  const stepEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-rating-step]'));
   const stars = /** @type {HTMLButtonElement[]} */ (
     Array.from(root.querySelectorAll('[data-star-index]'))
   );
@@ -117,10 +116,6 @@ export function initRatingShowcase() {
     stars.forEach((star, index) => {
       star.dataset.lit = String(index + 1 <= clamped);
     });
-
-    if (stepEl) {
-      stepEl.textContent = `${clamped}/${RIBBON_CRITERIA.length}`;
-    }
 
     swapLabel(RIBBON_CRITERIA[clamped - 1], animateLabel);
   }

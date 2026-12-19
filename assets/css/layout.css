@@ -10,17 +10,15 @@
     position: sticky;
     inset-block-start: 0;
     z-index: var(--z-header);
-    background-color: var(--color-surface-header);
-    border-block-end: 1px solid var(--color-header-border);
-    box-shadow: var(--shadow-header);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: var(--hero-bg-header);
+    border-block-end: 1px solid var(--hero-header-border);
+    box-shadow: none;
   }
 
   .site-main {
     flex: 1 0 auto;
     min-inline-size: 0;
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-section);
 
     & [id] {
       scroll-margin-block-start: calc(var(--header-height) + var(--space-4));

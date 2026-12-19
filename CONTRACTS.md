@@ -15,7 +15,7 @@ Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` pay
   * `[data-nav-panel]` / `[data-nav-backdrop]` / `[data-nav-link]` — collapsible mobile menu drawer (`inert` when closed on mobile), dim backdrop, and auto-closing nav links.
 * **Search & Mode Switcher (`assets/js/main.js`):**
   * `[data-search-switcher]` / `[data-search-mode="reviews" | "scam"]` — switches between Reviews & Ratings and brand-safe Check for Scam mode.
-  * `[data-dropdown]` / `[data-dropdown-trigger]` / `[data-dropdown-label]` / `[data-dropdown-menu]` / `[data-dropdown-option="all" | "businesses" | "products"]` — custom accessible scope dropdown (`all` displays as `"All"`).
+  * `[data-dropdown]` / `[data-dropdown-trigger]` / `[data-dropdown-label]` / `[data-dropdown-menu]` / `[data-dropdown-option="all" | "businesses" | "products"]` — custom accessible scope dropdown (`all` displays as `"All"`, hidden in `scam` mode).
   * `[data-search-form]` / `[data-search-input]` / `[data-search-submit-label]` / `[data-results-section]` / `[data-results-panel]` — search execution and live results panel.
 * **Single-Line 10-Criteria Ribbon (`assets/js/rating-showcase.js`, `assets/css/home.css`):**
   * `[data-rating-showcase]` — slim single-line ribbon directly below the hero showing 10 standalone primary-mint stars (`#00d797`) progressing 1-by-1 across the 10 review criteria.
