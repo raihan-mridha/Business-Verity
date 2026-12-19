@@ -147,7 +147,7 @@
     --text-card-stat: calc(var(--card-unit) * 4.7);
     --text-card-stat-label: calc(var(--card-unit) * 3.51);
     --text-hero: clamp(2.5rem, 4.1vw, 3.875rem);
-    --text-hero-mobile: clamp(3.1875rem, 12.7vw, 3.9375rem);
+    --text-hero-mobile: clamp(2.5rem, 11vw, 2.875rem);
     --leading-hero: 1.1;
     --leading-tight: 1.2;
     --leading-base: 1.55;
