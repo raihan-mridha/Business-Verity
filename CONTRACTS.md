@@ -1,6 +1,6 @@
 # Project Contracts (`CONTRACTS.md`)
 
-Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` payload field, or `data-feature` / `CustomEvent` name.
+Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` payload field, or `data-*` / `CustomEvent` name.
 
 ## 1. D1 Database Tables & Columns
 *(Add tables as you create migrations in `src/db/migrations/`.)*
@@ -9,24 +9,11 @@ Keep this 1-page map synced whenever you add or rename a D1 column, `/api/*` pay
 * `GET /api/health` → `{ "ok": true }`
 
 ## 3. Feature Mount Points & Custom Events
-* **Responsive Mobile Navigation (`assets/js/main.js`, `assets/css/components.css`):**
-  * `[data-navbar]` (`data-nav-open="true" | "false"`) — sticky header navbar state container (`<= 68rem` collapses to a single row with drawer).
-  * `[data-nav-toggle]` — `44×44px` borderless menu/close button paired with mobile `#scam-tracker` alert bell link (`aria-expanded`, `aria-controls="primary-nav-panel"`).
-  * `[data-nav-panel]` / `[data-nav-backdrop]` / `[data-nav-link]` — collapsible mobile menu drawer (`inert` when closed on mobile), dim backdrop, and auto-closing nav links.
-* **Search & Mode Switcher (`assets/js/main.js`):**
-  * `[data-search-switcher]` / `[data-search-mode="reviews" | "scam"]` — switches between Reviews & Ratings and brand-safe Check for Scam mode.
-  * `[data-dropdown]` / `[data-dropdown-trigger]` / `[data-dropdown-label]` / `[data-dropdown-menu]` / `[data-dropdown-option="all" | "businesses" | "products"]` — custom accessible scope dropdown (`all` displays as `"All"`, hidden in `scam` mode).
-  * `[data-search-form]` / `[data-search-input]` / `[data-search-submit-label]` / `[data-results-section]` / `[data-results-panel]` — search execution and live results panel.
-* **Single-Line 10-Criteria Ribbon (`assets/js/rating-showcase.js`, `assets/css/home.css`):**
-  * `[data-rating-showcase]` — slim single-line ribbon directly below the hero showing 10 standalone primary-mint stars (`#00d797`) progressing 1-by-1 across the 10 review criteria.
-  * `[data-star-strip]` / `[data-star-index="1..10"]` (`data-lit`) — 10 interactive standalone stars pausing and previewing their criterion on hover/tap/focus.
-  * `[data-rating-label]` (`data-state="enter" | "exit"`) — smoothly transitioning criterion name.
-* **Featured Profiles Filter (`assets/js/main.js`, `assets/css/home.css`):**
-  * `[data-profile-filter="all" | "businesses" | "products"]` — pill toggle buttons (`aria-pressed`) filtering featured profile cards.
-  * `[data-profile-scope="businesses" | "products"]` — `.card-host` scope marker toggled via `hidden`.
-* **Modals & Delegated Actions (`assets/js/main.js`, `assets/js/ui.js`):**
-  * `[data-action="open-breakdown"]` + `[data-business-id]` → opens `<dialog data-modal="breakdown">` (`[data-breakdown-title]`, `[data-breakdown-body]`).
-  * `[data-action="open-review"]` → opens `<dialog data-modal="review">` (`[data-review-form]`, `[data-review-criteria]`, `[data-review-auto-score]`, `[data-review-red-flags]`, `[data-review-evidence]`, `[data-review-evidence-hint]`).
-  * `[data-action="open-scam"]` → opens `<dialog data-modal="scam">` (`[data-scam-form]`).
-  * `[data-action="focus-scam-search"]` → switches hero search to `scam` mode and scrolls/focuses `[data-search-input]`.
-  * `[data-action="close-modal"]`, `[data-action="clear-search"]`, `[data-toast]`.
+* **Hero Search & Mode Tabs (`assets/js/pages/home.js`):**
+  * `[data-tabs]` / `[data-tab]` (`aria-pressed="true" | "false"`, `data-hint`) — toggles active search mode tab and updates input placeholder.
+  * `[data-search-form]` / `[data-search-select]` / `[data-search-input]` — filters `[data-card]` profiles by category (`all` | `business` | `product`) and query text, then scrolls to `#profiles`.
+* **Human-Checked Profiles & Score Scale (`assets/js/pages/home.js`):**
+  * `[data-profile-filters]` / `[data-filter-type="all" | "business" | "product"]` (`aria-pressed="true" | "false"`) — filters profile cards in place.
+  * `[data-profiles-grid]` / `[data-card]` (`data-type`, `data-name`) — uncluttered preview cards in three bands: identity (monogram, name, domain); verdict (`#00D797` score ring, numeric score, tier label, review count, and `#015255` score fill bar via `--score`); one detail (highest rated criterion when overall ≥ 7, otherwise the lowest).
+  * `[data-profiles-empty]` — message shown when a search or filter matches no card.
+  * `[data-scale-panel]` — 5-tier rating scale panel (`1–2.9` Poor through `9–10` Excellent) with proportional `#015255` score fill bars (`--level`).
