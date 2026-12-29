@@ -3,7 +3,6 @@
 .gitignore
 .dev.vars
 .wrangler
-.claude
 AGENTS.md
 CONTRACTS.md
 README.md
